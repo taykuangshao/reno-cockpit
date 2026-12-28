@@ -55,7 +55,76 @@ const DEMO_PAYLOAD = {
     { _row: 6, "Target Date": "Est. Late Feb 2027", Stage: "Carpentry", Type: "Delivery", Milestone: "Kitchen & Laundry Appliances Delivery", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Coordinate hob cutout & cabinet clearances with carpenter" },
     { _row: 7, "Target Date": "Est. Mar 2027", Stage: "Handover", Type: "Handoff Gate", Milestone: "Defect Inspection & Tranche 4 (5%) Release", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Release final 5% only after snag list is cleared" }
   ],
-  designFiles: []
+  capabilities: { nativePreview: true },
+  designFiles: [
+    {
+      id: "demo-brief-doc",
+      name: "00_Sample_Renovation_Brief",
+      group: "Brief & General",
+      mime: "application/vnd.google-apps.document",
+      modified: "2026-12-28",
+      previewUrl: "",
+      viewUrl: "https://docs.google.com"
+    },
+    {
+      id: "demo-floorplan-img",
+      name: "Sample_Floor_Plan_Layout.svg",
+      group: "Floor Plan & Drawings",
+      mime: "image/svg+xml",
+      modified: "2026-12-24",
+      previewUrl: "",
+      viewUrl: "https://drive.google.com"
+    }
+  ]
+};
+
+const DEMO_DESIGN_PREVIEWS = {
+  "demo-brief-doc": {
+    ok: true,
+    kind: "doc",
+    name: "00_Sample_Renovation_Brief",
+    modified: "2026-12-28",
+    viewUrl: "https://docs.google.com",
+    truncated: false,
+    blocks: [
+      { type: "h1", text: "Sample 4-Room Flat — Renovation Brief" },
+      { type: "p", text: "Warm minimalist aesthetic with durable easy-clean surfaces, concealed wiring, and smart-home neutral switches throughout." },
+      { type: "h2", text: "Key Design Priorities" },
+      { type: "li", level: 0, text: "Living & Foyer: Seamless stone-look vinyl flooring (no skirting), recessed warm cove lighting." },
+      { type: "li", level: 0, text: "Kitchen: Induction hob (680x380mm cutout, 20A isolator), full-height pantry with appliance garage." },
+      { type: "li", level: 0, text: "Bathrooms: Anti-slip R10 300x600 tiles, vanity storage with concealed socket inside mirror cabinet." },
+      { type: "h2", text: "Trade Handoff Checklist" },
+      {
+        type: "table",
+        rows: [
+          ["Trade Gate", "Owner", "Status"],
+          ["Neutral wire + LAN rough-in", "Electrician / Us", "Confirm before wet works"],
+          ["Aircon 1st-trip trunking", "Vendor / ID", "Before false ceiling"],
+          ["Direct vinyl flooring", "Flooring Co", "Before carpentry install"]
+        ]
+      }
+    ]
+  },
+  "demo-floorplan-img": {
+    ok: true,
+    kind: "image",
+    name: "Sample_Floor_Plan_Layout.svg",
+    modified: "2026-12-24",
+    viewUrl: "https://drive.google.com",
+    dataUrl: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">` +
+      `<rect width="640" height="360" fill="#0b1220"/>` +
+      `<rect x="40" y="36" width="560" height="288" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>` +
+      `<line x1="260" y1="36" x2="260" y2="324" stroke="#475569" stroke-width="2"/>` +
+      `<line x1="260" y1="185" x2="600" y2="185" stroke="#475569" stroke-width="2"/>` +
+      `<line x1="430" y1="36" x2="430" y2="185" stroke="#475569" stroke-width="2"/>` +
+      `<text x="150" y="185" fill="#e2e8f0" font-family="sans-serif" font-size="16" font-weight="600" text-anchor="middle">Living &amp; Dining</text>` +
+      `<text x="345" y="115" fill="#94a3b8" font-family="sans-serif" font-size="14" text-anchor="middle">Kitchen</text>` +
+      `<text x="515" y="115" fill="#94a3b8" font-family="sans-serif" font-size="14" text-anchor="middle">Bathrooms</text>` +
+      `<text x="430" y="260" fill="#94a3b8" font-family="sans-serif" font-size="14" text-anchor="middle">Bedrooms (Sample 4-Room Flat)</text>` +
+      `</svg>`
+    )
+  }
 };
 
 let STATE = {
@@ -66,6 +135,8 @@ let STATE = {
   showDoneMilestones: true,
   designGroup: "ALL",
   selectedDesignId: null,
+  designPreviews: {},
+  designForceIframe: {},
   roomFilter: "ALL",
   researchType: "ALL",
   researchQuery: "",
@@ -579,6 +650,216 @@ function renderSchedule() {
 
 /* ---------- Tab 3: Design & 3D Studio (Split Screen) ---------- */
 
+function isNativePreviewMime(mime) {
+  const m = String(mime || "").toLowerCase();
+  return m === "application/vnd.google-apps.document"
+    || /^image\/(jpeg|jpg|png|webp|gif|svg\+xml)$/i.test(m)
+    || /^text\/(plain|markdown|csv)$/i.test(m);
+}
+
+function bridgeSupportsNativePreview() {
+  if (STATE.mode === "demo") return true;
+  return Boolean(STATE.data && STATE.data.capabilities && STATE.data.capabilities.nativePreview);
+}
+
+function renderDocBlocks(blocks) {
+  return (blocks || []).map(b => {
+    if (b.type === "h1") return `<h3 class="text-base font-bold text-white pt-2 pb-1 border-b border-slate-800">${esc(b.text)}</h3>`;
+    if (b.type === "h2") return `<h4 class="text-sm font-bold text-sky-300 pt-3">${esc(b.text)}</h4>`;
+    if (b.type === "h3") return `<h5 class="text-xs font-bold uppercase tracking-wide text-slate-300 pt-2">${esc(b.text)}</h5>`;
+    if (b.type === "li") {
+      const pad = Math.min(Number(b.level || 0), 3) * 14;
+      return `<div class="flex gap-2 text-xs text-slate-200 leading-relaxed" style="padding-left:${pad}px"><span class="text-sky-400 shrink-0">•</span><span>${esc(b.text)}</span></div>`;
+    }
+    if (b.type === "table" && Array.isArray(b.rows) && b.rows.length) {
+      const [head, ...body] = b.rows;
+      return `
+        <div class="overflow-x-auto rounded-lg border border-slate-800 my-2">
+          <table class="w-full text-[11px] text-left border-collapse">
+            <thead class="bg-slate-900/90 text-slate-300">
+              <tr>${head.map(c => `<th class="px-2.5 py-1.5 font-semibold border-b border-slate-800">${esc(c)}</th>`).join("")}</tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 text-slate-200">
+              ${body.map(r => `<tr class="bg-slate-950/60">${r.map(c => `<td class="px-2.5 py-1.5 align-top">${esc(c)}</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+    if (b.type === "hr") return `<hr class="border-slate-800 my-2">`;
+    if (b.type === "image_note") return `<div class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-400 italic">🖼️ ${esc(b.text)}</div>`;
+    return `<p class="text-xs text-slate-200 leading-relaxed whitespace-pre-line">${esc(b.text)}</p>`;
+  }).join("");
+}
+
+function updateDesignViewerSlot(file) {
+  const slot = document.getElementById("designViewerSlot");
+  if (!slot || STATE.tab !== "design") return;
+  const files = STATE.data && STATE.data.designFiles || [];
+  const filteredFiles = STATE.designGroup === "ALL" ? files : files.filter(f => f.group === STATE.designGroup);
+  const active = filteredFiles.find(f => f.id === STATE.selectedDesignId) || filteredFiles[0] || null;
+  if (!active || active.id !== file.id) return;
+  slot.innerHTML = renderDesignViewerInner(active);
+}
+
+async function loadDesignPreview(file, force = false) {
+  if (!file || !file.id) return;
+  if (!force && STATE.designPreviews[file.id]) return;
+
+  if (STATE.mode === "demo") {
+    const demo = DEMO_DESIGN_PREVIEWS[file.id];
+    STATE.designPreviews[file.id] = demo
+      ? { status: "ready", data: demo }
+      : { status: "error", error: "No sample preview available for this file." };
+    updateDesignViewerSlot(file);
+    return;
+  }
+
+  const url = localStorage.getItem(STORAGE_URL);
+  const token = localStorage.getItem(STORAGE_TOKEN);
+  if (!url || !token) return;
+
+  STATE.designPreviews[file.id] = { status: "loading" };
+  updateDesignViewerSlot(file);
+
+  try {
+    const reqUrl = `${url}?token=${encodeURIComponent(token)}&action=file_preview&fileId=${encodeURIComponent(file.id)}`;
+    const res = await fetch(reqUrl);
+    const json = await res.json();
+    if (!json || json.error || json.ok === false || !json.kind) {
+      throw new Error((json && (json.message || json.error)) || "Preview endpoint unavailable — redeploy Code.gs.");
+    }
+    STATE.designPreviews[file.id] = { status: "ready", data: json };
+  } catch (err) {
+    STATE.designPreviews[file.id] = { status: "error", error: err.message || "Could not load preview." };
+  }
+  updateDesignViewerSlot(file);
+}
+
+function retryDesignPreview(fileId) {
+  const files = (STATE.data && STATE.data.designFiles) || [];
+  const file = files.find(f => f.id === fileId);
+  if (!file) return;
+  delete STATE.designPreviews[fileId];
+  loadDesignPreview(file, true);
+}
+
+function forceDesignIframe(fileId) {
+  STATE.designForceIframe[fileId] = true;
+  render();
+}
+
+function renderDesignViewerInner(currentFile) {
+  const wantsNative = isNativePreviewMime(currentFile.mime) && !STATE.designForceIframe[currentFile.id];
+
+  if (wantsNative && !bridgeSupportsNativePreview()) {
+    return `
+      <div class="p-5 sm:p-6 bg-slate-950/90 text-center space-y-3">
+        <div class="text-2xl">🔒</div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-slate-100">${esc(currentFile.name)}</div>
+          <p class="text-xs text-slate-400 max-w-md mx-auto">Private Google Docs &amp; images are blocked inside cross-site iframes on mobile browsers. Redeploy the updated <code>apps_script/Code.gs</code> to view them natively here, or open directly in Google Drive.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <a href="${esc(currentFile.viewUrl)}" target="_blank" rel="noopener" class="min-h-[38px] inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white">Open in Google Drive ↗</a>
+          ${currentFile.previewUrl ? `<button type="button" onclick="forceDesignIframe('${esc(currentFile.id)}')" class="min-h-[38px] inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300">Try Embedded Frame</button>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  if (wantsNative) {
+    const entry = STATE.designPreviews[currentFile.id];
+    if (!entry) {
+      queueMicrotask(() => loadDesignPreview(currentFile));
+    }
+    if (!entry || entry.status === "loading") {
+      return `
+        <div class="rc-doc-preview p-5 space-y-3 animate-pulse">
+          <div class="flex items-center justify-between gap-2">
+            <div class="h-4 w-48 bg-slate-800 rounded"></div>
+            <div class="h-4 w-28 bg-slate-800 rounded-full"></div>
+          </div>
+          <div class="h-3 w-full bg-slate-800/80 rounded"></div>
+          <div class="h-3 w-5/6 bg-slate-800/80 rounded"></div>
+          <div class="h-3 w-4/6 bg-slate-800/80 rounded"></div>
+          <div class="pt-2 text-[11px] text-slate-400">Loading private preview via Apps Script bridge...</div>
+        </div>
+      `;
+    }
+    if (entry.status === "error") {
+      return `
+        <div class="p-5 sm:p-6 bg-slate-950/90 text-center space-y-3">
+          <div class="text-xl">⚠️</div>
+          <div class="space-y-1">
+            <div class="text-sm font-semibold text-slate-100">Private preview couldn't load</div>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">${esc(entry.error)}</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <a href="${esc(currentFile.viewUrl)}" target="_blank" rel="noopener" class="min-h-[38px] inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white">Open Fullscreen ↗</a>
+            <button type="button" onclick="retryDesignPreview('${esc(currentFile.id)}')" class="min-h-[38px] inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200">Retry</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const p = entry.data;
+    if (p.kind === "doc") {
+      return `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px]">
+          <span class="font-semibold text-slate-200 truncate">${esc(p.name || currentFile.name)}</span>
+          <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold">🔒 Private Preview</span>
+        </div>
+        <div class="rc-doc-preview p-4 sm:p-5 space-y-2.5">
+          ${p.blocks && p.blocks.length ? renderDocBlocks(p.blocks) : `<p class="text-xs text-slate-400">This document has no text content yet.</p>`}
+          ${p.truncated ? `<div class="pt-2 text-[11px] text-amber-300">Preview trimmed for mobile speed — tap <strong>Open Fullscreen ↗</strong> to read the full document.</div>` : ""}
+        </div>
+      `;
+    }
+
+    if (p.kind === "image" && p.dataUrl) {
+      return `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px]">
+          <span class="font-semibold text-slate-200 truncate">${esc(p.name || currentFile.name)}</span>
+          <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold">🔒 Private Preview</span>
+        </div>
+        <div class="p-2 bg-slate-950">
+          <img src="${esc(p.dataUrl)}" alt="${esc(p.name || currentFile.name)}" class="rc-image-preview rounded-lg" />
+        </div>
+      `;
+    }
+
+    if (p.kind === "text") {
+      return `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px]">
+          <span class="font-semibold text-slate-200 truncate">${esc(p.name || currentFile.name)}</span>
+          <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold">🔒 Private Preview</span>
+        </div>
+        <pre class="rc-doc-preview p-4 text-xs text-slate-200 whitespace-pre-wrap font-mono leading-relaxed">${esc(p.text || "")}</pre>
+      `;
+    }
+
+    if (p.kind === "too_large") {
+      return `
+        <div class="p-6 bg-slate-950/90 text-center space-y-3">
+          <div class="text-2xl">🖼️</div>
+          <div class="text-sm font-semibold text-slate-100">${esc(p.name || currentFile.name)}</div>
+          <p class="text-xs text-slate-400 max-w-md mx-auto">${esc(p.message || "File is too large for inline preview.")}</p>
+          <a href="${esc(currentFile.viewUrl)}" target="_blank" rel="noopener" class="min-h-[38px] inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white">Open Fullscreen ↗</a>
+        </div>
+      `;
+    }
+  }
+
+  return `
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px] text-slate-400">
+      <span>Drive embedded viewer • Blocked by browser cookie protection?</span>
+      <a href="${esc(currentFile.viewUrl)}" target="_blank" rel="noopener" class="text-sky-300 font-semibold hover:underline">Open Fullscreen ↗</a>
+    </div>
+    <iframe src="${esc(currentFile.previewUrl)}" class="rc-preview-frame" allow="autoplay" title="${esc(currentFile.name)}"></iframe>
+  `;
+}
+
 function renderDesign() {
   const files = STATE.data.designFiles || [];
   const groups = ["ALL", "Floor Plan & Drawings", "3D Renders", "Site Photos", "Brief & General"];
@@ -619,8 +900,8 @@ function renderDesign() {
         </div>
 
         ${currentFile ? `
-          <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
-            <iframe src="${esc(currentFile.previewUrl)}" class="rc-preview-frame" allow="autoplay" title="${esc(currentFile.name)}"></iframe>
+          <div id="designViewerSlot" class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+            ${renderDesignViewerInner(currentFile)}
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             ${filteredFiles.map(f => {
@@ -1242,6 +1523,8 @@ function disconnectBridge() {
   localStorage.removeItem(STORAGE_TOKEN);
   STATE.mode = "unpaired";
   STATE.data = null;
+  STATE.designPreviews = {};
+  STATE.designForceIframe = {};
   toggleSettings(false);
   render();
 }
@@ -1249,6 +1532,8 @@ function disconnectBridge() {
 function loadDemoMode() {
   STATE.mode = "demo";
   STATE.data = structuredClone(DEMO_PAYLOAD);
+  STATE.designPreviews = {};
+  STATE.designForceIframe = {};
   toggleSettings(false);
   render();
   showToast("Loaded sample demo data (zero PII)");
@@ -1276,6 +1561,8 @@ async function syncLive(manual = false) {
     if (json.error) throw new Error(json.error);
     STATE.data = json;
     STATE.mode = "live";
+    STATE.designPreviews = {};
+    STATE.designForceIframe = {};
     toggleSettings(false);
     render();
     if (manual) showToast("Synced live from Renovation Master Trix");

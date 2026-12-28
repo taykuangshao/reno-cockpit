@@ -3,9 +3,9 @@
  * Paste into Extensions -> Apps Script inside your "Renovation Master Trix" Google Sheet.
  *
  * Setup (60 seconds):
- * 1. Run initSecretToken() once from the Apps Script editor (authorize Sheet + Drive read access).
+ * 1. Run initSecretToken() once from the Apps Script editor (authorize Sheet + Drive + Docs read access).
  * 2. Copy the 64-char Secret Token from Execution Log.
- * 3. Deploy -> New deployment -> Web app (Execute as: Me, Who has access: Anyone).
+ * 3. Deploy -> New deployment (or Manage deployments -> Edit -> New version) -> Web app (Execute as: Me, Who has access: Anyone).
  * 4. Open Renovation Cockpit -> ⚙️ -> paste Web App /exec URL + Secret Token -> Save & Connect.
  */
 
@@ -36,8 +36,23 @@ function doGet(e) {
   const designFolderRow = configRows.find(r => String(r.Key || "").trim() === "Design Folder ID");
   const designFolderId = designFolderRow ? String(designFolderRow.Value || "").trim() : "";
 
+  const action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action).trim() : "";
+  if (action === "file_preview") {
+    const fileId = (e && e.parameter && e.parameter.fileId) ? String(e.parameter.fileId).trim() : "";
+    if (!fileId || !designFolderId) {
+      return jsonOut_({ ok: false, kind: "error", message: "Missing fileId or Design Folder ID." });
+    }
+    const allowed = scanDesignFolder_(designFolderId).some(f => f.id === fileId);
+    if (!allowed) {
+      return jsonOut_({ ok: false, kind: "error", message: "File is not inside the configured Design folder." });
+    }
+    return jsonOut_(buildFilePreview_(fileId));
+  }
+
   const payload = {
     updatedAt: new Date().toISOString(),
+    bridgeVersion: 2,
+    capabilities: { nativePreview: true },
     sheetTitle: ss.getName(),
     sheetUrl: ss.getUrl(),
     budget: readTable_(ss.getSheetByName("Budget & Payments")),
@@ -225,6 +240,158 @@ function collectFiles_(folder, group, out) {
       viewUrl: f.getUrl()
     });
   }
+}
+
+function buildFilePreview_(fileId) {
+  try {
+    const f = DriveApp.getFileById(fileId);
+    const name = f.getName();
+    const mime = f.getMimeType();
+    const viewUrl = f.getUrl();
+    const modified = Utilities.formatDate(f.getLastUpdated(), Session.getScriptTimeZone(), "yyyy-MM-dd");
+
+    if (mime === MimeType.GOOGLE_DOCS) {
+      const docData = extractDocBlocks_(fileId);
+      return {
+        ok: true,
+        kind: "doc",
+        name: name,
+        mime: mime,
+        modified: modified,
+        viewUrl: viewUrl,
+        blocks: docData.blocks,
+        truncated: docData.truncated
+      };
+    }
+
+    if (/^image\/(jpeg|jpg|png|webp|gif)$/i.test(mime)) {
+      const size = f.getSize();
+      const maxBytes = 4 * 1024 * 1024;
+      if (size > maxBytes) {
+        return {
+          ok: true,
+          kind: "too_large",
+          name: name,
+          mime: mime,
+          modified: modified,
+          sizeBytes: size,
+          viewUrl: viewUrl,
+          message: "Image is over 4 MB — tap Open Fullscreen to view in full resolution."
+        };
+      }
+      const b64 = Utilities.base64Encode(f.getBlob().getBytes());
+      return {
+        ok: true,
+        kind: "image",
+        name: name,
+        mime: mime,
+        modified: modified,
+        sizeBytes: size,
+        viewUrl: viewUrl,
+        dataUrl: "data:" + mime + ";base64," + b64
+      };
+    }
+
+    if (/^text\/(plain|markdown|csv)$/i.test(mime)) {
+      const raw = f.getBlob().getDataAsString();
+      const maxChars = 60000;
+      return {
+        ok: true,
+        kind: "text",
+        name: name,
+        mime: mime,
+        modified: modified,
+        viewUrl: viewUrl,
+        text: raw.slice(0, maxChars),
+        truncated: raw.length > maxChars
+      };
+    }
+
+    return {
+      ok: true,
+      kind: "iframe",
+      name: name,
+      mime: mime,
+      modified: modified,
+      viewUrl: viewUrl,
+      previewUrl: "https://drive.google.com/file/d/" + fileId + "/preview"
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      kind: "error",
+      message: "Could not load private preview (" + String(err && err.message ? err.message : err) + "). If you just updated Code.gs, run initSecretToken() once in Apps Script to authorize Google Docs read access, then redeploy."
+    };
+  }
+}
+
+function extractDocBlocks_(fileId) {
+  const doc = DocumentApp.openById(fileId);
+  const body = doc.getBody();
+  const blocks = [];
+  const maxBlocks = 600;
+  let truncated = false;
+
+  const numChildren = body.getNumChildren();
+  for (let i = 0; i < numChildren; i++) {
+    if (blocks.length >= maxBlocks) {
+      truncated = true;
+      break;
+    }
+    const el = body.getChild(i);
+    const type = el.getType();
+
+    if (type === DocumentApp.ElementType.PARAGRAPH) {
+      const p = el.asParagraph();
+      const text = p.getText().trim();
+      const hasImg = hasInlineImage_(p);
+      if (!text && !hasImg) continue;
+      if (text) {
+        const heading = p.getHeading();
+        let kind = "p";
+        if (heading === DocumentApp.ParagraphHeading.TITLE || heading === DocumentApp.ParagraphHeading.HEADING1) kind = "h1";
+        else if (heading === DocumentApp.ParagraphHeading.SUBTITLE || heading === DocumentApp.ParagraphHeading.HEADING2) kind = "h2";
+        else if (heading !== DocumentApp.ParagraphHeading.NORMAL) kind = "h3";
+        blocks.push({ type: kind, text: text });
+      }
+      if (hasImg) {
+        blocks.push({ type: "image_note", text: "Embedded image — tap Open Fullscreen to view" });
+      }
+    } else if (type === DocumentApp.ElementType.LIST_ITEM) {
+      const li = el.asListItem();
+      const text = li.getText().trim();
+      if (text) {
+        blocks.push({ type: "li", level: li.getNestingLevel(), text: text });
+      }
+    } else if (type === DocumentApp.ElementType.TABLE) {
+      const tbl = el.asTable();
+      const rows = [];
+      const maxRows = Math.min(tbl.getNumRows(), 80);
+      for (let r = 0; r < maxRows; r++) {
+        const rowEl = tbl.getRow(r);
+        const cells = [];
+        for (let c = 0; c < rowEl.getNumCells(); c++) {
+          cells.push(rowEl.getCell(c).getText().trim().replace(/\s+/g, " "));
+        }
+        if (cells.some(v => v !== "")) rows.push(cells);
+      }
+      if (rows.length) blocks.push({ type: "table", rows: rows });
+    } else if (type === DocumentApp.ElementType.HORIZONTAL_RULE) {
+      blocks.push({ type: "hr" });
+    }
+  }
+  return { blocks: blocks, truncated: truncated };
+}
+
+function hasInlineImage_(container) {
+  try {
+    const n = container.getNumChildren();
+    for (let i = 0; i < n; i++) {
+      const t = container.getChild(i).getType();
+      if (t === DocumentApp.ElementType.INLINE_IMAGE || t === DocumentApp.ElementType.INLINE_DRAWING) return true;
+    }
+  } catch (e) {}
+  return false;
 }
 
 function jsonOut_(obj) {
