@@ -136,19 +136,29 @@
     </div>
   </div>
 
-  <!-- Add Milestone / Delivery Modal -->
+  <!-- Add Next Step / Milestone Modal -->
   <div id="milestoneModal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="milestoneModalTitle">
     <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full my-auto p-4 sm:p-5 space-y-4 shadow-xl shadow-black/50 max-h-[90dvh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
-        <h2 id="milestoneModalTitle" class="text-sm font-bold text-slate-100">Add Milestone / Delivery</h2>
+        <h2 id="milestoneModalTitle" class="text-sm font-bold text-slate-100">Add Next Step / Milestone</h2>
         <button type="button" onclick="closeMilestoneModal()" aria-label="Close modal" class="min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-slate-800">✕</button>
       </div>
       <form id="milestoneForm" onsubmit="submitMilestone(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="mTitle" class="block text-slate-300 font-medium mb-1">Next Step / Milestone</label>
+          <input id="mTitle" required placeholder="e.g. Plan electrical points, or pending updated 3D" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label for="mDate" class="block text-slate-300 font-medium mb-1">Target Date / Window</label>
-            <input id="mDate" required placeholder="e.g. 2027-01-04 or Est. Feb 2027" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+            <label for="mDate" class="block text-slate-300 font-medium mb-1">Target Date <span class="text-slate-500 font-normal">(Optional)</span></label>
+            <input id="mDate" placeholder="Leave blank for TBD" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
           </div>
+          <div>
+            <label for="mOwner" class="block text-slate-300 font-medium mb-1">Owner</label>
+            <select id="mOwner" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="mStage" class="block text-slate-300 font-medium mb-1">Stage</label>
             <select id="mStage" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
@@ -160,29 +170,19 @@
               <option value="Handover">Handover</option>
             </select>
           </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="mType" class="block text-slate-300 font-medium mb-1">Type</label>
             <select id="mType" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
-              <option value="Milestone">Milestone</option>
+              <option value="Milestone" selected>Next Step / Milestone</option>
               <option value="Handoff Gate">Handoff Gate</option>
               <option value="Delivery">Delivery</option>
               <option value="Tranche">Tranche</option>
             </select>
           </div>
-          <div>
-            <label for="mOwner" class="block text-slate-300 font-medium mb-1">Owner</label>
-            <select id="mOwner" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100"></select>
-          </div>
         </div>
         <div>
-          <label for="mTitle" class="block text-slate-300 font-medium mb-1">Milestone / Delivery</label>
-          <input id="mTitle" required placeholder="e.g. Aircon 1st-trip trunking before false ceiling" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
-        </div>
-        <div>
-          <label for="mDeps" class="block text-slate-300 font-medium mb-1">Dependencies / Notes (Optional)</label>
-          <input id="mDeps" placeholder="e.g. Must finish before tiling &amp; box-up" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          <label for="mDeps" class="block text-slate-300 font-medium mb-1">Notes <span class="text-slate-500 font-normal">(Optional)</span></label>
+          <input id="mDeps" placeholder="e.g. Confirm before hacking or tiling" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" onclick="closeMilestoneModal()" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Cancel</button>

@@ -19,8 +19,6 @@ const DEMO_PAYLOAD = {
     { Key: "Budget Cap (S$)", Value: 80000, Category: "Setting", "URL / Notes": "Demo target budget" },
     { Key: "Unit", Value: "Sample 4-Room Flat", Category: "Project", "URL / Notes": "Demo Mode" },
     { Key: "ID Firm", Value: "Studio Demo (Alex)", Category: "Project", "URL / Notes": "Demo ID" },
-    { Key: "Partner 1", Value: "Partner A", Category: "Project", "URL / Notes": "Co-owner 1 label" },
-    { Key: "Partner 2", Value: "Partner B", Category: "Project", "URL / Notes": "Co-owner 2 label" },
     { Key: "Reno Start", Value: "2027-01-04", Category: "Project", "URL / Notes": "Kickoff date" },
     { Key: "Target Move-In", Value: "Q3 2027", Category: "Project", "URL / Notes": "" },
     { Key: "Current Stage", Value: "Design & 3D", Category: "Setting", "URL / Notes": "" },
@@ -45,18 +43,17 @@ const DEMO_PAYLOAD = {
   ],
   openItems: [
     { _row: 2, Date: "2026-12-22", "Topic / Room": "Flooring VO", "Item / Question": "Confirm written VO credit for removing standard flooring from ID contract", Owner: "ID (Alex)", Status: "Waiting on ID", "Cost Impact (S$)": -6500, "Resolution / Next Step": "Get revised breakdown before Tranche 2", Priority: "High", "Last Chased": "2026-12-23" },
-    { _row: 3, Date: "2026-12-24", "Topic / Room": "Design & 3D", "Item / Question": "Send master renovation schedule & 3D Render Rev 1 for Living & Kitchen", Owner: "ID (Alex)", Status: "Waiting on ID", "Cost Impact (S$)": 0, "Resolution / Next Step": "Review together once uploaded to 3D folder", Priority: "High", "Last Chased": "2026-12-26" },
-    { _row: 4, Date: "2026-12-26", "Topic / Room": "Aircon", "Item / Question": "Compare final System 4 quotes & confirm 2-trip installation schedule", Owner: "Partner A", Status: "Open", "Cost Impact (S$)": 4500, "Resolution / Next Step": "Confirm copper pipe gauge & insulation class", Priority: "High", "Last Chased": "" },
-    { _row: 5, Date: "2026-12-27", "Topic / Room": "Bathrooms", "Item / Question": "Pick shower screen frame finish (matte black vs brushed nickel)", Owner: "Partner A / Partner B", Status: "Open", "Cost Impact (S$)": 0, "Resolution / Next Step": "Discuss against shortlisted bathroom tiles", Priority: "Medium", "Last Chased": "" },
-    { _row: 6, Date: "2026-12-27", "Topic / Room": "Kitchen", "Item / Question": "Confirm kitchen backsplash tone & under-cabinet lighting warmth", Owner: "Partner B", Status: "Open", "Cost Impact (S$)": 0, "Resolution / Next Step": "Check sample under warm 3000K light", Priority: "Medium", "Last Chased": "" }
+    { _row: 3, Date: "2026-12-24", "Topic / Room": "Design & 3D", "Item / Question": "Send master renovation schedule & updated 3D renders for Living & Kitchen", Owner: "ID (Alex)", Status: "Waiting on ID", "Cost Impact (S$)": 0, "Resolution / Next Step": "Review together once uploaded to 3D folder", Priority: "High", "Last Chased": "2026-12-26" },
+    { _row: 4, Date: "2026-12-26", "Topic / Room": "Aircon", "Item / Question": "Compare final System 4 quotes & confirm 2-trip installation schedule", Owner: "Us", Status: "Open", "Cost Impact (S$)": 4500, "Resolution / Next Step": "Confirm copper pipe gauge & insulation class", Priority: "High", "Last Chased": "" },
+    { _row: 5, Date: "2026-12-27", "Topic / Room": "Bathrooms", "Item / Question": "Pick shower screen frame finish (matte black vs brushed nickel)", Owner: "Us", Status: "Open", "Cost Impact (S$)": 0, "Resolution / Next Step": "Discuss against shortlisted bathroom tiles", Priority: "Medium", "Last Chased": "" }
   ],
   schedule: [
     { _row: 2, "Target Date": "2027-01-04", Stage: "Hacking", Type: "Milestone", Milestone: "Renovation Kickoff & Site Protection", Owner: "ID (Alex)", Status: "Confirmed", "Dependencies / Notes": "HDB permit posted; confirm master schedule from ID" },
-    { _row: 3, "Target Date": "2027-01-08", Stage: "Wet Works", Type: "Handoff Gate", Milestone: "Electrical, Neutral Wire & Robot Vacuum Plumbing Walkthrough", Owner: "Partner A / Partner B", Status: "Planned", "Dependencies / Notes": "Must sign off before tiling & wet works close walls" },
+    { _row: 3, "Target Date": "2027-01-08", Stage: "Wet Works", Type: "Handoff Gate", Milestone: "Electrical, Neutral Wire & Robot Vacuum Plumbing Walkthrough", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Must sign off before tiling & wet works close walls" },
     { _row: 4, "Target Date": "Est. Mid Jan 2027", Stage: "Wet Works", Type: "Handoff Gate", Milestone: "Aircon 1st-Trip Trunking & Piping", Owner: "Vendor", Status: "Waiting on ID", "Dependencies / Notes": "Schedule before false ceiling / box-up" },
     { _row: 5, "Target Date": "Est. Feb 2027", Stage: "Carpentry", Type: "Delivery", Milestone: "Whole-House Vinyl Flooring Installation", Owner: "Vendor", Status: "Planned", "Dependencies / Notes": "After wet works & first coat painting; before carpentry" },
-    { _row: 6, "Target Date": "Est. Late Feb 2027", Stage: "Carpentry", Type: "Delivery", Milestone: "Kitchen & Laundry Appliances Delivery", Owner: "Partner A / Partner B", Status: "Planned", "Dependencies / Notes": "Coordinate hob cutout & cabinet clearances with carpenter" },
-    { _row: 7, "Target Date": "Est. Mar 2027", Stage: "Handover", Type: "Handoff Gate", Milestone: "Defect Inspection & Tranche 4 (5%) Release", Owner: "Partner A / Partner B", Status: "Planned", "Dependencies / Notes": "Release final 5% only after snag list is cleared" }
+    { _row: 6, "Target Date": "Est. Late Feb 2027", Stage: "Carpentry", Type: "Delivery", Milestone: "Kitchen & Laundry Appliances Delivery", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Coordinate hob cutout & cabinet clearances with carpenter" },
+    { _row: 7, "Target Date": "Est. Mar 2027", Stage: "Handover", Type: "Handoff Gate", Milestone: "Defect Inspection & Tranche 4 (5%) Release", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Release final 5% only after snag list is cleared" }
   ],
   designFiles: []
 };
@@ -65,7 +62,6 @@ let STATE = {
   mode: "unpaired", // unpaired | demo | live
   data: null,
   tab: "home",
-  todoOwnerFilter: "ALL", // ALL | P1 | P2 | TOGETHER
   scheduleTypeFilter: "ALL",
   showDoneMilestones: true,
   designGroup: "ALL",
@@ -124,26 +120,6 @@ function getConfig(key, fallback = "") {
   return hit && hit.Value !== "" && hit.Value !== undefined ? hit.Value : fallback;
 }
 
-function getPartnerNames() {
-  let p1 = String(getConfig("Partner 1", "")).trim();
-  let p2 = String(getConfig("Partner 2", "")).trim();
-  if (!p1 || !p2) {
-    const open = (STATE.data && STATE.data.openItems) || [];
-    for (const it of open) {
-      const o = String(it.Owner || "").trim();
-      const m = o.match(/^([A-Za-z0-9]{2,12})\s*[/&]\s*([A-Za-z0-9]{2,12})$/);
-      if (m && !/^(me|owner|partner)$/i.test(m[1])) {
-        p1 = p1 || m[1];
-        p2 = p2 || m[2];
-        break;
-      }
-    }
-  }
-  p1 = p1 || "Partner A";
-  p2 = p2 || "Partner B";
-  return { p1, p2, both: `${p1} / ${p2}` };
-}
-
 function getIdShortName() {
   const firm = String(getConfig("ID Firm", "")).trim();
   const paren = firm.match(/\(([^)]+)\)/);
@@ -160,35 +136,11 @@ function isIdChaseItem(it) {
   return status.includes("waiting") || owner.includes("id") || owner.includes("designer") || matchesIdName;
 }
 
-function classifyTodoOwner(ownerStr) {
-  const { p1, p2 } = getPartnerNames();
-  const raw = String(ownerStr || "").trim();
-  const low = raw.toLowerCase();
-  const hasP1 = low.includes(p1.toLowerCase());
-  const hasP2 = low.includes(p2.toLowerCase());
-  if ((hasP1 && hasP2) || /together|both|me\s*\/\s*partner|owner/i.test(low) || !raw) return "TOGETHER";
-  if (hasP1) return "P1";
-  if (hasP2) return "P2";
-  return "OTHER";
-}
-
-function matchesTodoOwnerFilter(it, filter) {
-  if (filter === "ALL") return true;
-  const kind = classifyTodoOwner(it.Owner);
-  if (filter === "TOGETHER") return kind === "TOGETHER";
-  if (filter === "P1") return kind === "P1" || kind === "TOGETHER";
-  if (filter === "P2") return kind === "P2" || kind === "TOGETHER";
-  return true;
-}
-
 function ownerBadge(ownerStr) {
-  const raw = String(ownerStr || "").trim() || "Together";
-  const kind = classifyTodoOwner(raw);
-  let cls = "bg-slate-800 text-slate-300 border-slate-700";
-  if (kind === "P1") cls = "bg-sky-500/15 text-sky-300 border-sky-500/35";
-  else if (kind === "P2") cls = "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/35";
-  else if (kind === "TOGETHER") cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
-  else if (/id|designer/i.test(raw) || isIdChaseItem({ Owner: raw })) cls = "bg-amber-500/15 text-amber-300 border-amber-500/35";
+  const raw = String(ownerStr || "").trim() || "Us";
+  let cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+  if (/vendor/i.test(raw)) cls = "bg-slate-800 text-slate-300 border-slate-700";
+  else if (isIdChaseItem({ Owner: raw, Status: "" })) cls = "bg-amber-500/15 text-amber-300 border-amber-500/35";
   return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap ${cls}">${esc(raw)}</span>`;
 }
 
@@ -356,15 +308,13 @@ function renderHeader() {
 function renderHome() {
   const currentStage = String(getConfig("Current Stage", "Design & 3D"));
   const stageIdx = Math.max(0, STAGES.findIndex(s => s.name.toLowerCase() === currentStage.toLowerCase()));
-  const { p1, p2 } = getPartnerNames();
   const idLabel = getIdShortName();
 
   const allOpen = (STATE.data.openItems || []).slice();
   const myTodos = allOpen.filter(it => !isIdChaseItem(it)).sort((a, b) => Number(isDone(a)) - Number(isDone(b)) || priorityRank(a.Priority) - priorityRank(b.Priority));
   const idChase = allOpen.filter(it => isIdChaseItem(it)).sort((a, b) => Number(isDone(a)) - Number(isDone(b)) || priorityRank(a.Priority) - priorityRank(b.Priority));
 
-  const ownerFilteredTodos = myTodos.filter(it => matchesTodoOwnerFilter(it, STATE.todoOwnerFilter));
-  const visibleTodos = STATE.showCompletedTodos ? ownerFilteredTodos : ownerFilteredTodos.filter(it => !isDone(it));
+  const visibleTodos = STATE.showCompletedTodos ? myTodos : myTodos.filter(it => !isDone(it));
   const visibleChase = idChase.filter(it => !isDone(it));
 
   // Honest cashflow math: never subtract unapproved VO credits from signed Committed Due
@@ -386,13 +336,6 @@ function renderHome() {
     : startDiff > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 border border-sky-500/35 text-sky-300">Starts in ${startDiff}d (${esc(renoStart)})</span>`
     : startDiff === 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">Starts Today!</span>`
     : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">Day ${Math.abs(startDiff) + 1} of Reno</span>`;
-
-  const ownerFilters = [
-    { id: "ALL", label: "All" },
-    { id: "P1", label: p1 },
-    { id: "P2", label: p2 },
-    { id: "TOGETHER", label: "Together" }
-  ];
 
   return `
     <!-- Stage Progress Bar -->
@@ -427,18 +370,15 @@ function renderHome() {
 
     <!-- Main 2-Column Hero: Our To-Dos + Chase ID -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-      <!-- Our To-Dos (Two-Person Friendly) -->
+      <!-- Our To-Dos -->
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3 flex flex-col justify-between">
         <div class="space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="text-sm font-bold text-slate-100">Our To-Dos</h2>
-              <p class="text-[11px] text-slate-400">${myTodos.filter(x => !isDone(x)).length} open items across ${esc(p1)} &amp; ${esc(p2)}</p>
+              <p class="text-[11px] text-slate-400">${myTodos.filter(x => !isDone(x)).length} open items to decide or action together</p>
             </div>
             <button type="button" onclick="STATE.showCompletedTodos=!STATE.showCompletedTodos;render()" class="min-h-[32px] px-2 py-1 rounded-lg text-[11px] text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">${STATE.showCompletedTodos ? "Hide done" : "Show done"}</button>
-          </div>
-          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter to-dos by owner">
-            ${ownerFilters.map(f => `<button type="button" onclick="STATE.todoOwnerFilter='${f.id}';render()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${STATE.todoOwnerFilter === f.id ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${esc(f.label)}</button>`).join("")}
           </div>
           <div class="space-y-2">
             ${visibleTodos.length ? visibleTodos.map(it => {
@@ -452,7 +392,6 @@ function renderHome() {
                   <div class="flex items-center justify-between gap-1.5 flex-wrap">
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="text-[11px] font-semibold text-sky-400">${esc(it["Topic / Room"])}</span>
-                      ${ownerBadge(it.Owner)}
                       ${cost !== 0 ? `<span class="text-[11px] font-bold tabular-nums ${cost < 0 ? "text-emerald-400" : "text-amber-300"}">${cost > 0 ? "+" : ""}${fmtSGD(cost)}</span>` : ""}
                     </div>
                     ${priorityPill(it.Priority)}
@@ -461,10 +400,10 @@ function renderHome() {
                   ${it["Resolution / Next Step"] ? `<div class="text-[11px] text-slate-400">${esc(it["Resolution / Next Step"])}</div>` : ""}
                 </div>
               </div>`;
-            }).join("") : `<div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800 text-xs text-slate-400 text-center">All caught up for this filter!</div>`}
+            }).join("") : `<div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800 text-xs text-slate-400 text-center">All caught up! No open to-dos.</div>`}
           </div>
         </div>
-        <button type="button" onclick="openAddModal('TOGETHER')" class="w-full min-h-[42px] mt-2 rounded-xl border border-dashed border-slate-700 hover:border-sky-500/60 hover:bg-slate-800/50 text-xs font-semibold text-slate-300 transition">+ Add To-Do</button>
+        <button type="button" onclick="openAddModal('Us')" class="w-full min-h-[42px] mt-2 rounded-xl border border-dashed border-slate-700 hover:border-sky-500/60 hover:bg-slate-800/50 text-xs font-semibold text-slate-300 transition">+ Add To-Do</button>
       </div>
 
       <!-- Chase ID -->
@@ -509,11 +448,14 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- Upcoming Milestones & Deliveries Strip -->
+    <!-- Upcoming Next Steps & Milestones Strip -->
     <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Upcoming Milestones &amp; Handoff Gates</h2>
-        <button type="button" onclick="setTab('schedule')" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-semibold text-sky-300 hover:bg-slate-800 transition">Full Schedule →</button>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Upcoming Next Steps &amp; Milestones</h2>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openMilestoneModal()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">+ Add Next Step</button>
+          <button type="button" onclick="setTab('schedule')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold text-sky-300 hover:bg-slate-800 transition">Full Schedule →</button>
+        </div>
       </div>
       ${upcoming.length ? `
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -742,7 +684,7 @@ function renderDesign() {
                   </div>`).join("")}
                 </div>
               ` : ""}
-              <button type="button" onclick="openAddModal('TOGETHER', '${esc(room === "General / Cross-Room" ? "" : room)}')" class="w-full min-h-[38px] py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-sky-300 transition">+ Add Discussion Note for ${esc(room)}</button>
+              <button type="button" onclick="openAddModal('Us', '${esc(room === "General / Cross-Room" ? "" : room)}')" class="w-full min-h-[38px] py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-sky-300 transition">+ Add Discussion Note for ${esc(room)}</button>
             </article>`;
           }).join("")}
         </div>
@@ -1142,23 +1084,20 @@ async function updateStage(stageName) {
 }
 
 function populateOwnerSelect(selectId, defaultVal) {
-  const { p1, p2, both } = getPartnerNames();
   const idLabel = getIdShortName();
   const sel = document.getElementById(selectId);
   const opts = [
-    { value: both, label: `${both} (Together)` },
-    { value: p1, label: p1 },
-    { value: p2, label: p2 },
+    { value: "Us", label: "Us (Together)" },
     { value: idLabel === "ID" ? "ID" : idLabel, label: `${idLabel} (ID Chase)` },
     { value: "Vendor", label: "Vendor" }
   ];
   sel.innerHTML = opts.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
-  if (defaultVal === "ID") sel.value = opts[3].value;
-  else if (defaultVal === "TOGETHER" || defaultVal === "Owner") sel.value = opts[0].value;
-  else if (opts.some(o => o.value === defaultVal)) sel.value = defaultVal;
+  if (defaultVal === "ID") sel.value = opts[1].value;
+  else if (defaultVal === "Vendor") sel.value = opts[2].value;
+  else sel.value = opts[0].value;
 }
 
-function openAddModal(defaultOwner = "TOGETHER", prefillTopic = "") {
+function openAddModal(defaultOwner = "Us", prefillTopic = "") {
   document.getElementById("addItemForm").reset();
   populateOwnerSelect("fOwner", defaultOwner);
   document.getElementById("fTopic").value = prefillTopic;
@@ -1215,11 +1154,14 @@ async function submitAddItem(ev) {
 
 function openMilestoneModal() {
   document.getElementById("milestoneForm").reset();
-  populateOwnerSelect("mOwner", "ID");
+  populateOwnerSelect("mOwner", "Us");
+  const curStage = String(getConfig("Current Stage", "Pre-Reno"));
+  const stageSel = document.getElementById("mStage");
+  if (Array.from(stageSel.options).some(o => o.value === curStage)) stageSel.value = curStage;
   document.getElementById("btnMilestoneSubmit").textContent = STATE.mode === "live" ? "Save to Trix" : "Save (Demo)";
   document.getElementById("milestoneModal").classList.remove("hidden");
   document.body.style.overflow = "hidden";
-  document.getElementById("mDate").focus();
+  document.getElementById("mTitle").focus();
 }
 
 function closeMilestoneModal() {
@@ -1243,7 +1185,7 @@ async function toggleMilestoneDone(rowNum) {
 
 async function submitMilestone(ev) {
   ev.preventDefault();
-  const targetDate = document.getElementById("mDate").value.trim();
+  const targetDate = document.getElementById("mDate").value.trim() || "TBD";
   const stage = document.getElementById("mStage").value;
   const type = document.getElementById("mType").value;
   const owner = document.getElementById("mOwner").value;
@@ -1268,7 +1210,7 @@ async function submitMilestone(ev) {
   try {
     const res = await postBridge({ action: "add_milestone", targetDate, stage, type, milestone, owner, status: "Planned", dependencies });
     if (res && res.row) newRow._row = res.row;
-    showToast(res.demo ? "Milestone added (Demo Mode)" : "Milestone saved to Trix!");
+    showToast(res.demo ? "Next step added (Demo Mode)" : "Next step saved to Trix!");
   } catch (err) {
     showToast(`Save failed: ${err.message}`, "err");
   }
