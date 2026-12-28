@@ -1,0 +1,17 @@
+{
+  "name": "Renovation Cockpit",
+  "short_name": "Reno Cockpit",
+  "description": "Zero-PII home renovation command center backed by your private Google Sheet & Drive bridge.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

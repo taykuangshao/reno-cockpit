@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Renovation Cockpit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+
+  <div class="max-w-6xl mx-auto p-3.5 sm:p-6 rc-mobile-nav-pad space-y-5">
+
+    <!-- Top App Bar -->
+    <header class="flex flex-col gap-3 pb-3.5 border-b border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="icon.svg" alt="Renovation Cockpit logo" class="w-9 h-9 rounded-xl shrink-0 shadow-md shadow-sky-900/30" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="appTitle" class="text-lg sm:text-xl font-bold tracking-tight truncate">Renovation Cockpit</h1>
+              <span id="syncPill" role="status" aria-live="polite" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 border border-slate-700 text-slate-300 whitespace-nowrap shrink-0">Not Paired</span>
+            </div>
+            <p id="appSub" class="text-xs text-slate-400 truncate">Pair once with your private Renovation Master Trix bridge to sync live</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="btnEditSheet" href="#" target="_blank" rel="noopener" class="hidden min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap transition inline-flex items-center gap-1.5">📊 <span class="hidden sm:inline">Edit Trix</span></a>
+          <button type="button" onclick="syncLive(true)" id="btnRefresh" class="hidden min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap transition">↻ Sync</button>
+          <button type="button" onclick="toggleSettings()" id="btnSettings" aria-label="Connection settings" class="min-h-[42px] min-w-[42px] px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition" title="Bridge &amp; Partner Pairing">⚙️</button>
+        </div>
+      </div>
+
+      <!-- Primary 5-Tab Navigation -->
+      <nav id="mainTabs" aria-label="Primary sections" class="hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-5 border-t border-slate-800 rc-bottom-bar md:static md:inset-auto md:z-auto md:inline-flex md:flex-nowrap md:items-center md:gap-1 md:rounded-xl md:border md:border-slate-800 md:p-1 md:w-fit"></nav>
+    </header>
+
+    <!-- Settings / Pairing Drawer -->
+    <section id="settingsPanel" aria-label="Bridge Settings" class="hidden bg-slate-900 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4 shadow-sm shadow-black/25">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-100">Private Google Sheet Bridge &amp; Partner Pairing</h2>
+        <button type="button" onclick="toggleSettings(false)" class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-slate-800">✕ Close</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Zero renovation data is stored on GitHub. Your browser syncs directly with your private <strong>Renovation Master Trix</strong> Apps Script Web App using your 256-bit secret token.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div>
+          <label for="inpBridge" class="block text-slate-300 font-medium mb-1">Apps Script Web App URL (ends with <code>/exec</code>)</label>
+          <input id="inpBridge" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
+        <div>
+          <label for="inpToken" class="block text-slate-300 font-medium mb-1">Secret Token</label>
+          <input id="inpToken" type="password" placeholder="64-char token from initSecretToken()" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" onclick="saveCredentials()" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">Save &amp; Connect</button>
+        <button type="button" onclick="copyPartnerLink()" class="min-h-[42px] px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition">📲 Copy 1-Tap Partner Link</button>
+        <button type="button" onclick="loadDemoMode()" class="min-h-[42px] px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Preview Demo Data</button>
+        <button type="button" onclick="disconnectBridge()" class="min-h-[42px] px-3.5 py-2 rounded-lg text-xs font-medium bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 sm:ml-auto transition">Disconnect</button>
+      </div>
+      <div id="settingsMsg" class="hidden text-xs text-emerald-300 font-medium"></div>
+    </section>
+
+    <!-- Unpaired Onboarding Box -->
+    <section id="onboardingBox" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-6 sm:p-8 max-w-xl mx-auto text-center space-y-4 shadow-sm shadow-black/25">
+      <div class="text-3xl" aria-hidden="true">🏠</div>
+      <h2 class="text-lg font-bold text-slate-100">Connect Your Private Renovation Trix</h2>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        Open your <strong>1-Tap Partner Link</strong> once on this device, or paste your Apps Script Bridge URL &amp; Secret Token from <code>apps_script/Code.gs</code>. You can also preview the layout with demo data first.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="toggleSettings(true)" class="min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">Enter Bridge URL &amp; Token</button>
+        <button type="button" onclick="loadDemoMode()" class="min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Preview Demo Data</button>
+      </div>
+    </section>
+
+    <!-- Main Dynamic View -->
+    <main id="appView" class="hidden space-y-5"></main>
+
+  </div>
+
+  <!-- Add Item / Discussion Note Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-5 space-y-4 shadow-xl shadow-black/50">
+      <div class="flex items-center justify-between">
+        <h2 id="addModalTitle" class="text-sm font-bold text-slate-100">Add Open Item</h2>
+        <button type="button" onclick="closeAddModal()" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-slate-800">✕</button>
+      </div>
+      <form id="addItemForm" onsubmit="submitAddItem(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="fTopic" class="block text-slate-300 font-medium mb-1">Topic / Room</label>
+            <input id="fTopic" required placeholder="e.g. Kitchen / Aircon" class="w-full min-h-[40px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+          <div>
+            <label for="fOwner" class="block text-slate-300 font-medium mb-1">Owner</label>
+            <select id="fOwner" class="w-full min-h-[40px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
+              <option value="Owner">Me / Partner</option>
+              <option value="ID">ID (Chase List)</option>
+              <option value="Vendor">Vendor</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="fQuestion" class="block text-slate-300 font-medium mb-1">To-Do / Question / Discussion Note</label>
+          <textarea id="fQuestion" required rows="3" placeholder="What needs to be decided or chased?" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="fPriority" class="block text-slate-300 font-medium mb-1">Priority</label>
+            <select id="fPriority" class="w-full min-h-[40px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div>
+            <label for="fCost" class="block text-slate-300 font-medium mb-1">Est. Cost Impact (S$)</label>
+            <input id="fCost" type="number" step="any" placeholder="0" class="w-full min-h-[40px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+        </div>
+        <div>
+          <label for="fNextStep" class="block text-slate-300 font-medium mb-1">Next Step (Optional)</label>
+          <input id="fNextStep" placeholder="e.g. Confirm before site walkthrough" class="w-full min-h-[40px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAddModal()" class="min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Cancel</button>
+          <button type="submit" class="min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">Save to Trix</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="toastRoot" aria-live="polite" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
