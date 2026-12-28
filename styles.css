@@ -15,9 +15,13 @@ html, body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+#mainTabs.hidden {
+  display: none !important;
+}
+
 @media (max-width: 767px) {
   .rc-mobile-nav-pad {
-    padding-bottom: 5.5rem;
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

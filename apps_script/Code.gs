@@ -43,6 +43,7 @@ function doGet(e) {
     budget: readTable_(ss.getSheetByName("Budget & Payments")),
     decisions: readTable_(ss.getSheetByName("Decisions & Specs")),
     openItems: readTable_(ss.getSheetByName("Open Items")),
+    schedule: readTable_(ss.getSheetByName("Schedule")),
     config: configRows,
     designFiles: designFolderId ? scanDesignFolder_(designFolderId) : []
   };
@@ -89,7 +90,7 @@ function doPost(e) {
   if (action === "add_open_item") {
     const sh = ss.getSheetByName("Open Items");
     if (!sh) return jsonOut_({ error: "Open Items sheet missing" });
-    const owner = String(body.owner || "Owner");
+    const owner = String(body.owner || "Together");
     const status = String(body.status || (owner.toLowerCase().includes("id") ? "Waiting on ID" : "Open"));
     sh.appendRow([
       today,
@@ -101,6 +102,31 @@ function doPost(e) {
       String(body.nextStep || ""),
       String(body.priority || "Medium"),
       ""
+    ]);
+    return jsonOut_({ ok: true, action, row: sh.getLastRow() });
+  }
+
+  if (action === "toggle_milestone") {
+    const sh = ss.getSheetByName("Schedule");
+    const rowNum = Number(body.row || 0);
+    if (!sh || rowNum < 2 || rowNum > sh.getLastRow()) return jsonOut_({ error: "Invalid schedule row" });
+    const statusCol = findCol_(sh, "Status");
+    const newStatus = String(body.status || "Done");
+    if (statusCol > 0) sh.getRange(rowNum, statusCol).setValue(newStatus);
+    return jsonOut_({ ok: true, action, row: rowNum, status: newStatus });
+  }
+
+  if (action === "add_milestone") {
+    const sh = ss.getSheetByName("Schedule");
+    if (!sh) return jsonOut_({ error: "Schedule sheet missing" });
+    sh.appendRow([
+      String(body.targetDate || "TBD"),
+      String(body.stage || "Pre-Reno"),
+      String(body.type || "Milestone"),
+      String(body.milestone || ""),
+      String(body.owner || "ID"),
+      String(body.status || "Planned"),
+      String(body.dependencies || "")
     ]);
     return jsonOut_({ ok: true, action, row: sh.getLastRow() });
   }
@@ -178,12 +204,19 @@ function collectFiles_(folder, group, out) {
   while (it.hasNext()) {
     const f = it.next();
     const id = f.getId();
+    const name = f.getName();
     const mime = f.getMimeType();
     const isDoc = mime === MimeType.GOOGLE_DOCS;
+    let resolvedGroup = group;
+    if (resolvedGroup === "Brief & General") {
+      if (/floor|plan|draw|tech|layout/i.test(name)) resolvedGroup = "Floor Plan & Drawings";
+      else if (/3d|render/i.test(name)) resolvedGroup = "3D Renders";
+      else if (/site|photo/i.test(name)) resolvedGroup = "Site Photos";
+    }
     out.push({
       id: id,
-      name: f.getName(),
-      group: group,
+      name: name,
+      group: resolvedGroup,
       mime: mime,
       modified: Utilities.formatDate(f.getLastUpdated(), Session.getScriptTimeZone(), "yyyy-MM-dd"),
       previewUrl: isDoc
