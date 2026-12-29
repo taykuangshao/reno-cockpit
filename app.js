@@ -40,9 +40,9 @@ const DEMO_PAYLOAD = {
     { _row: 3, Type: "Appliance", "Room / Zone": "Kitchen", Item: "Induction Hob", "Contract Cap / Budget": "Purchased", "Selected Model / SKU": "Model IH-200", Vendor: "Retail Store", "Price (S$)": 850, "Dimensions / Cutout / Power Req": "Cutout 680x380mm; 20A dedicated isolator", Status: "Ordered", "Warranty / Delivery": "Paid • Hold for Carpentry", "Doc / Manual Link": "", Notes: "Share cutout sheet with carpenter" },
     { _row: 4, Type: "Selection", "Room / Zone": "Bathrooms", Item: "Floor & Wall Tiles", "Contract Cap / Budget": "$3.50 psf", "Selected Model / SKU": "300x600 Anti-slip R10 (Shortlist)", Vendor: "Studio Demo", "Price (S$)": 0, "Dimensions / Cutout / Power Req": "Rectified edge, matching grout", Status: "Shortlisted", "Warranty / Delivery": "Per ID contract", "Doc / Manual Link": "", Notes: "Finalize grout shade together" },
     { _row: 5, Type: "Smart Home", "Room / Zone": "Whole House", Item: "Smart Switches & Neutral Wire", "Contract Cap / Budget": "$1,500 est.", "Selected Model / SKU": "Zigbee Neutral Switches", Vendor: "DIY / Electrician", "Price (S$)": 1500, "Dimensions / Cutout / Power Req": "Neutral wire required at every switch box", Status: "Confirmed", "Warranty / Delivery": "Brief before hacking", "Doc / Manual Link": "", Notes: "Brief electrician during site walk" },
-    { _row: 6, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Smart Model", "Contract Cap / Budget": "$3,900 (1-trip) / ~$4,100 (3-trip)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4100, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Preferred", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $3,900; 3-Trip Cash Total: ~$4,100 (+$200); Piping Allowance: 50ft cap; Materials: Verify SWG22 + Class 0; Dismantling & Disposal: Not included; Installer & Warranty: 3rd-party • 1-yr workmanship; Smart System / HA: Built-in Wi-Fi" },
-    { _row: 7, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer B — Smart Model", "Contract Cap / Budget": "$4,500 (1-trip) / $4,670 (3-trip)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer B (In-house team)", "Price (S$)": 4670, "Dimensions / Cutout / Power Req": "Unlimited run; SWG22 + Class 0 included", Status: "Benchmark", "Warranty / Delivery": "3-yr in-house install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,500; 3-Trip Cash Total: $4,670 (+$170); Piping Allowance: Unlimited pipe run; Materials: Free upgrade SWG22 + Class 0; Dismantling & Disposal: Free std dismantle & disposal; Installer & Warranty: In-house • 3-yr install warranty; Smart System / HA: Built-in Wi-Fi" },
-    { _row: 8, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Standard Model", "Contract Cap / Budget": "$4,100 (1-trip) / ~$4,300 (3-trip)", "Selected Model / SKU": "Sample Standard Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4300, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Backup", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,100; 3-Trip Cash Total: ~$4,300 (+$200); Piping Allowance: 50ft cap; Materials: Verify SWG22 + Class 0; Dismantling & Disposal: Not included; Installer & Warranty: 3rd-party • 1-yr workmanship; Smart System / HA: No built-in Wi-Fi (needs add-on)" }
+    { _row: 6, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Smart Model", "Contract Cap / Budget": "~$4,100 nett (3-trip, after voucher)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4100, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Preferred", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $3,900; 3-Trip Cash Total: [+] ~$4,100 (+$200); Nett Total (incl. Vouchers): [+] ~$4,100 cash; Piping Allowance: 50ft cap; Materials: [!] Verify SWG22 + Class 0; Dismantling & Disposal: [-] Not included; Installer & Warranty: [-] 3rd-party • 1-yr workmanship; Smart System / HA: [+] Built-in Wi-Fi" },
+    { _row: 7, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer B — Smart Model", "Contract Cap / Budget": "~$4,310 nett ($4,670 - $360 voucher)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer B (In-house team)", "Price (S$)": 4310, "Dimensions / Cutout / Power Req": "50ft cap; SWG22 + Class 0 included", Status: "Benchmark", "Warranty / Delivery": "3-yr in-house install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,500; 3-Trip Cash Total: $4,670 (+$170); Nett Total (incl. Vouchers): [+] ~$4,310 nett ($4,670 - $360 voucher); Piping Allowance: 50ft cap; Materials: [+] Free upgrade SWG22 + Class 0; Dismantling & Disposal: [+] Free std dismantle & disposal; Installer & Warranty: [+] In-house • 3-yr install warranty; Smart System / HA: [+] Built-in Wi-Fi" },
+    { _row: 8, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Standard Model", "Contract Cap / Budget": "~$4,300 nett (3-trip, after voucher)", "Selected Model / SKU": "Sample Standard Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4300, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Backup", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,100; 3-Trip Cash Total: ~$4,300 (+$200); Nett Total (incl. Vouchers): ~$4,300 cash; Piping Allowance: 50ft cap; Materials: [!] Verify SWG22 + Class 0; Dismantling & Disposal: [-] Not included; Installer & Warranty: [-] 3rd-party • 1-yr workmanship; Smart System / HA: [-] No built-in Wi-Fi (needs add-on)" }
   ],
   openItems: [
     { _row: 2, Date: "2026-12-22", "Topic / Room": "Flooring VO", "Item / Question": "Confirm written VO credit for removing standard flooring from ID contract", Owner: "ID (Alex)", Status: "Waiting on ID", "Cost Impact (S$)": -6500, "Resolution / Next Step": "Get revised breakdown before Tranche 2", Priority: "High", "Last Chased": "2026-12-23" },
@@ -1051,15 +1051,17 @@ function renderDesign() {
 
 /* ---------- Tab 4: Research & Specs ---------- */
 
-function comparisonCellTone(val) {
-  const s = String(val || "");
-  if (/\b(not included|no built-in|50ft cap|1-yr|3rd-party|verify|dropped)\b/i.test(s)) {
-    return "text-amber-200 bg-amber-500/[0.06]";
+function parseCellTone(rawVal) {
+  const s = String(rawVal || "").trim();
+  const m = s.match(/^\[(\+|!|-)\]\s*(.*)$/);
+  if (m) {
+    const tag = m[1];
+    const text = m[2];
+    if (tag === "+") return { cls: "text-emerald-200 bg-emerald-500/[0.07]", icon: "✓", iconCls: "text-emerald-400", text };
+    if (tag === "!") return { cls: "text-amber-200 bg-amber-500/[0.07]", icon: "!", iconCls: "text-amber-400", text };
+    if (tag === "-") return { cls: "text-rose-200 bg-rose-500/[0.07]", icon: "✕", iconCls: "text-rose-400", text };
   }
-  if (/\b(unlimited|free|3-yr|in-house|built-in wi-fi|keeps \$)\b/i.test(s)) {
-    return "text-emerald-200 bg-emerald-500/[0.06]";
-  }
-  return "text-slate-200";
+  return { cls: "text-slate-200", icon: "", iconCls: "", text: s || "—" };
 }
 
 function setComparePair(groupTitle, i, j) {
@@ -1115,10 +1117,17 @@ function renderComparisonMatrices() {
     return `
       <section class="bg-slate-900 border border-sky-500/30 rounded-xl p-3.5 sm:p-4 space-y-3 max-w-full min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 flex-wrap min-w-0">
-            <span aria-hidden="true">⚖️</span>
-            <h2 class="text-sm font-bold text-slate-100">${esc(g.title)} — Side-by-Side Comparison</h2>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 border border-sky-500/35 text-sky-300 whitespace-nowrap">${g.options.length} options</span>
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span aria-hidden="true">⚖️</span>
+              <h2 class="text-sm font-bold text-slate-100">${esc(g.title)} — Side-by-Side Comparison</h2>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 border border-sky-500/35 text-sky-300 whitespace-nowrap">${g.options.length} options</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] text-slate-400">
+              <span><strong class="text-emerald-400">✓</strong> Advantage</span>
+              <span><strong class="text-amber-400">!</strong> Verify</span>
+              <span><strong class="text-rose-400">✕</strong> Trade-off</span>
+            </div>
           </div>
           ${docLink ? `<a href="${esc(docLink)}" target="_blank" rel="noopener" class="min-h-[34px] inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 whitespace-nowrap">📐 Full Research Doc ↗</a>` : ""}
         </div>
@@ -1138,7 +1147,7 @@ function renderComparisonMatrices() {
                         ${statusPill(o.Status || "Option")}
                       </div>
                       <div class="text-[11px] font-normal text-slate-400 mt-1">${esc(o["Selected Model / SKU"] || "")}</div>
-                      ${Number(o["Price (S$)"]) > 0 ? `<div class="mt-1.5 text-sm font-bold tabular-nums ${isPref ? "text-emerald-300" : "text-sky-300"}">${fmtSGD(o["Price (S$)"])} <span class="text-[10px] font-medium text-slate-400">3-trip est.</span></div>` : ""}
+                      ${Number(o["Price (S$)"]) > 0 ? `<div class="mt-1.5 text-sm font-bold tabular-nums ${isPref ? "text-emerald-300" : "text-sky-300"}">${fmtSGD(o["Price (S$)"])} <span class="text-[10px] font-medium text-slate-400">nett est.</span></div>` : ""}
                     </th>
                   `;
                 }).join("")}
@@ -1150,10 +1159,9 @@ function renderComparisonMatrices() {
                   <th scope="row" class="sticky left-0 z-10 bg-slate-950 px-3 py-2.5 text-[11px] font-semibold text-slate-300 align-top border-r border-slate-800">${esc(crit)}</th>
                   ${parsedMaps.map((m, idx) => {
                     const isPref = /preferred/i.test(String(g.options[idx].Status || ""));
-                    const val = m.get(crit) || "—";
-                    const tone = comparisonCellTone(val);
-                    const baseBg = tone.includes("bg-") ? "" : (isPref ? "bg-emerald-500/[0.03]" : "");
-                    return `<td class="px-3 py-2.5 align-top leading-relaxed border-r border-slate-800/60 last:border-r-0 ${tone} ${baseBg}">${esc(val)}</td>`;
+                    const cell = parseCellTone(m.get(crit));
+                    const baseBg = cell.cls.includes("bg-") ? "" : (isPref ? "bg-emerald-500/[0.03]" : "");
+                    return `<td class="px-3 py-2.5 align-top leading-relaxed border-r border-slate-800/60 last:border-r-0 ${cell.cls} ${baseBg}">${cell.icon ? `<span class="font-bold mr-1 ${cell.iconCls}" aria-hidden="true">${cell.icon}</span>` : ""}${esc(cell.text)}</td>`;
                   }).join("")}
                 </tr>
               `).join("") : `
@@ -1188,7 +1196,7 @@ function renderComparisonMatrices() {
                     ${statusPill(o.Status || "Option")}
                   </div>
                   <div class="text-xs font-bold leading-snug ${isPref ? "text-emerald-200" : "text-slate-100"}">${esc(o.Item)}</div>
-                  ${Number(o["Price (S$)"]) > 0 ? `<div class="text-sm font-bold tabular-nums ${isPref ? "text-emerald-300" : "text-sky-300"}">${fmtSGD(o["Price (S$)"])} <span class="text-[10px] font-normal text-slate-400">3-trip</span></div>` : ""}
+                  ${Number(o["Price (S$)"]) > 0 ? `<div class="text-sm font-bold tabular-nums ${isPref ? "text-emerald-300" : "text-sky-300"}">${fmtSGD(o["Price (S$)"])} <span class="text-[10px] font-normal text-slate-400">nett</span></div>` : ""}
                   <div class="text-[10px] text-slate-400 leading-snug">${esc(o["Selected Model / SKU"] || "")}</div>
                 </div>
               `;
@@ -1202,9 +1210,8 @@ function renderComparisonMatrices() {
                 <div class="px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-300">${esc(crit)}</div>
                 <div class="grid ${mobileIndices.length === 1 ? "grid-cols-1" : "grid-cols-2 divide-x divide-slate-800"}">
                   ${mobileIndices.map(idx => {
-                    const val = parsedMaps[idx].get(crit) || "—";
-                    const tone = comparisonCellTone(val);
-                    return `<div class="p-2.5 text-[11px] leading-relaxed min-w-0 break-words ${tone}">${esc(val)}</div>`;
+                    const cell = parseCellTone(parsedMaps[idx].get(crit));
+                    return `<div class="p-2.5 text-[11px] leading-relaxed min-w-0 break-words ${cell.cls}">${cell.icon ? `<span class="font-bold mr-1 ${cell.iconCls}" aria-hidden="true">${cell.icon}</span>` : ""}${esc(cell.text)}</div>`;
                   }).join("")}
                 </div>
               </div>
