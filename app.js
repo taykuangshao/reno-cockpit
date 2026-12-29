@@ -39,7 +39,10 @@ const DEMO_PAYLOAD = {
     { _row: 2, Type: "Selection", "Room / Zone": "Living & Foyer", Item: "Whole-House Flooring", "Contract Cap / Budget": "Offset via VO", "Selected Model / SKU": "Stone-Look Vinyl Series A", Vendor: "Flooring Co", "Price (S$)": 7500, "Dimensions / Cutout / Power Req": "950 sqft, no skirting", Status: "Ordered", "Warranty / Delivery": "Est. Feb 2027 install; $1k paid", "Doc / Manual Link": "", Notes: "Confirm transition strip at toilet kerbs" },
     { _row: 3, Type: "Appliance", "Room / Zone": "Kitchen", Item: "Induction Hob", "Contract Cap / Budget": "Purchased", "Selected Model / SKU": "Model IH-200", Vendor: "Retail Store", "Price (S$)": 850, "Dimensions / Cutout / Power Req": "Cutout 680x380mm; 20A dedicated isolator", Status: "Ordered", "Warranty / Delivery": "Paid • Hold for Carpentry", "Doc / Manual Link": "", Notes: "Share cutout sheet with carpenter" },
     { _row: 4, Type: "Selection", "Room / Zone": "Bathrooms", Item: "Floor & Wall Tiles", "Contract Cap / Budget": "$3.50 psf", "Selected Model / SKU": "300x600 Anti-slip R10 (Shortlist)", Vendor: "Studio Demo", "Price (S$)": 0, "Dimensions / Cutout / Power Req": "Rectified edge, matching grout", Status: "Shortlisted", "Warranty / Delivery": "Per ID contract", "Doc / Manual Link": "", Notes: "Finalize grout shade together" },
-    { _row: 5, Type: "Smart Home", "Room / Zone": "Whole House", Item: "Smart Switches & Neutral Wire", "Contract Cap / Budget": "$1,500 est.", "Selected Model / SKU": "Zigbee Neutral Switches", Vendor: "DIY / Electrician", "Price (S$)": 1500, "Dimensions / Cutout / Power Req": "Neutral wire required at every switch box", Status: "Confirmed", "Warranty / Delivery": "Brief before hacking", "Doc / Manual Link": "", Notes: "Brief electrician during site walk" }
+    { _row: 5, Type: "Smart Home", "Room / Zone": "Whole House", Item: "Smart Switches & Neutral Wire", "Contract Cap / Budget": "$1,500 est.", "Selected Model / SKU": "Zigbee Neutral Switches", Vendor: "DIY / Electrician", "Price (S$)": 1500, "Dimensions / Cutout / Power Req": "Neutral wire required at every switch box", Status: "Confirmed", "Warranty / Delivery": "Brief before hacking", "Doc / Manual Link": "", Notes: "Brief electrician during site walk" },
+    { _row: 6, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Smart Model", "Contract Cap / Budget": "$3,900 (1-trip) / ~$4,100 (3-trip)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4100, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Preferred", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $3,900; 3-Trip Cash Total: ~$4,100 (+$200); Piping Allowance: 50ft cap; Materials: Verify SWG22 + Class 0; Dismantling & Disposal: Not included; Installer & Warranty: 3rd-party • 1-yr workmanship; Smart System / HA: Built-in Wi-Fi" },
+    { _row: 7, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer B — Smart Model", "Contract Cap / Budget": "$4,500 (1-trip) / $4,670 (3-trip)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer B (In-house team)", "Price (S$)": 4670, "Dimensions / Cutout / Power Req": "Unlimited run; SWG22 + Class 0 included", Status: "Benchmark", "Warranty / Delivery": "3-yr in-house install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,500; 3-Trip Cash Total: $4,670 (+$170); Piping Allowance: Unlimited pipe run; Materials: Free upgrade SWG22 + Class 0; Dismantling & Disposal: Free std dismantle & disposal; Installer & Warranty: In-house • 3-yr install warranty; Smart System / HA: Built-in Wi-Fi" },
+    { _row: 8, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Standard Model", "Contract Cap / Budget": "$4,100 (1-trip) / ~$4,300 (3-trip)", "Selected Model / SKU": "Sample Standard Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4300, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Backup", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,100; 3-Trip Cash Total: ~$4,300 (+$200); Piping Allowance: 50ft cap; Materials: Verify SWG22 + Class 0; Dismantling & Disposal: Not included; Installer & Warranty: 3rd-party • 1-yr workmanship; Smart System / HA: No built-in Wi-Fi (needs add-on)" }
   ],
   openItems: [
     { _row: 2, Date: "2026-12-22", "Topic / Room": "Flooring VO", "Item / Question": "Confirm written VO credit for removing standard flooring from ID contract", Owner: "ID (Alex)", Status: "Waiting on ID", "Cost Impact (S$)": -6500, "Resolution / Next Step": "Get revised breakdown before Tranche 2", Priority: "High", "Last Chased": "2026-12-23" },
@@ -140,6 +143,7 @@ let STATE = {
   roomFilter: "ALL",
   researchType: "ALL",
   researchQuery: "",
+  comparePair: {},
   budgetCat: "ALL",
   budgetStatus: "ALL",
   budgetQuery: "",
@@ -233,11 +237,47 @@ function priorityRank(p) {
 function statusPill(st) {
   const s = String(st || "");
   let cls = "bg-slate-800 text-slate-300 border-slate-700";
-  if (/Fully Paid|Confirmed|Ordered|Installed|Done|VO Approved|Decided|Completed/i.test(s)) cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
-  else if (/Deposit Paid|Committed|Shortlisted|Planned/i.test(s)) cls = "bg-sky-500/15 text-sky-300 border-sky-500/35";
+  if (/Fully Paid|Confirmed|Ordered|Installed|Done|VO Approved|Decided|Completed|Preferred/i.test(s)) cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+  else if (/Deposit Paid|Committed|Shortlisted|Planned|Benchmark/i.test(s)) cls = "bg-sky-500/15 text-sky-300 border-sky-500/35";
   else if (/Waiting|Researching|Quoted/i.test(s)) cls = "bg-amber-500/15 text-amber-300 border-amber-500/35";
   else if (/Open|Blocked|Delayed/i.test(s)) cls = "bg-rose-500/15 text-rose-300 border-rose-500/35";
   return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${cls}">${esc(s)}</span>`;
+}
+
+function isComparisonRow(d) {
+  return String((d && d.Type) || "").trim().toLowerCase() === "comparison";
+}
+
+function getComparisonGroups() {
+  const rows = ((STATE.data && STATE.data.decisions) || []).filter(isComparisonRow);
+  const map = new Map();
+  rows.forEach(r => {
+    const group = String(r["Room / Zone"] || "Quote Comparison").trim();
+    if (!map.has(group)) map.set(group, []);
+    map.get(group).push(r);
+  });
+  return Array.from(map.entries()).map(([title, options]) => ({ title, options }));
+}
+
+function parseComparisonNotes(notesStr) {
+  const raw = String(notesStr || "").trim();
+  if (!raw) return [];
+  const pairs = [];
+  raw.split(/\s*;\s*/).forEach(part => {
+    const idx = part.indexOf(":");
+    if (idx > 0) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim();
+      if (k && v) pairs.push([k, v]);
+    }
+  });
+  return pairs;
+}
+
+function jumpToComparison() {
+  STATE.researchType = "Comparison";
+  STATE.researchQuery = "";
+  setTab("research");
 }
 
 function priorityPill(p) {
@@ -296,7 +336,7 @@ function getScheduleRows() {
       "Dependencies / Notes": "From Budget & Payments"
     });
   });
-  const decRows = (STATE.data && STATE.data.decisions) || [];
+  const decRows = ((STATE.data && STATE.data.decisions) || []).filter(d => !isComparisonRow(d));
   decRows.filter(d => d["Warranty / Delivery"] && /est\.|before|install|deliver|jan|feb|mar|apr|may|jun/i.test(String(d["Warranty / Delivery"]))).forEach((d, idx) => {
     derived.push({
       _row: -(50 + idx),
@@ -543,6 +583,41 @@ function renderHome() {
         </div>
       ` : `<div class="text-xs text-slate-400">No upcoming milestones logged yet. Tap Full Schedule to add handoff gates and deliveries.</div>`}
     </section>
+
+    ${(() => {
+      const compGroups = getComparisonGroups();
+      if (!compGroups.length) return "";
+      return compGroups.map(g => {
+        const pref = g.options.find(o => /preferred/i.test(String(o.Status || ""))) || g.options[0];
+        return `
+          <section class="bg-slate-900 border border-sky-500/30 rounded-xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span aria-hidden="true">⚖️</span>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-sky-300 truncate">Quote Comparison: ${esc(g.title)}</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 whitespace-nowrap">${g.options.length} options</span>
+              </div>
+              <button type="button" onclick="jumpToComparison()" class="min-h-[34px] px-3 py-1 rounded-lg text-[11px] font-semibold bg-sky-700 hover:bg-sky-600 text-white transition whitespace-nowrap">Compare Side-by-Side →</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${g.options.map(o => {
+                const isPref = o === pref && /preferred/i.test(String(o.Status || ""));
+                return `
+                  <button type="button" onclick="jumpToComparison()" class="text-left p-2.5 rounded-lg border transition ${isPref ? "bg-emerald-500/10 border-emerald-500/35 hover:border-emerald-400/60" : "bg-slate-950/75 border-slate-800 hover:border-slate-700"} space-y-1">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="text-xs font-bold text-slate-100 truncate">${esc(o.Item)}</span>
+                      ${statusPill(o.Status || "Option")}
+                    </div>
+                    <div class="text-xs font-semibold tabular-nums ${isPref ? "text-emerald-300" : "text-slate-200"}">${esc(o["Contract Cap / Budget"] || fmtSGD(o["Price (S$)"]))}</div>
+                    <div class="text-[11px] text-slate-400 line-clamp-1">${esc(o["Warranty / Delivery"] || o.Vendor || "")}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    })()}
 
     <!-- Honest Budget Burn Strip -->
     <button type="button" onclick="setTab('budget')" class="w-full text-left bg-slate-900 hover:border-slate-700 border border-slate-800 rounded-xl p-4 space-y-2.5 transition">
@@ -867,7 +942,7 @@ function renderDesign() {
   const currentFile = filteredFiles.find(f => f.id === STATE.selectedDesignId) || filteredFiles[0] || null;
 
   // Group decisions by real rooms; route unmatched cross-room open items to General / Cross-Room
-  const decisions = STATE.data.decisions || [];
+  const decisions = (STATE.data.decisions || []).filter(d => !isComparisonRow(d));
   const openItems = (STATE.data.openItems || []).filter(it => !isDone(it));
   const roomsMap = {};
   decisions.forEach(d => {
@@ -976,15 +1051,184 @@ function renderDesign() {
 
 /* ---------- Tab 4: Research & Specs ---------- */
 
+function comparisonCellTone(val) {
+  const s = String(val || "");
+  if (/\b(not included|no built-in|50ft cap|1-yr|3rd-party|verify|dropped)\b/i.test(s)) {
+    return "text-amber-200 bg-amber-500/[0.06]";
+  }
+  if (/\b(unlimited|free|3-yr|in-house|built-in wi-fi|keeps \$)\b/i.test(s)) {
+    return "text-emerald-200 bg-emerald-500/[0.06]";
+  }
+  return "text-slate-200";
+}
+
+function setComparePair(groupTitle, i, j) {
+  STATE.comparePair[groupTitle] = [i, j];
+  const compEl = document.getElementById("comparisonSlot");
+  if (compEl) compEl.innerHTML = renderComparisonMatrices();
+}
+
+function shortCompareLabel(itemStr) {
+  return String(itemStr || "").replace(/\s*—\s*/g, " · ");
+}
+
+function renderComparisonMatrices() {
+  if (STATE.researchType !== "ALL" && STATE.researchType !== "Comparison") return "";
+  const q = STATE.researchQuery.trim().toLowerCase();
+  const groups = getComparisonGroups().filter(g => {
+    if (!q) return true;
+    const hay = `${g.title} ${g.options.map(o => `${o.Item} ${o.Vendor} ${o["Selected Model / SKU"]} ${o["Dimensions / Cutout / Power Req"]} ${o["Warranty / Delivery"]} ${o.Notes}`).join(" ")}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!groups.length) {
+    if (STATE.researchType === "Comparison") {
+      return `<div class="p-6 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 text-center">No comparisons match "${esc(STATE.researchQuery)}".</div>`;
+    }
+    return "";
+  }
+
+  return groups.map(g => {
+    const parsedMaps = g.options.map(o => new Map(parseComparisonNotes(o.Notes)));
+    const criteriaOrder = [];
+    parsedMaps.forEach(m => {
+      m.forEach((_, k) => {
+        if (!criteriaOrder.includes(k)) criteriaOrder.push(k);
+      });
+    });
+    const docLink = (g.options.find(o => o["Doc / Manual Link"]) || {})["Doc / Manual Link"] || "";
+
+    // Resolve active 2-option pair for mobile side-by-side view
+    const maxIdx = g.options.length - 1;
+    const savedPair = STATE.comparePair[g.title];
+    const [idxA, idxB] = (savedPair && savedPair[0] <= maxIdx && savedPair[1] <= maxIdx && savedPair[0] !== savedPair[1])
+      ? savedPair
+      : [0, Math.min(1, maxIdx)];
+    const mobilePairs = [];
+    for (let i = 0; i < g.options.length; i++) {
+      for (let j = i + 1; j < g.options.length; j++) {
+        mobilePairs.push([i, j]);
+      }
+    }
+    const mobileIndices = g.options.length === 1 ? [0] : [idxA, idxB];
+
+    return `
+      <section class="bg-slate-900 border border-sky-500/30 rounded-xl p-3.5 sm:p-4 space-y-3 max-w-full min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap min-w-0">
+            <span aria-hidden="true">⚖️</span>
+            <h2 class="text-sm font-bold text-slate-100">${esc(g.title)} — Side-by-Side Comparison</h2>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 border border-sky-500/35 text-sky-300 whitespace-nowrap">${g.options.length} options</span>
+          </div>
+          ${docLink ? `<a href="${esc(docLink)}" target="_blank" rel="noopener" class="min-h-[34px] inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 whitespace-nowrap">📐 Full Research Doc ↗</a>` : ""}
+        </div>
+
+        <!-- Desktop: Full Multi-Column Comparison Table -->
+        <div class="hidden md:block max-w-full overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+          <table class="w-full min-w-[680px] text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800">
+                <th scope="col" class="sticky left-0 z-10 bg-slate-950 px-3 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 w-44 align-bottom border-r border-slate-800">Criteria</th>
+                ${g.options.map(o => {
+                  const isPref = /preferred/i.test(String(o.Status || ""));
+                  return `
+                    <th scope="col" class="px-3 py-3 align-top border-r border-slate-800/70 last:border-r-0 ${isPref ? "bg-emerald-500/10" : "bg-slate-900/60"}">
+                      <div class="flex items-start justify-between gap-1.5 flex-wrap">
+                        <span class="text-sm font-bold ${isPref ? "text-emerald-200" : "text-slate-100"}">${esc(o.Item)}</span>
+                        ${statusPill(o.Status || "Option")}
+                      </div>
+                      <div class="text-[11px] font-normal text-slate-400 mt-1">${esc(o["Selected Model / SKU"] || "")}</div>
+                      ${Number(o["Price (S$)"]) > 0 ? `<div class="mt-1.5 text-sm font-bold tabular-nums ${isPref ? "text-emerald-300" : "text-sky-300"}">${fmtSGD(o["Price (S$)"])} <span class="text-[10px] font-medium text-slate-400">3-trip est.</span></div>` : ""}
+                    </th>
+                  `;
+                }).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              ${criteriaOrder.length ? criteriaOrder.map(crit => `
+                <tr class="hover:bg-slate-900/40">
+                  <th scope="row" class="sticky left-0 z-10 bg-slate-950 px-3 py-2.5 text-[11px] font-semibold text-slate-300 align-top border-r border-slate-800">${esc(crit)}</th>
+                  ${parsedMaps.map((m, idx) => {
+                    const isPref = /preferred/i.test(String(g.options[idx].Status || ""));
+                    const val = m.get(crit) || "—";
+                    const tone = comparisonCellTone(val);
+                    const baseBg = tone.includes("bg-") ? "" : (isPref ? "bg-emerald-500/[0.03]" : "");
+                    return `<td class="px-3 py-2.5 align-top leading-relaxed border-r border-slate-800/60 last:border-r-0 ${tone} ${baseBg}">${esc(val)}</td>`;
+                  }).join("")}
+                </tr>
+              `).join("") : `
+                <tr>
+                  <th scope="row" class="sticky left-0 z-10 bg-slate-950 px-3 py-2.5 text-[11px] font-semibold text-slate-300 align-top border-r border-slate-800">Specs / Notes</th>
+                  ${g.options.map(o => `<td class="px-3 py-2.5 text-slate-200 align-top">${esc(o["Dimensions / Cutout / Power Req"] || o.Notes || "—")}</td>`).join("")}
+                </tr>
+              `}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile: 2-Option VS Picker + Full-Width Criterion Rows (Zero Horizontal Scroll) -->
+        <div class="md:hidden space-y-2.5 max-w-full min-w-0">
+          ${mobilePairs.length > 1 ? `
+            <div class="flex flex-wrap gap-1.5">
+              ${mobilePairs.map(([i, j]) => {
+                const active = i === idxA && j === idxB;
+                return `<button type="button" onclick="setComparePair('${esc(g.title)}', ${i}, ${j})" class="min-h-[34px] px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition border max-w-full text-left leading-snug ${active ? "bg-sky-700 border-sky-500 text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:text-white"}">${esc(shortCompareLabel(g.options[i].Item))} <span class="opacity-70">vs</span> ${esc(shortCompareLabel(g.options[j].Item))}</button>`;
+              }).join("")}
+            </div>
+          ` : ""}
+
+          <!-- Mobile Side-by-Side Option Headers -->
+          <div class="grid ${mobileIndices.length === 1 ? "grid-cols-1" : "grid-cols-2"} gap-2">
+            ${mobileIndices.map(idx => {
+              const o = g.options[idx];
+              const isPref = /preferred/i.test(String(o.Status || ""));
+              return `
+                <div class="p-2.5 rounded-xl border min-w-0 space-y-1 ${isPref ? "bg-emerald-500/10 border-emerald-500/35" : "bg-slate-950 border-slate-800"}">
+                  <div class="flex items-center justify-between gap-1 flex-wrap">
+                    ${statusPill(o.Status || "Option")}
+                  </div>
+                  <div class="text-xs font-bold leading-snug ${isPref ? "text-emerald-200" : "text-slate-100"}">${esc(o.Item)}</div>
+                  ${Number(o["Price (S$)"]) > 0 ? `<div class="text-sm font-bold tabular-nums ${isPref ? "text-emerald-300" : "text-sky-300"}">${fmtSGD(o["Price (S$)"])} <span class="text-[10px] font-normal text-slate-400">3-trip</span></div>` : ""}
+                  <div class="text-[10px] text-slate-400 leading-snug">${esc(o["Selected Model / SKU"] || "")}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Mobile Full-Width Criterion Rows -->
+          <div class="space-y-2">
+            ${criteriaOrder.map(crit => `
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 overflow-hidden">
+                <div class="px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-300">${esc(crit)}</div>
+                <div class="grid ${mobileIndices.length === 1 ? "grid-cols-1" : "grid-cols-2 divide-x divide-slate-800"}">
+                  ${mobileIndices.map(idx => {
+                    const val = parsedMaps[idx].get(crit) || "—";
+                    const tone = comparisonCellTone(val);
+                    return `<div class="p-2.5 text-[11px] leading-relaxed min-w-0 break-words ${tone}">${esc(val)}</div>`;
+                  }).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  }).join("");
+}
+
 function renderResearchCards() {
+  if (STATE.researchType === "Comparison") return "";
   const q = STATE.researchQuery.trim().toLowerCase();
   const items = (STATE.data.decisions || []).filter(d => {
+    if (isComparisonRow(d)) return false;
     if (STATE.researchType !== "ALL" && d.Type !== STATE.researchType) return false;
     if (q && !`${d.Item} ${d["Room / Zone"]} ${d["Selected Model / SKU"]} ${d["Dimensions / Cutout / Power Req"]} ${d["Warranty / Delivery"]} ${d.Notes}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
   if (!items.length) {
+    const hasCompMatches = STATE.researchType === "ALL" && renderComparisonMatrices().length > 0;
+    if (hasCompMatches) return "";
     return `<div class="md:col-span-2 p-6 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 text-center">No specs match "${esc(STATE.researchQuery)}".</div>`;
   }
 
@@ -1017,21 +1261,30 @@ function renderResearchCards() {
 }
 
 function updateResearchList() {
+  const compEl = document.getElementById("comparisonSlot");
+  if (compEl) compEl.innerHTML = renderComparisonMatrices();
   const el = document.getElementById("researchList");
   if (el) el.innerHTML = renderResearchCards();
 }
 
 function renderResearch() {
-  const types = ["ALL", "Selection", "Appliance", "Smart Home"];
+  const hasComparisons = getComparisonGroups().length > 0;
+  const types = hasComparisons
+    ? ["ALL", "Comparison", "Selection", "Appliance", "Smart Home"]
+    : ["ALL", "Selection", "Appliance", "Smart Home"];
   return `
     <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         <input id="researchSearch" type="search" value="${esc(STATE.researchQuery)}" oninput="STATE.researchQuery=this.value;updateResearchList()" placeholder="Search aircon, tiles, lock, cutout dimensions..." class="flex-1 min-w-[200px] min-h-[40px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100" />
         <div class="flex flex-wrap gap-1.5">
-          ${types.map(t => `<button type="button" onclick="STATE.researchType='${t}';render()" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition ${STATE.researchType === t ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${t === "ALL" ? "All" : t}</button>`).join("")}
+          ${types.map(t => `<button type="button" onclick="STATE.researchType='${t}';render()" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition ${STATE.researchType === t ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${t === "ALL" ? "All" : t === "Comparison" ? "⚖️ Comparisons" : t}</button>`).join("")}
         </div>
       </div>
     </section>
+
+    <div id="comparisonSlot" class="space-y-4">
+      ${renderComparisonMatrices()}
+    </div>
 
     <section id="researchList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
       ${renderResearchCards()}
