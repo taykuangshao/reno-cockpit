@@ -51,7 +51,7 @@ function doGet(e) {
 
   const payload = {
     updatedAt: new Date().toISOString(),
-    bridgeVersion: 2,
+    bridgeVersion: 3,
     capabilities: { nativePreview: true },
     sheetTitle: ss.getName(),
     sheetUrl: ss.getUrl(),
@@ -59,6 +59,7 @@ function doGet(e) {
     decisions: readTable_(ss.getSheetByName("Decisions & Specs")),
     openItems: readTable_(ss.getSheetByName("Open Items")),
     schedule: readTable_(ss.getSheetByName("Schedule")),
+    voUpdates: readTable_(ss.getSheetByName("VO & Updates")),
     config: configRows,
     designFiles: designFolderId ? scanDesignFolder_(designFolderId) : []
   };
@@ -158,6 +159,39 @@ function doPost(e) {
     }
     sh.appendRow(["Current Stage", String(body.stage || "Design & 3D"), "Setting", ""]);
     return jsonOut_({ ok: true, action, stage: body.stage });
+  }
+
+  if (action === "add_vo_update") {
+    let sh = ss.getSheetByName("VO & Updates");
+    if (!sh) {
+      sh = ss.insertSheet("VO & Updates");
+      sh.appendRow(["Date", "Kind", "VO # / Ref", "Room / Area", "Description", "Amount (S$)", "Status", "Notes / Doc Link"]);
+    }
+    const kind = String(body.kind || "VO Add-on");
+    let amount = Number(body.amount || 0);
+    if (kind === "VO Credit" && amount > 0) amount = -amount;
+    const defaultStatus = kind === "ID Update" ? "Logged" : (amount !== 0 ? "Quoted" : "Pending Quote");
+    sh.appendRow([
+      String(body.date || today),
+      kind,
+      String(body.ref || (kind === "ID Update" ? "Site Walk" : "TBD")),
+      String(body.room || "Whole House"),
+      String(body.description || ""),
+      amount,
+      String(body.status || defaultStatus),
+      String(body.notes || "")
+    ]);
+    return jsonOut_({ ok: true, action, row: sh.getLastRow() });
+  }
+
+  if (action === "update_vo_status") {
+    const sh = ss.getSheetByName("VO & Updates");
+    const rowNum = Number(body.row || 0);
+    if (!sh || rowNum < 2 || rowNum > sh.getLastRow()) return jsonOut_({ error: "Invalid VO row" });
+    const statusCol = findCol_(sh, "Status");
+    const newStatus = String(body.status || "Approved");
+    if (statusCol > 0) sh.getRange(rowNum, statusCol).setValue(newStatus);
+    return jsonOut_({ ok: true, action, row: rowNum, status: newStatus });
   }
 
   return jsonOut_({ error: "Unknown action: " + action });

@@ -32,6 +32,7 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="setTab('vault')" id="btnVault" class="hidden min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap transition inline-flex items-center gap-1.5" title="Google Drive Vault">📁 <span class="hidden sm:inline">Vault</span></button>
           <a id="btnEditSheet" href="#" target="_blank" rel="noopener" class="hidden min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap transition inline-flex items-center gap-1.5" title="Open Google Sheet">📊 <span class="hidden sm:inline">Edit Trix</span></a>
           <button type="button" onclick="syncLive(true)" id="btnRefresh" class="hidden min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 whitespace-nowrap transition" title="Sync now">↻ <span class="hidden sm:inline">Sync</span></button>
           <button type="button" onclick="toggleSettings()" id="btnSettings" aria-label="Connection settings" class="min-h-[40px] min-w-[40px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition" title="Bridge &amp; Partner Pairing">⚙️</button>
@@ -187,6 +188,65 @@
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" onclick="closeMilestoneModal()" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Cancel</button>
           <button type="submit" id="btnMilestoneSubmit" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">Save to Trix</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add VO / ID Update Modal -->
+  <div id="voModal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="voModalTitle">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full my-auto p-4 sm:p-5 space-y-4 shadow-xl shadow-black/50 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="voModalTitle" class="text-sm font-bold text-slate-100">Log VO / ID Update</h2>
+        <button type="button" onclick="closeVoModal()" aria-label="Close modal" class="min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-slate-800">✕</button>
+      </div>
+      <form id="voForm" onsubmit="submitVoUpdate(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="vKind" class="block text-slate-300 font-medium mb-1">Type</label>
+            <select id="vKind" onchange="syncVoModalDefaults()" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
+              <option value="VO Add-on" selected>VO Add-on (+$)</option>
+              <option value="VO Credit">VO Credit (-$)</option>
+              <option value="ID Update">ID Update (No Cost)</option>
+            </select>
+          </div>
+          <div>
+            <label for="vRef" class="block text-slate-300 font-medium mb-1">VO # / Ref</label>
+            <input id="vRef" placeholder="e.g. VO-01 or Site Walk" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="vRoom" class="block text-slate-300 font-medium mb-1">Room / Area</label>
+            <input id="vRoom" required placeholder="e.g. Bedrooms / Whole House" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+          <div>
+            <label for="vAmount" class="block text-slate-300 font-medium mb-1">Amount (S$) <span class="text-slate-500 font-normal">(0 = TBD)</span></label>
+            <input id="vAmount" type="number" step="any" placeholder="0" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+        </div>
+        <div>
+          <label for="vDesc" class="block text-slate-300 font-medium mb-1">Scope Change / Update</label>
+          <textarea id="vDesc" required rows="2" placeholder="What was added, omitted, or agreed with ID?" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="vStatus" class="block text-slate-300 font-medium mb-1">Status</label>
+            <select id="vStatus" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
+              <option value="Pending Quote" selected>Pending Quote</option>
+              <option value="Quoted">Quoted</option>
+              <option value="Approved">Approved</option>
+              <option value="Logged">Logged</option>
+            </select>
+          </div>
+          <div>
+            <label for="vNotes" class="block text-slate-300 font-medium mb-1">Notes / Link <span class="text-slate-500 font-normal">(Optional)</span></label>
+            <input id="vNotes" placeholder="Unit rate check or Drive link" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeVoModal()" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Cancel</button>
+          <button type="submit" id="btnVoSubmit" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">Save to Trix</button>
         </div>
       </form>
     </div>
