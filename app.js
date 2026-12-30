@@ -19,11 +19,14 @@ const DEMO_PAYLOAD = {
     { Key: "Budget Cap (S$)", Value: 80000, Category: "Setting", "URL / Notes": "Demo target budget" },
     { Key: "Unit", Value: "Sample 4-Room Flat", Category: "Project", "URL / Notes": "Demo Mode" },
     { Key: "ID Firm", Value: "Studio Demo (Alex)", Category: "Project", "URL / Notes": "Demo ID" },
+    { Key: "Signed Contract Sum (S$)", Value: 55000, Category: "Project", "URL / Notes": "4 tranches: 10% / 40% / 45% / 5%" },
     { Key: "Reno Start", Value: "2027-01-04", Category: "Project", "URL / Notes": "Kickoff date" },
     { Key: "Target Move-In", Value: "Q3 2027", Category: "Project", "URL / Notes": "" },
     { Key: "Current Stage", Value: "Design & 3D", Category: "Setting", "URL / Notes": "" },
     { Key: "00_Inbox", Value: "Mobile Drop Folder", Category: "Vault", "URL / Notes": "https://drive.google.com" },
-    { Key: "3D Renderings", Value: "3D Folder", Category: "Vault", "URL / Notes": "https://drive.google.com" }
+    { Key: "3D Renderings", Value: "3D Folder", Category: "Vault", "URL / Notes": "https://drive.google.com" },
+    { Key: "Signed ID Contract (PDF)", Value: "Sample_ID_Contract_Signed.pdf", Category: "Vault", "URL / Notes": "https://drive.google.com" },
+    { Key: "ID Electrical Pricing (PDF)", Value: "Sample_Electrical_Pricing.pdf", Category: "Vault", "URL / Notes": "https://drive.google.com" }
   ],
   budget: [
     { _row: 2, Date: "2026-11-20", Category: "ID Contract", Item: "ID Contract — Tranche 1 (10% Deposit)", Vendor: "Studio Demo", "Budgeted (S$)": 5500, "Committed (S$)": 5500, "Paid (S$)": 5500, Status: "Fully Paid", Payer: "Partner A", "Payment Method": "Bank Transfer", "Receipt Link": "" },
@@ -38,12 +41,20 @@ const DEMO_PAYLOAD = {
   decisions: [
     { _row: 2, Type: "Selection", "Room / Zone": "Living & Foyer", Item: "Whole-House Flooring", "Contract Cap / Budget": "Offset via VO", "Selected Model / SKU": "Stone-Look Vinyl Series A", Vendor: "Flooring Co", "Price (S$)": 7500, "Dimensions / Cutout / Power Req": "950 sqft, no skirting", Status: "Ordered", "Warranty / Delivery": "Est. Feb 2027 install; $1k paid", "Doc / Manual Link": "", Notes: "Confirm transition strip at toilet kerbs", "Buy By": "Bought" },
     { _row: 3, Type: "Appliance", "Room / Zone": "Kitchen", Item: "Induction Hob", "Contract Cap / Budget": "Purchased", "Selected Model / SKU": "Model IH-200", Vendor: "Retail Store", "Price (S$)": 850, "Dimensions / Cutout / Power Req": "Cutout 680x380mm; 20A dedicated isolator", Status: "Ordered", "Warranty / Delivery": "Paid • Hold for Carpentry", "Doc / Manual Link": "", Notes: "Share cutout sheet with carpenter", "Buy By": "Bought" },
-    { _row: 4, Type: "Selection", "Room / Zone": "Bathrooms", Item: "Floor & Wall Tiles", "Contract Cap / Budget": "$3.50 psf", "Selected Model / SKU": "300x600 Anti-slip R10 (Shortlist)", Vendor: "Studio Demo", "Price (S$)": 0, "Dimensions / Cutout / Power Req": "Rectified edge, matching grout", Status: "Confirmed", "Warranty / Delivery": "Per ID contract", "Doc / Manual Link": "", Notes: "Finalize grout shade together", "Buy By": "" },
-    { _row: 5, Type: "Smart Home", "Room / Zone": "Whole House", Item: "Smart Switches & Neutral Wire", "Contract Cap / Budget": "$1,500 est.", "Selected Model / SKU": "Zigbee Neutral Switches", Vendor: "DIY / Electrician", "Price (S$)": 1500, "Dimensions / Cutout / Power Req": "Neutral wire required at every switch box", Status: "Planned", "Warranty / Delivery": "Brief before hacking", "Doc / Manual Link": "", Notes: "Brief electrician during site walk", "Buy By": "Before Wet Works" },
-    { _row: 6, Type: "Smart Home", "Room / Zone": "Letterbox", Item: "Digital Letterbox Lock", "Contract Cap / Budget": "$20 DIY", "Selected Model / SKU": "Sample 8-Digit Keypad Cam Lock (20mm Anti-CW)", Vendor: "Local Hardware", "Price (S$)": 20, "Dimensions / Cutout / Power Req": "20mm barrel, Anti-Clockwise; add rubber washer behind nut", Status: "Planned", "Warranty / Delivery": "Buy with Main Door Lock if not bundled", "Doc / Manual Link": "", Notes: "Change Admin & User PINs on arrival", "Buy By": "Before Handover" },
-    { _row: 7, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Smart Model", "Contract Cap / Budget": "~$4,100 nett (3-trip, after voucher)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4100, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Archived", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $3,900; 3-Trip Cash Total: [+] ~$4,100 (+$200); Nett Total (incl. Vouchers): [+] ~$4,100 cash; Piping Allowance: 50ft cap; Materials: [!] Verify SWG22 + Class 0; Dismantling & Disposal: [-] Not included; Installer & Warranty: [-] 3rd-party • 1-yr workmanship; Smart System / HA: [+] Built-in Wi-Fi", "Buy By": "" },
-    { _row: 8, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer B — Smart Model", "Contract Cap / Budget": "~$4,310 nett ($4,670 - $360 voucher)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer B (In-house team)", "Price (S$)": 4310, "Dimensions / Cutout / Power Req": "50ft cap; SWG22 + Class 0 included", Status: "Selected", "Warranty / Delivery": "3-yr in-house install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,500; 3-Trip Cash Total: $4,670 (+$170); Nett Total (incl. Vouchers): [+] ~$4,310 nett ($4,670 - $360 voucher); Piping Allowance: 50ft cap; Materials: [+] Free upgrade SWG22 + Class 0; Dismantling & Disposal: [+] Free std dismantle & disposal; Installer & Warranty: [+] In-house • 3-yr install warranty; Smart System / HA: [+] Built-in Wi-Fi", "Buy By": "" },
-    { _row: 9, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Standard Model", "Contract Cap / Budget": "~$4,300 nett (3-trip, after voucher)", "Selected Model / SKU": "Sample Standard Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4300, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Archived", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,100; 3-Trip Cash Total: ~$4,300 (+$200); Nett Total (incl. Vouchers): ~$4,300 cash; Piping Allowance: 50ft cap; Materials: [!] Verify SWG22 + Class 0; Dismantling & Disposal: [-] Not included; Installer & Warranty: [-] 3rd-party • 1-yr workmanship; Smart System / HA: [-] No built-in Wi-Fi (needs add-on)", "Buy By": "" }
+    { _row: 4, Type: "Selection", "Room / Zone": "Bathrooms", Item: "Floor & Wall Tiles", "Contract Cap / Budget": "$3.50 psf", "Selected Model / SKU": "300x600 Anti-slip R10 (Confirmed)", Vendor: "Studio Demo", "Price (S$)": 0, "Dimensions / Cutout / Power Req": "Rectified edge, matching grout", Status: "Confirmed", "Warranty / Delivery": "Per ID contract", "Doc / Manual Link": "", Notes: "Finalize grout shade together", "Buy By": "" },
+    { _row: 5, Type: "Selection", "Room / Zone": "Whole House", Item: "Carpentry Laminates", "Contract Cap / Budget": "Per ID contract", "Selected Model / SKU": "TBD — Warm oak vs matte sand", Vendor: "Studio Demo", "Price (S$)": 0, "Dimensions / Cutout / Power Req": "Unlocks updated 3D renders & fabrication", Status: "Researching", "Warranty / Delivery": "Before 3D & Carpentry", "Doc / Manual Link": "", Notes: "Pair laminate samples with vinyl flooring sample", "Buy By": "" },
+    { _row: 6, Type: "Selection", "Room / Zone": "Bathrooms", Item: "Toilet Doors", "Contract Cap / Budget": "Per ID contract / VO", "Selected Model / SKU": "TBD — Bi-fold or Slide & Swing", Vendor: "Studio Demo", "Price (S$)": 0, "Dimensions / Cutout / Power Req": "Waterproof frame matching bathroom tiles", Status: "Researching", "Warranty / Delivery": "Before Wet Works", "Doc / Manual Link": "", Notes: "Confirm if included in contract or VO", "Buy By": "" },
+    { _row: 7, Type: "Smart Home", "Room / Zone": "Whole House", Item: "Smart Switches & Neutral Wire", "Contract Cap / Budget": "$1,500 est.", "Selected Model / SKU": "Zigbee Neutral Switches", Vendor: "DIY / Electrician", "Price (S$)": 1500, "Dimensions / Cutout / Power Req": "Neutral wire required at every switch box", Status: "Planned", "Warranty / Delivery": "Brief before hacking", "Doc / Manual Link": "", Notes: "Brief electrician during site walk", "Buy By": "Before Wet Works" },
+    { _row: 8, Type: "Smart Home", "Room / Zone": "Letterbox", Item: "Digital Letterbox Lock", "Contract Cap / Budget": "$20 DIY", "Selected Model / SKU": "Sample 8-Digit Keypad Cam Lock (20mm Anti-CW)", Vendor: "Local Hardware", "Price (S$)": 20, "Dimensions / Cutout / Power Req": "20mm barrel, Anti-Clockwise; add rubber washer behind nut", Status: "Planned", "Warranty / Delivery": "Buy with Main Door Lock if not bundled", "Doc / Manual Link": "", Notes: "Change Admin & User PINs on arrival", "Buy By": "Before Handover" },
+    { _row: 9, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Smart Model", "Contract Cap / Budget": "~$4,100 nett (3-trip, after voucher)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4100, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Archived", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $3,900; 3-Trip Cash Total: [+] ~$4,100 (+$200); Nett Total (incl. Vouchers): [+] ~$4,100 cash; Piping Allowance: 50ft cap; Materials: [!] Verify SWG22 + Class 0; Dismantling & Disposal: [-] Not included; Installer & Warranty: [-] 3rd-party • 1-yr workmanship; Smart System / HA: [+] Built-in Wi-Fi", "Buy By": "" },
+    { _row: 10, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer B — Smart Model", "Contract Cap / Budget": "~$4,310 nett ($4,670 - $360 voucher)", "Selected Model / SKU": "Sample Smart Inverter 9+9+12+24", Vendor: "Retailer B (In-house team)", "Price (S$)": 4310, "Dimensions / Cutout / Power Req": "50ft cap; SWG22 + Class 0 included", Status: "Selected", "Warranty / Delivery": "3-yr in-house install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,500; 3-Trip Cash Total: $4,670 (+$170); Nett Total (incl. Vouchers): [+] ~$4,310 nett ($4,670 - $360 voucher); Piping Allowance: 50ft cap; Materials: [+] Free upgrade SWG22 + Class 0; Dismantling & Disposal: [+] Free std dismantle & disposal; Installer & Warranty: [+] In-house • 3-yr install warranty; Smart System / HA: [+] Built-in Wi-Fi", "Buy By": "" },
+    { _row: 11, Type: "Comparison", "Room / Zone": "Sample Aircon System 4", Item: "Retailer A — Standard Model", "Contract Cap / Budget": "~$4,300 nett (3-trip, after voucher)", "Selected Model / SKU": "Sample Standard Inverter 9+9+12+24", Vendor: "Retailer A (3rd-party installer)", "Price (S$)": 4300, "Dimensions / Cutout / Power Req": "50ft cap; verify SWG22 & Class 0", Status: "Archived", "Warranty / Delivery": "1-yr 3rd-party install", "Doc / Manual Link": "", Notes: "1-Trip Cash Total: $4,100; 3-Trip Cash Total: ~$4,300 (+$200); Nett Total (incl. Vouchers): ~$4,300 cash; Piping Allowance: 50ft cap; Materials: [!] Verify SWG22 + Class 0; Dismantling & Disposal: [-] Not included; Installer & Warranty: [-] 3rd-party • 1-yr workmanship; Smart System / HA: [-] No built-in Wi-Fi (needs add-on)", "Buy By": "" }
+  ],
+  voUpdates: [
+    { _row: 2, Date: "2026-12-27", Kind: "VO Credit", "VO # / Ref": "VO-01", "Room / Area": "Whole House", Description: "Omit standard flooring from ID contract (shifted to direct vinyl vendor)", "Amount (S$)": -6500, Status: "Quoted", "Notes / Doc Link": "Verify unit rate and confirm written VO before Tranche 2" },
+    { _row: 3, Date: "2026-12-23", Kind: "VO Add-on", "VO # / Ref": "VO-01", "Room / Area": "Bedrooms", Description: "Replace existing bedroom doors (old frames worn)", "Amount (S$)": 0, Status: "Pending Quote", "Notes / Doc Link": "Confirm door style & colour against updated 3D" },
+    { _row: 4, Date: "2026-12-23", Kind: "VO Add-on", "VO # / Ref": "VO-01", "Room / Area": "Living & Kitchen", Description: "Subfloor levelling & surface prep prior to direct vinyl install", "Amount (S$)": 0, Status: "Pending Quote", "Notes / Doc Link": "Must complete before flooring installation" },
+    { _row: 5, Date: "2026-12-23", Kind: "ID Update", "VO # / Ref": "Permit", "Room / Area": "Whole House", Description: "HDB renovation & hacking permit approved", "Amount (S$)": 0, Status: "Logged", "Notes / Doc Link": "Cleared for Jan 4 kickoff" }
   ],
   openItems: [
     { _row: 2, Date: "2026-12-22", "Topic / Room": "Flooring VO", "Item / Question": "Confirm written VO credit for removing standard flooring from ID contract", Owner: "ID (Alex)", Status: "Waiting on ID", "Cost Impact (S$)": -6500, "Resolution / Next Step": "Get revised breakdown before Tranche 2", Priority: "High", "Last Chased": "2026-12-23" },
@@ -142,6 +153,7 @@ let STATE = {
   designPreviews: {},
   designForceIframe: {},
   roomFilter: "ALL",
+  voFilter: "ALL",
   researchType: "buy_plan",
   researchQuery: "",
   researchExpandAll: false,
@@ -280,10 +292,99 @@ function classifyDecision(d) {
   if (/^(ordered|delivered|installed|paid|purchased|fully paid)$/i.test(st) || /^bought$/i.test(buyBy)) {
     return "bought";
   }
+  if (/^selection$/i.test(type) && !buyBy) {
+    return "id_spec";
+  }
   if (buyBy || /^(researching|shortlisted|planned|decided)$/i.test(st) || /^(appliance|smart home|purchase|furniture)$/i.test(type)) {
     return "to_buy";
   }
   return "id_spec";
+}
+
+function isIdSelectionDecided(d) {
+  const st = String((d && d.Status) || "").trim();
+  return /^(confirmed|decided|selected|ordered|delivered|installed|done|completed)$/i.test(st);
+}
+
+function isVoFinancialKind(kind) {
+  return !/update/i.test(String(kind || ""));
+}
+
+function getVoUpdateRows() {
+  const explicit = (STATE.data && Array.isArray(STATE.data.voUpdates) && STATE.data.voUpdates.length) ? STATE.data.voUpdates : null;
+  if (explicit) return { rows: explicit, derived: false };
+
+  // Zero-downtime fallback before Code.gs is redeployed with VO & Updates support
+  const derived = [];
+  const budgetRows = (STATE.data && STATE.data.budget) || [];
+  budgetRows.filter(r => /^vo$/i.test(String(r.Category || "").trim())).forEach((r, idx) => {
+    const amt = Number(r["Budgeted (S$)"] || 0);
+    derived.push({
+      _row: -(idx + 1),
+      Date: r.Date || "TBD",
+      Kind: amt < 0 ? "VO Credit" : "VO Add-on",
+      "VO # / Ref": "VO-01",
+      "Room / Area": "Whole House",
+      Description: r.Item,
+      "Amount (S$)": amt,
+      Status: r.Status || "Quoted",
+      "Notes / Doc Link": "From Budget & Payments (redeploy Code.gs for live VO & Updates tab)"
+    });
+  });
+  const decRows = ((STATE.data && STATE.data.decisions) || []).filter(d => !isComparisonRow(d));
+  decRows.filter(d => /pending vo/i.test(String(d["Contract Cap / Budget"] || ""))).forEach((d, idx) => {
+    derived.push({
+      _row: -(20 + idx),
+      Date: "TBD",
+      Kind: "VO Add-on",
+      "VO # / Ref": "VO-01",
+      "Room / Area": d["Room / Zone"] || "General",
+      Description: `${d.Item}${d["Selected Model / SKU"] ? ` — ${d["Selected Model / SKU"]}` : ""}`,
+      "Amount (S$)": Number(d["Price (S$)"] || 0),
+      Status: "Pending Quote",
+      "Notes / Doc Link": d.Notes || "From Decisions & Specs"
+    });
+  });
+  return { rows: derived, derived: true };
+}
+
+function getVoSummary() {
+  const { rows, derived } = getVoUpdateRows();
+  const budgetRows = (STATE.data && STATE.data.budget) || [];
+  const trancheSum = budgetRows.filter(r => r.Category === "ID Contract").reduce((s, r) => s + Number(r["Committed (S$)"] || r["Budgeted (S$)"] || 0), 0);
+  const signedContract = Number(getConfig("Signed Contract Sum (S$)", 0)) || trancheSum;
+
+  const voRows = rows.filter(r => isVoFinancialKind(r.Kind) && !/^dropped$/i.test(String(r.Status || "").trim()));
+  let approvedNet = 0;
+  let pendingQuotedNet = 0;
+  let pendingTbdCount = 0;
+  let pendingCount = 0;
+
+  voRows.forEach(r => {
+    const amt = Number(r["Amount (S$)"] || 0);
+    if (isApprovedVO(r)) {
+      approvedNet += amt;
+    } else {
+      pendingCount += 1;
+      if (amt !== 0) pendingQuotedNet += amt;
+      else pendingTbdCount += 1;
+    }
+  });
+
+  const hasExplicit = !derived && rows.length > 0;
+  const projectedIdTotal = signedContract + approvedNet + pendingQuotedNet;
+  return {
+    signedContract,
+    approvedNet,
+    pendingQuotedNet,
+    pendingTbdCount,
+    pendingCount,
+    projectedIdTotal,
+    hasExplicit,
+    voRows,
+    allRows: rows,
+    derived
+  };
 }
 
 function buyStageRank(buyBy) {
@@ -405,6 +506,13 @@ function renderHeader() {
   document.getElementById("appView").classList.toggle("hidden", !paired);
   document.getElementById("btnRefresh").classList.toggle("hidden", STATE.mode !== "live");
 
+  const vaultBtn = document.getElementById("btnVault");
+  if (vaultBtn) {
+    vaultBtn.classList.toggle("hidden", !paired);
+    const vAct = STATE.tab === "vault";
+    vaultBtn.className = `${paired ? "inline-flex" : "hidden"} min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap transition items-center gap-1.5 ${vAct ? "bg-sky-700 border-sky-500 text-white" : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200"}`;
+  }
+
   const editBtn = document.getElementById("btnEditSheet");
   if (STATE.data && STATE.data.sheetUrl) {
     editBtn.href = STATE.data.sheetUrl;
@@ -432,13 +540,16 @@ function renderHeader() {
     document.getElementById("appSub").textContent = [unit, idFirm, target ? `Target ${target}` : ""].filter(Boolean).join(" • ");
 
     const activeOpen = (STATE.data.openItems || []).filter(it => !isDone(it)).length;
+    const voSum = getVoSummary();
+    const pendingDecisions = ((STATE.data.decisions || []).filter(d => !isComparisonRow(d) && classifyDecision(d) === "id_spec" && !isIdSelectionDecided(d))).length;
+    const idBadge = voSum.pendingCount + pendingDecisions;
     const tabs = [
       { id: "home",     icon: "🏠", short: "Home",     full: "Home", badge: activeOpen },
       { id: "schedule", icon: "📅", short: "Schedule", full: "Schedule" },
       { id: "design",   icon: "🎨", short: "Design",   full: "Design & 3D" },
+      { id: "id_vos",   icon: "📝", short: "ID & VOs", full: "ID & VOs", badge: idBadge },
       { id: "research", icon: "🛒", short: "Buy",      full: "Buy & Specs" },
-      { id: "budget",   icon: "💰", short: "Budget",   full: "Budget" },
-      { id: "vault",    icon: "📁", short: "Vault",    full: "Vault" }
+      { id: "budget",   icon: "💰", short: "Budget",   full: "Budget" }
     ];
     document.getElementById("mainTabs").innerHTML = tabs.map(t => {
       const act = STATE.tab === t.id;
@@ -1363,8 +1474,8 @@ function renderToBuyGroupedBox(list) {
   }).join("");
 }
 
-function renderDecisionGroupBox(title, list, accentCls) {
-  const subtotal = list.reduce((s, r) => s + Math.max(0, Number(r["Price (S$)"] || 0)), 0);
+function renderDecisionGroupBox(title, list, accentCls, showSubtotal = false) {
+  const subtotal = showSubtotal ? list.reduce((s, r) => s + Math.max(0, Number(r["Price (S$)"] || 0)), 0) : 0;
   return `
     <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
       <div class="px-3.5 py-2 border-b border-slate-800 flex items-center justify-between gap-2">
@@ -1378,6 +1489,210 @@ function renderDecisionGroupBox(title, list, accentCls) {
   `;
 }
 
+/* ---------- Tab 4: ID Contract, Variation Orders & Finishes ---------- */
+
+function voKindPill(kind) {
+  const k = String(kind || "VO Add-on");
+  if (/credit/i.test(k)) return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap bg-emerald-500/15 text-emerald-300 border-emerald-500/35">VO Credit</span>`;
+  if (/update/i.test(k)) return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap bg-sky-500/15 text-sky-300 border-sky-500/35">ID Update</span>`;
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap bg-amber-500/15 text-amber-300 border-amber-500/35">VO Add-on</span>`;
+}
+
+function renderIdSelectionRow(d) {
+  const cap = String(d["Contract Cap / Budget"] || "").trim();
+  const model = String(d["Selected Model / SKU"] || "").trim();
+  const siteReq = String(d["Dimensions / Cutout / Power Req"] || "").trim();
+  const timing = String(d["Warranty / Delivery"] || "").trim();
+  const notes = String(d.Notes || "").trim();
+  const docLink = String(d["Doc / Manual Link"] || "").trim();
+
+  return `
+    <details class="group border-b border-slate-800/80 last:border-b-0">
+      <summary class="cursor-pointer list-none px-3.5 py-2.5 flex items-center justify-between gap-2.5 hover:bg-slate-800/40 transition">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 truncate">${esc(d.Item)}</span>
+            ${d["Room / Zone"] ? `<span class="text-[11px] text-slate-400 truncate">• ${esc(d["Room / Zone"])}</span>` : ""}
+          </div>
+          ${model ? `<div class="text-[11px] text-slate-400 truncate">${esc(model)}</div>` : ""}
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          ${cap ? `<span class="hidden sm:inline text-[11px] font-semibold text-slate-300 whitespace-nowrap">${esc(cap)}</span>` : ""}
+          ${statusPill(d.Status || "Pending")}
+          <span class="rc-chev text-xs text-slate-500 transition-transform duration-150">▾</span>
+        </div>
+      </summary>
+      <div class="px-3.5 pb-3 pt-2 bg-slate-950/75 border-t border-slate-800/70 space-y-1.5 text-xs">
+        ${cap ? `<div><strong class="text-sky-300">Contract Cap / Scope:</strong> <span class="text-slate-200">${esc(cap)}</span></div>` : ""}
+        ${siteReq ? `<div><strong class="text-amber-300">Site / Finish Notes:</strong> <span class="text-slate-200">${esc(siteReq)}</span></div>` : ""}
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          ${timing ? `<span class="text-slate-300"><strong>Timing:</strong> ${esc(timing)}</span>` : `<span></span>`}
+          ${docLink ? `<a href="${esc(docLink)}" target="_blank" rel="noopener" class="min-h-[30px] inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 whitespace-nowrap">📐 Spec / Link ↗</a>` : ""}
+        </div>
+        ${notes ? `<div class="text-[11px] text-slate-400 leading-relaxed">${esc(notes)}</div>` : ""}
+      </div>
+    </details>
+  `;
+}
+
+function renderIdVos() {
+  const sum = getVoSummary();
+  const idLabel = getIdShortName();
+  const allRows = sum.allRows.slice().sort((a, b) => String(b.Date || "").localeCompare(String(a.Date || "")));
+
+  const filterPills = [
+    { id: "ALL",      label: `All (${allRows.length})` },
+    { id: "VOS",      label: `VOs (${sum.voRows.length})` },
+    { id: "PENDING",  label: `Pending (${sum.pendingCount})` },
+    { id: "APPROVED", label: "Approved" },
+    { id: "UPDATES",  label: "ID Updates" }
+  ];
+
+  const filteredVo = allRows.filter(r => {
+    if (STATE.voFilter === "VOS") return isVoFinancialKind(r.Kind);
+    if (STATE.voFilter === "PENDING") return isVoFinancialKind(r.Kind) && !isApprovedVO(r) && !/^dropped$/i.test(String(r.Status || "").trim());
+    if (STATE.voFilter === "APPROVED") return isVoFinancialKind(r.Kind) && isApprovedVO(r);
+    if (STATE.voFilter === "UPDATES") return !isVoFinancialKind(r.Kind);
+    return true;
+  });
+
+  // Pull contract / electrical pricing links from Config & Links vault rows
+  const contractLinks = (STATE.data.config || []).filter(r =>
+    String(r.Category || "").toLowerCase() === "vault" &&
+    r["URL / Notes"] &&
+    /contract|electric|quote|vo/i.test(`${r.Key} ${r.Value}`)
+  );
+
+  // ID-contract selections & finishes (deciding along the way)
+  const idSpecs = (STATE.data.decisions || []).filter(d => !isComparisonRow(d) && classifyDecision(d) === "id_spec");
+  const toDecide = idSpecs.filter(d => !isIdSelectionDecided(d));
+  const decided = idSpecs.filter(d => isIdSelectionDecided(d));
+
+  return `
+    <!-- Contract Math Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-1">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Signed Contract</div>
+        <div class="text-lg sm:text-2xl font-bold text-slate-100 tabular-nums">${fmtSGD(sum.signedContract)}</div>
+        <div class="text-[11px] text-slate-400 truncate">${esc(getConfig("ID Firm", "ID Contract"))}</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-1">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Approved VOs</div>
+        <div class="text-lg sm:text-2xl font-bold tabular-nums ${sum.approvedNet < 0 ? "text-emerald-400" : sum.approvedNet > 0 ? "text-amber-300" : "text-slate-300"}">${sum.approvedNet > 0 ? "+" : ""}${fmtSGD(sum.approvedNet)}</div>
+        <div class="text-[11px] text-slate-400">Written &amp; confirmed</div>
+      </div>
+      <div class="bg-slate-900 border border-amber-500/30 rounded-xl p-3.5 sm:p-4 space-y-1">
+        <div class="text-[11px] font-medium text-amber-300/90 uppercase tracking-wider">Pending VO Exposure</div>
+        <div class="text-lg sm:text-2xl font-bold tabular-nums text-amber-300">${sum.pendingQuotedNet > 0 ? "+" : ""}${fmtSGD(sum.pendingQuotedNet)}</div>
+        <div class="text-[11px] text-slate-400">${sum.pendingTbdCount > 0 ? `+ ${sum.pendingTbdCount} item${sum.pendingTbdCount > 1 ? "s" : ""} awaiting quote` : "Excludes unapproved from Due"}</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-1">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Projected ID Total</div>
+        <div class="text-lg sm:text-2xl font-bold text-sky-300 tabular-nums">${fmtSGD(sum.projectedIdTotal)}</div>
+        <div class="text-[11px] text-slate-400">Signed + Approved + Quoted</div>
+      </div>
+    </section>
+
+    ${contractLinks.length ? `
+      <section class="flex flex-wrap items-center gap-2">
+        ${contractLinks.map(l => `
+          <a href="${esc(l["URL / Notes"])}" target="_blank" rel="noopener" class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300 transition">📄 ${esc(l.Key)} ↗</a>
+        `).join("")}
+      </section>
+    ` : ""}
+
+    ${sum.derived ? `
+      <section class="bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-xs text-amber-100">
+        Showing synthesized VO items from existing tabs. Redeploy <code>apps_script/Code.gs</code> to enable live sync with the <strong>VO &amp; Updates</strong> tab.
+      </section>
+    ` : ""}
+
+    <!-- Variation Orders & ID Updates Register -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-100">Variation Orders &amp; ${esc(idLabel)} Updates</h2>
+          <p class="text-[11px] text-slate-400">Track omission credits, add-on quotes, and site-walk decisions before signing VOs</p>
+        </div>
+        <button type="button" onclick="openVoModal()" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white whitespace-nowrap transition">+ Log VO / Update</button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 max-w-full min-w-0">
+        ${filterPills.map(p => `<button type="button" onclick="STATE.voFilter='${p.id}';render()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${STATE.voFilter === p.id ? "bg-sky-700 border-sky-500 text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:text-white"}">${esc(p.label)}</button>`).join("")}
+      </div>
+
+      <div class="space-y-2">
+        ${filteredVo.length ? filteredVo.map(r => {
+          const isFin = isVoFinancialKind(r.Kind);
+          const amt = Number(r["Amount (S$)"] || 0);
+          const approved = isApprovedVO(r);
+          const noteStr = String(r["Notes / Doc Link"] || "").trim();
+          const isUrl = /^https?:\/\//i.test(noteStr);
+          const amtHtml = !isFin
+            ? `<span class="text-[11px] font-medium text-slate-500">Update</span>`
+            : amt !== 0
+              ? `<span class="text-sm font-bold tabular-nums ${amt < 0 ? "text-emerald-400" : "text-amber-300"}">${amt > 0 ? "+" : ""}${fmtSGD(amt)}</span>`
+              : `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/10 border border-dashed border-amber-500/40 text-amber-300 whitespace-nowrap">Quote TBD</span>`;
+          return `
+            <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="space-y-1 min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${voKindPill(r.Kind)}
+                  ${r["VO # / Ref"] ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">${esc(r["VO # / Ref"])}</span>` : ""}
+                  <span class="text-[11px] font-semibold text-sky-400">${esc(r["Room / Area"] || "Whole House")}</span>
+                  <span class="text-[11px] text-slate-500">• ${esc(r.Date || "TBD")}</span>
+                </div>
+                <div class="text-xs sm:text-sm font-medium text-slate-100">${esc(r.Description)}</div>
+                ${noteStr ? (isUrl
+                  ? `<a href="${esc(noteStr)}" target="_blank" rel="noopener" class="inline-block text-[11px] text-sky-300 hover:underline">📎 Reference Doc ↗</a>`
+                  : `<div class="text-[11px] text-slate-400 leading-snug">${esc(noteStr)}</div>`) : ""}
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1.5 sm:pt-0 border-t border-slate-800/70 sm:border-0">
+                ${amtHtml}
+                ${statusPill(r.Status || "Pending Quote")}
+                ${isFin && r._row > 0 ? `<button type="button" onclick="toggleVoApproved(${r._row})" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition whitespace-nowrap ${approved ? "bg-slate-900 border-slate-700 text-slate-400 hover:text-white" : "bg-emerald-500/15 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25"}">${approved ? "Reopen" : "Approve"}</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800 text-xs text-slate-400 text-center">No VO or update entries match this filter.</div>`}
+      </div>
+    </section>
+
+    <!-- ID Contract Selections & Finishes (Deciding Along the Way) -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-100">ID Contract Selections &amp; Finishes</h2>
+          <p class="text-[11px] text-slate-400">Finishes and scope inside your ID contract — track what is still open to pick vs. locked in</p>
+        </div>
+        <button type="button" onclick="setTab('design')" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold text-sky-300 hover:bg-slate-800 transition">View 3D &amp; Floor Plan →</button>
+      </div>
+
+      ${toDecide.length ? `
+        <div class="bg-slate-900 border border-amber-500/35 rounded-xl overflow-hidden">
+          <div class="px-3.5 py-2 border-b border-slate-800 bg-amber-500/10 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-300">⏳ Still To Decide (${toDecide.length})</span>
+            <span class="text-[11px] text-amber-200/80">Pick with ${esc(idLabel)}</span>
+          </div>
+          <div>${toDecide.map(renderIdSelectionRow).join("")}</div>
+        </div>
+      ` : ""}
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-3.5 py-2 border-b border-slate-800 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-300">✅ Decided / Confirmed in ID Scope (${decided.length})</span>
+          <span class="text-[11px] text-slate-400">Tap row for contract cap &amp; notes</span>
+        </div>
+        ${decided.length
+          ? `<div>${decided.map(renderIdSelectionRow).join("")}</div>`
+          : `<div class="p-4 text-xs text-slate-400 text-center">No confirmed ID selections logged yet.</div>`}
+      </div>
+    </section>
+  `;
+}
+
+/* ---------- Tab 5: Buy & Specs (Direct Purchases & Technical Fitment) ---------- */
+
 function renderResearchCards() {
   const q = STATE.researchQuery.trim().toLowerCase();
   const base = (STATE.data.decisions || []).filter(d => !isComparisonRow(d));
@@ -1385,22 +1700,15 @@ function renderResearchCards() {
 
   const toBuy = base.filter(d => classifyDecision(d) === "to_buy" && match(d));
   const bought = base.filter(d => classifyDecision(d) === "bought" && match(d));
-  const idSpecs = base.filter(d => classifyDecision(d) === "id_spec" && match(d));
 
   let html = "";
-  if (STATE.researchType === "buy_plan") {
-    html += `<div class="space-y-3">${renderToBuyGroupedBox(toBuy)}</div>`;
-    html += renderDecisionGroupBox("✅ Bought / Ordered", bought, "text-emerald-300");
-  } else if (STATE.researchType === "to_buy") {
+  if (STATE.researchType === "to_buy") {
     html += `<div class="space-y-3">${renderToBuyGroupedBox(toBuy)}</div>`;
   } else if (STATE.researchType === "bought") {
-    html += renderDecisionGroupBox("✅ Bought / Ordered", bought, "text-emerald-300");
-  } else if (STATE.researchType === "id_spec") {
-    html += renderDecisionGroupBox("📐 ID Scope & Contract Specs", idSpecs, "text-sky-300");
+    html += renderDecisionGroupBox("✅ Bought / On Hold (Tap for Cutouts & Power)", bought, "text-emerald-300");
   } else {
     html += `<div class="space-y-3">${renderToBuyGroupedBox(toBuy)}</div>`;
-    html += renderDecisionGroupBox("✅ Bought / Ordered", bought, "text-emerald-300");
-    html += renderDecisionGroupBox("📐 ID Scope & Contract Specs", idSpecs, "text-sky-300");
+    html += renderDecisionGroupBox("✅ Bought / On Hold (Tap for Cutouts & Power)", bought, "text-emerald-300");
   }
   return html;
 }
@@ -1430,40 +1738,43 @@ function renderResearch() {
   const base = (STATE.data.decisions || []).filter(d => !isComparisonRow(d));
   const toBuyAll = base.filter(d => classifyDecision(d) === "to_buy");
   const boughtAll = base.filter(d => classifyDecision(d) === "bought");
-  const idSpecsAll = base.filter(d => classifyDecision(d) === "id_spec");
+  const activeCompCount = getComparisonGroups("active").length;
   const archivedCount = getComparisonGroups("archived").length;
 
-  const toBuySum = toBuyAll.reduce((s, d) => s + Math.max(0, Number(d["Price (S$)"] || 0)), 0);
-  const boughtSum = boughtAll.reduce((s, d) => s + Math.max(0, Number(d["Price (S$)"] || 0)), 0);
+  const urgentCount = toBuyAll.filter(d => buyStageRank(d["Buy By"]) <= 3).length;
+  const nextGate = toBuyAll.slice().sort((a, b) => buyStageRank(a["Buy By"]) - buyStageRank(b["Buy By"]))[0];
+  const nextGateLabel = nextGate && nextGate["Buy By"] ? `Next: ${nextGate["Buy By"]}` : "All scheduled";
 
   const pills = [
     { id: "buy_plan", label: "Buy Plan" },
-    { id: "to_buy",   label: "To Buy" },
-    { id: "bought",   label: "Bought" },
-    { id: "id_spec",  label: "ID Specs" },
+    { id: "to_buy",   label: `To Buy (${toBuyAll.length})` },
+    { id: "bought",   label: `Bought (${boughtAll.length})` },
     { id: "all",      label: "All" }
   ];
 
   return `
-    <!-- Compact 3-Column Summary Strip -->
+    <!-- Compact 3-Column Readiness Strip (Spend Totals Live in Budget) -->
     <section class="grid grid-cols-3 gap-2">
       <button type="button" onclick="setResearchMode('to_buy')" class="text-left bg-slate-900 hover:border-amber-500/50 border border-slate-800 rounded-xl px-3 py-2.5 transition min-w-0">
-        <div class="text-[11px] text-slate-400 truncate">To Buy (${toBuyAll.length})</div>
-        <div class="text-sm sm:text-base font-bold tabular-nums text-amber-300 truncate">${fmtSGD(toBuySum)}</div>
+        <div class="text-[11px] text-slate-400 truncate">To Buy</div>
+        <div class="text-sm sm:text-base font-bold text-amber-300 truncate">${toBuyAll.length} item${toBuyAll.length === 1 ? "" : "s"}</div>
+        <div class="text-[10px] text-slate-400 truncate">${urgentCount > 0 ? `${urgentCount} urgent • ${esc(nextGateLabel)}` : esc(nextGateLabel)}</div>
       </button>
       <button type="button" onclick="setResearchMode('bought')" class="text-left bg-slate-900 hover:border-emerald-500/50 border border-slate-800 rounded-xl px-3 py-2.5 transition min-w-0">
-        <div class="text-[11px] text-slate-400 truncate">Bought (${boughtAll.length})</div>
-        <div class="text-sm sm:text-base font-bold tabular-nums text-emerald-400 truncate">${fmtSGD(boughtSum)}</div>
+        <div class="text-[11px] text-slate-400 truncate">Bought / Hold</div>
+        <div class="text-sm sm:text-base font-bold text-emerald-400 truncate">${boughtAll.length} ready</div>
+        <div class="text-[10px] text-slate-400 truncate">Cutout &amp; power specs</div>
       </button>
-      <button type="button" onclick="setResearchMode('id_spec')" class="text-left bg-slate-900 hover:border-sky-500/50 border border-slate-800 rounded-xl px-3 py-2.5 transition min-w-0">
-        <div class="text-[11px] text-slate-400 truncate">ID Specs (${idSpecsAll.length})</div>
-        <div class="text-sm sm:text-base font-bold text-sky-400 truncate">${archivedCount ? `${archivedCount} archived` : "Aligned"}</div>
+      <button type="button" onclick="setTab('budget')" class="text-left bg-slate-900 hover:border-sky-500/50 border border-slate-800 rounded-xl px-3 py-2.5 transition min-w-0">
+        <div class="text-[11px] text-slate-400 truncate">Quotes &amp; Spend</div>
+        <div class="text-sm sm:text-base font-bold text-sky-400 truncate">${activeCompCount ? `${activeCompCount} active` : `${archivedCount} archived`}</div>
+        <div class="text-[10px] text-slate-400 truncate">Totals in Budget →</div>
       </button>
     </section>
 
     <!-- Search + Compact Filter Pills + Expand All -->
     <section class="flex flex-wrap items-center gap-2 max-w-full min-w-0">
-      <input id="researchSearch" type="search" value="${esc(STATE.researchQuery)}" oninput="STATE.researchQuery=this.value;updateResearchList()" placeholder="Search item, vendor, cutout..." class="flex-1 min-w-[160px] min-h-[38px] bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100" />
+      <input id="researchSearch" type="search" value="${esc(STATE.researchQuery)}" oninput="STATE.researchQuery=this.value;updateResearchList()" placeholder="Search appliance, vendor, cutout..." class="flex-1 min-w-[160px] min-h-[38px] bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100" />
       <div class="flex flex-wrap gap-1.5 max-w-full min-w-0">
         ${pills.map(p => `<button type="button" onclick="setResearchMode('${p.id}')" class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold transition border ${STATE.researchType === p.id ? "bg-sky-700 border-sky-600 text-white" : "bg-slate-900 border-slate-800 text-slate-300 hover:text-white"}">${p.label}</button>`).join("")}
         <button type="button" id="btnResearchExpand" onclick="toggleResearchExpandAll()" class="min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white whitespace-nowrap transition">${STATE.researchExpandAll ? "Collapse specs" : "Expand specs"}</button>
@@ -1484,7 +1795,7 @@ function renderResearch() {
   `;
 }
 
-/* ---------- Tab 5: Budget (Honest Cashflow & VO Exposure) ---------- */
+/* ---------- Tab 6: Budget (Honest Cashflow & Payment Ledger) ---------- */
 
 function renderBudgetLedgerRows() {
   const rows = STATE.data.budget || [];
@@ -1536,6 +1847,7 @@ function renderBudget() {
   const pendingVO = rows.filter(r => Number(r["Budgeted (S$)"] || 0) < 0 && !isApprovedVO(r)).reduce((s, r) => s + Number(r["Budgeted (S$)"] || 0), 0);
   const approvedVO = rows.filter(r => Number(r["Budgeted (S$)"] || 0) < 0 && isApprovedVO(r)).reduce((s, r) => s + Number(r["Budgeted (S$)"] || 0), 0);
   const totalVO = pendingVO + approvedVO;
+  const voSum = getVoSummary();
   const headroom = cap - netProjected;
 
   // Roll up positive open-item cost impacts (potential add-ons not yet committed)
@@ -1579,11 +1891,11 @@ function renderBudget() {
         <div class="text-xl sm:text-2xl font-bold text-slate-100 tabular-nums">${fmtSGD(netProjected)}</div>
         <div class="text-xs ${headroom >= 0 ? "text-emerald-400" : "text-rose-400"}">${headroom >= 0 ? `${fmtSGD(headroom)} under cap` : `${fmtSGD(-headroom)} over cap`}</div>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-1">
-        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">${pendingVO < 0 ? "Pending VO Credit" : "VO Credit"}</div>
+      <button type="button" onclick="setTab('id_vos')" class="text-left bg-slate-900 hover:border-amber-500/50 border border-slate-800 rounded-xl p-4 space-y-1 transition">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">${pendingVO < 0 ? "Pending VO Credit" : "VO Exposure"}</div>
         <div class="text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">${fmtSGD(totalVO)}</div>
-        <div class="text-xs text-slate-400">${pendingVO < 0 ? "Awaiting written ID VO" : "Confirmed deductions"}</div>
-      </div>
+        <div class="text-xs text-amber-200/80">${voSum.pendingCount > 0 ? `${voSum.pendingCount} pending in ID & VOs →` : "View ID & VOs →"}</div>
+      </button>
     </section>
 
     ${openAddOns.length ? `
@@ -1726,6 +2038,7 @@ function render() {
   if (STATE.tab === "home") view.innerHTML = renderHome();
   else if (STATE.tab === "schedule") view.innerHTML = renderSchedule();
   else if (STATE.tab === "design") view.innerHTML = renderDesign();
+  else if (STATE.tab === "id_vos") view.innerHTML = renderIdVos();
   else if (STATE.tab === "research") view.innerHTML = renderResearch();
   else if (STATE.tab === "budget") view.innerHTML = renderBudget();
   else view.innerHTML = renderVault();
@@ -1942,6 +2255,93 @@ async function submitMilestone(ev) {
   }
 }
 
+/* ---------- VO & ID Update Actions ---------- */
+
+function syncVoModalDefaults() {
+  const kind = document.getElementById("vKind").value;
+  const stSel = document.getElementById("vStatus");
+  const refInp = document.getElementById("vRef");
+  if (kind === "ID Update") {
+    stSel.value = "Logged";
+    if (!refInp.value) refInp.placeholder = "e.g. Site Walk or Permit";
+  } else {
+    if (stSel.value === "Logged") stSel.value = "Pending Quote";
+    if (!refInp.value) refInp.placeholder = "e.g. VO-01 or VO-02";
+  }
+}
+
+function openVoModal(defaultKind = "VO Add-on") {
+  document.getElementById("voForm").reset();
+  document.getElementById("vKind").value = defaultKind;
+  syncVoModalDefaults();
+  document.getElementById("btnVoSubmit").textContent = STATE.mode === "live" ? "Save to Trix" : "Save (Demo)";
+  document.getElementById("voModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  document.getElementById("vRoom").focus();
+}
+
+function closeVoModal() {
+  document.getElementById("voModal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+async function toggleVoApproved(rowNum) {
+  const row = (STATE.data.voUpdates || []).find(x => x._row === rowNum);
+  if (!row) return;
+  const approved = isApprovedVO(row);
+  const nextStatus = approved ? (Number(row["Amount (S$)"] || 0) !== 0 ? "Quoted" : "Pending Quote") : "Approved";
+  const promptMsg = approved
+    ? `Reopen "${row.Description}" as ${nextStatus}?`
+    : `Mark "${row.Description}" as Approved VO?`;
+  if (!window.confirm(promptMsg)) return;
+  row.Status = nextStatus;
+  render();
+  try {
+    const res = await postBridge({ action: "update_vo_status", row: rowNum, status: nextStatus });
+    showToast(res.demo ? `VO marked ${nextStatus} (Demo Mode)` : `VO updated to ${nextStatus} in Trix`);
+  } catch (err) {
+    showToast(`Sync failed: ${err.message}`, "err");
+  }
+}
+
+async function submitVoUpdate(ev) {
+  ev.preventDefault();
+  const kind = document.getElementById("vKind").value;
+  const ref = document.getElementById("vRef").value.trim() || (kind === "ID Update" ? "Site Walk" : "TBD");
+  const room = document.getElementById("vRoom").value.trim();
+  const description = document.getElementById("vDesc").value.trim();
+  let amount = Number(document.getElementById("vAmount").value || 0);
+  if (kind === "VO Credit" && amount > 0) amount = -amount;
+  if (kind === "ID Update") amount = 0;
+  const status = document.getElementById("vStatus").value;
+  const notes = document.getElementById("vNotes").value.trim();
+  const date = localTodayISO();
+
+  if (!Array.isArray(STATE.data.voUpdates)) STATE.data.voUpdates = [];
+  const newRow = {
+    _row: (STATE.data.voUpdates.reduce((m, r) => Math.max(m, r._row || 1), 1)) + 1,
+    Date: date,
+    Kind: kind,
+    "VO # / Ref": ref,
+    "Room / Area": room,
+    Description: description,
+    "Amount (S$)": amount,
+    Status: status,
+    "Notes / Doc Link": notes
+  };
+  STATE.data.voUpdates.unshift(newRow);
+  closeVoModal();
+  render();
+
+  try {
+    const res = await postBridge({ action: "add_vo_update", date, kind, ref, room, description, amount, status, notes });
+    if (res && res.row) newRow._row = res.row;
+    showToast(res.demo ? "Logged VO / update (Demo Mode)" : "Saved to VO & Updates in Trix!");
+  } catch (err) {
+    showToast(`Save failed: ${err.message}`, "err");
+  }
+}
+
 /* ---------- Pairing & Sync ---------- */
 
 function toggleSettings(force) {
@@ -2021,16 +2421,18 @@ document.addEventListener("keydown", ev => {
   if (ev.key === "Escape") {
     closeAddModal();
     closeMilestoneModal();
+    closeVoModal();
   }
 });
 
-["addModal", "milestoneModal"].forEach(id => {
+["addModal", "milestoneModal", "voModal"].forEach(id => {
   const el = document.getElementById(id);
   if (el) {
     el.addEventListener("click", ev => {
       if (ev.target === el) {
         if (id === "addModal") closeAddModal();
-        else closeMilestoneModal();
+        else if (id === "milestoneModal") closeMilestoneModal();
+        else closeVoModal();
       }
     });
   }
