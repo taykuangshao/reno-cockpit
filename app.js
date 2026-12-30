@@ -213,7 +213,7 @@ let STATE = {
   designForceIframe: {},
   roomFilter: "ALL",
   voFilter: "ALL",
-  elecSubView: "rooms", // rooms | switches | lighting | lan | bom
+  elecSubView: "bom", // bom (Smart Plan) | rooms | switches | lighting | lan
   elecCatFilter: "ALL",
   showPrePlasterChecklist: false,
   prePlasterChecks: loadPrePlasterChecks(),
@@ -1645,10 +1645,28 @@ function renderElecSmartBomView() {
     return `
       <div class="p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 space-y-1.5">
         <div class="font-bold">Smart Home BOM tab not connected yet</div>
-        <p class="text-[11px] leading-relaxed">Add a <code>Smart Home BOM</code> tab to Master Trix and deploy <code>apps_script/Code.gs</code> (v5) to track Stage A (Fit-Out) &amp; Stage B (Move-In) smart hardware separately from your electrician bill.</p>
+        <p class="text-[11px] leading-relaxed">Add a <code>Smart Home BOM</code> tab to Master Trix and deploy <code>apps_script/Code.gs</code> (v5) to display your 6-Pillar Smart Home Blueprint and phased Stage A / Stage B hardware list.</p>
       </div>
     `;
   }
+
+  const pillarDefs = [
+    { key: "hub", icon: "🧠", title: "1. Brain / Hub", match: /hub|controller|bridge/i },
+    { key: "switches", icon: "🎛️", title: "2. Wall Switches", match: /switch/i },
+    { key: "lighting", icon: "💡", title: "3. Lighting", match: /light/i },
+    { key: "curtains", icon: "🪟", title: "4. Motorised Curtains", match: /curtain|blind/i },
+    { key: "network", icon: "🌐", title: "5. Wi-Fi & Network", match: /network|wifi|mesh|router/i },
+    { key: "aircon_access", icon: "❄️", title: "6. Aircon & Access", match: /aircon|access|lock|door/i }
+  ];
+
+  const pillars = pillarDefs.map(p => {
+    const items = bom.filter(i => p.match.test(String(i.System || "")));
+    const cost = items.reduce((s, i) => s + Number(i["Est. Cost (S$)"] || 0), 0);
+    const hasStageA = items.some(i => /stage a|fit-out/i.test(String(i.Stage || "")));
+    const hasStageB = items.some(i => /stage b|move-in/i.test(String(i.Stage || "")));
+    const stageLabel = hasStageA && hasStageB ? "Fit-Out + Move-In" : hasStageA ? "Stage A: Fit-Out" : hasStageB ? "Stage B: Move-In" : "Optional";
+    return { ...p, items, cost, stageLabel };
+  }).filter(p => p.items.length > 0);
 
   const stages = [];
   const byStage = {};
@@ -1664,54 +1682,90 @@ function renderElecSmartBomView() {
   const coreTotal = bom.filter(i => !/optional/i.test(`${i.Stage || ""} ${i.Status || ""}`)).reduce((s, i) => s + Number(i["Est. Cost (S$)"] || 0), 0);
 
   return `
-    <div class="space-y-3">
-      <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div>
-          <div class="font-bold text-slate-100">Phased Smart Hardware Shopping List (Owner-Supplied)</div>
-          <div class="text-[11px] text-slate-400">Tracked separately from your electrician allowance. Tap any status pill to cycle Planned → Shortlisted → Ordered → Installed.</div>
+    <div class="space-y-4">
+      <!-- Overall Smart Home Blueprint Header -->
+      <div class="p-3.5 rounded-xl bg-sky-950/35 border border-sky-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="space-y-0.5">
+          <div class="font-bold text-sky-200">Overall Smart Home Blueprint (Hardware &amp; Ecosystem)</div>
+          <div class="text-[11px] text-slate-300">Start here to lock in what system &amp; hardware you're buying — then use <strong>By Room</strong>, <strong>Switches</strong>, <strong>Lighting</strong>, and <strong>LAN</strong> for physical placement.</div>
         </div>
-        <div class="text-right tabular-nums">
+        <div class="text-right tabular-nums shrink-0">
           <div class="text-[10px] uppercase tracking-wider text-slate-400">Est. Core Hardware</div>
           <div class="text-base font-bold text-sky-300">${fmtSGD(coreTotal)}</div>
         </div>
       </div>
 
-      ${stages.map(st => {
-        const list = byStage[st];
-        const sub = list.reduce((s, i) => s + Number(i["Est. Cost (S$)"] || 0), 0);
-        return `
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
-            <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 text-xs font-bold text-slate-100">
-              <span>${esc(st)}</span>
-              <span class="text-slate-300 tabular-nums">${fmtSGD(sub)}</span>
+      <!-- 6-Pillar Architecture Cards (Auto-derived from Smart Home BOM) -->
+      ${pillars.length ? `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          ${pillars.map(p => `
+            <div class="p-3 rounded-xl bg-slate-950/85 border border-slate-800 flex flex-col justify-between gap-2 text-xs">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-slate-100">${p.icon} ${esc(p.title)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] text-slate-300 shrink-0">${esc(p.stageLabel)}</span>
+                </div>
+                <div class="space-y-1">
+                  ${p.items.map(it => `
+                    <div class="text-[11px] text-slate-200 leading-snug">
+                      <span class="font-medium">${esc(it["Item / Model"] || "")}</span>${it.Qty ? ` <span class="text-slate-400">(${esc(it.Qty)})</span>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80 text-[11px]">
+                <span class="text-sky-300 truncate">${esc(p.items.map(i => i.Protocol).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · "))}</span>
+                ${p.cost > 0 ? `<span class="text-slate-300 font-semibold tabular-nums shrink-0">~${fmtSGD(p.cost)}</span>` : ""}
+              </div>
             </div>
-            <div class="divide-y divide-slate-800/80">
-              ${list.map(item => {
-                const cost = Number(item["Est. Cost (S$)"] || 0);
-                const voucher = String(item["GC Voucher?"] || "");
-                const showVoucher = voucher && !/^no$/i.test(voucher);
-                return `
-                  <div class="p-3 flex items-start justify-between gap-3 text-xs">
-                    <div class="min-w-0 flex-1 space-y-1">
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 text-[10px] font-semibold">${esc(item.System || "Smart")}</span>
-                        ${item.Protocol ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px]">${esc(item.Protocol)}</span>` : ""}
-                        ${showVoucher ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-semibold">GC: ${esc(voucher)}</span>` : ""}
+          `).join("")}
+        </div>
+      ` : ""}
+
+      <!-- Phased Stage A / Stage B Shopping List -->
+      <div class="space-y-3 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-bold text-slate-200">Phased Shopping List (When to Buy)</div>
+          <span class="text-[11px] text-slate-400">Tap any status pill to cycle Planned → Shortlisted → Ordered → Installed</span>
+        </div>
+
+        ${stages.map(st => {
+          const list = byStage[st];
+          const sub = list.reduce((s, i) => s + Number(i["Est. Cost (S$)"] || 0), 0);
+          return `
+            <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
+              <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 text-xs font-bold text-slate-100">
+                <span>${esc(st)}</span>
+                <span class="text-slate-300 tabular-nums">${fmtSGD(sub)}</span>
+              </div>
+              <div class="divide-y divide-slate-800/80">
+                ${list.map(item => {
+                  const cost = Number(item["Est. Cost (S$)"] || 0);
+                  const voucher = String(item["GC Voucher?"] || "");
+                  const showVoucher = voucher && !/^no$/i.test(voucher);
+                  return `
+                    <div class="p-3 flex items-start justify-between gap-3 text-xs">
+                      <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 text-[10px] font-semibold">${esc(item.System || "Smart")}</span>
+                          ${item.Protocol ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px]">${esc(item.Protocol)}</span>` : ""}
+                          ${showVoucher ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-semibold">GC: ${esc(voucher)}</span>` : ""}
+                        </div>
+                        <div class="font-semibold text-slate-100">${esc(item["Item / Model"] || "")}${item.Qty ? ` <span class="text-slate-400 font-normal">(${esc(item.Qty)})</span>` : ""}</div>
+                        ${item["Where to Buy / Notes"] ? `<div class="text-[11px] text-slate-400">${esc(item["Where to Buy / Notes"])}</div>` : ""}
                       </div>
-                      <div class="font-semibold text-slate-100">${esc(item["Item / Model"] || "")}${item.Qty ? ` <span class="text-slate-400 font-normal">(${esc(item.Qty)})</span>` : ""}</div>
-                      ${item["Where to Buy / Notes"] ? `<div class="text-[11px] text-slate-400">${esc(item["Where to Buy / Notes"])}</div>` : ""}
+                      <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <button type="button" onclick="cycleSmartBomStatus(${item._row})" title="Tap to cycle status" class="hover:opacity-85 transition">${statusPill(item.Status || "Planned")}</button>
+                        ${cost > 0 ? `<span class="text-[11px] text-slate-300 font-semibold tabular-nums">~${fmtSGD(cost)}</span>` : ""}
+                      </div>
                     </div>
-                    <div class="flex flex-col items-end gap-1.5 shrink-0">
-                      <button type="button" onclick="cycleSmartBomStatus(${item._row})" title="Tap to cycle status" class="hover:opacity-85 transition">${statusPill(item.Status || "Planned")}</button>
-                      ${cost > 0 ? `<span class="text-[11px] text-slate-300 font-semibold tabular-nums">~${fmtSGD(cost)}</span>` : ""}
-                    </div>
-                  </div>
-                `;
-              }).join("")}
+                  `;
+                }).join("")}
+              </div>
             </div>
-          </div>
-        `;
-      }).join("")}
+          `;
+        }).join("")}
+      </div>
     </div>
   `;
 }
@@ -1735,11 +1789,11 @@ function renderElectricalWalkthrough(zoneMap) {
   });
 
   const subViews = [
+    { id: "bom", label: `🏡 Smart Plan (${bom.length})` },
     { id: "rooms", label: "📍 By Room" },
     { id: "switches", label: `🎛️ Switches (${switchRows.length})` },
     { id: "lighting", label: "💡 Lighting" },
-    { id: "lan", label: `🌐 LAN (${lanCount})` },
-    { id: "bom", label: `🛒 Smart BOM (${bom.length})` }
+    { id: "lan", label: `🌐 LAN (${lanCount})` }
   ];
 
   let mainContent = "";
