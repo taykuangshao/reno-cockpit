@@ -8,6 +8,14 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] > summary .rc-chev {
+  transform: rotate(180deg);
+}
+
 .rc-bottom-bar {
   background: rgba(2, 6, 23, 0.94);
   backdrop-filter: blur(12px);
