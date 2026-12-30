@@ -70,7 +70,18 @@ const DEMO_PAYLOAD = {
     { _row: 6, "Target Date": "Est. Late Feb 2027", Stage: "Carpentry", Type: "Delivery", Milestone: "Kitchen & Laundry Appliances Delivery", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Coordinate hob cutout & cabinet clearances with carpenter" },
     { _row: 7, "Target Date": "Est. Mar 2027", Stage: "Handover", Type: "Handoff Gate", Milestone: "Defect Inspection & Tranche 4 (5%) Release", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Release final 5% only after snag list is cleared" }
   ],
-  capabilities: { nativePreview: true },
+  electrical: [
+    { _row: 2, "Room / Zone": "Whole House / DB", Category: "Heavy 20A / Contactor", "Point / Item": "25A/40A 2-Pole Hum-Free DIN Contactor (Storage Heater)", Qty: 1, "Control / Spec": "Silent modular contactor in DB box", "Placement / Height": "DB Box (verify 2 spare DIN slots)", "Unit Rate (S$)": 120, "Est. Total (S$)": 120, Status: "To Confirm on Site", Notes: "Protects wall smart switch from 20A relay burnout" },
+    { _row: 3, "Room / Zone": "Whole House / DB", Category: "Lighting", "Point / Item": "Neutral Wire + Deep (>=35mm) Switch Backboxes", Qty: 1, "Control / Spec": "All wall switch points whole flat", "Placement / Height": "All rooms", "Unit Rate (S$)": 150, "Est. Total (S$)": 150, Status: "Confirmed", Notes: "Verify before plastering" },
+    { _row: 4, "Room / Zone": "Living Room", Category: "Lighting", "Point / Item": "Cove Smart CCT LED Strip + Accessible Driver", Qty: 1, "Control / Spec": "Zigbee COB strip + Neutral Decoupled", "Placement / Height": "Ceiling pocket", "Unit Rate (S$)": 160, "Est. Total (S$)": 160, Status: "Confirmed", Notes: "Keep driver reachable" },
+    { _row: 5, "Room / Zone": "Living Room", Category: "Power 13A", "Point / Item": "TV Console Power Bank (TV, Router, Hub, Switch)", Qty: 6, "Control / Spec": "Concealed 13A sockets", "Placement / Height": "Inside TV console", "Unit Rate (S$)": 80, "Est. Total (S$)": 480, Status: "Confirmed", Notes: "" },
+    { _row: 6, "Room / Zone": "Living Room", Category: "Data / Smart", "Point / Item": "Curtain Motor 13A + Concealed Cat6 Backhaul", Qty: 2, "Control / Spec": "High-corner 13A + Cat6 to Master BR", "Placement / Height": "Window motor side / TV", "Unit Rate (S$)": 165, "Est. Total (S$)": 330, Status: "Confirmed", Notes: "" },
+    { _row: 7, "Room / Zone": "Kitchen & Pantry", Category: "Heavy 20A / Contactor", "Point / Item": "Induction Hob Dedicated 20A Isolator", Qty: 1, "Control / Spec": "20A DP isolator (cutout 680x380mm)", "Placement / Height": "Hob backsplash", "Unit Rate (S$)": 180, "Est. Total (S$)": 180, Status: "Confirmed", Notes: "" },
+    { _row: 8, "Room / Zone": "Service Yard", Category: "Heavy 20A / Contactor", "Point / Item": "Storage Heater Dumb 20A DP Servicing Isolator", Qty: 1, "Control / Spec": "Fed from DB Contactor (1-way)", "Placement / Height": "Near storage tank", "Unit Rate (S$)": 180, "Est. Total (S$)": 180, Status: "Confirmed", Notes: "" },
+    { _row: 9, "Room / Zone": "Common Bathroom", Category: "Heavy 20A / Contactor", "Point / Item": "Heater Coil Trigger Switch (Standard Smart Neutral)", Qty: 1, "Control / Spec": "Low-current coil control -> DB Contactor", "Placement / Height": "Outside Common Bath", "Unit Rate (S$)": 80, "Est. Total (S$)": 80, Status: "To Confirm on Site", Notes: "Matches other wall switches" },
+    { _row: 10, "Room / Zone": "Master Bedroom", Category: "Data / Smart", "Point / Item": "Curtain 13A Socket + Wired Mesh Cat6 Endpoint", Qty: 2, "Control / Spec": "High-corner 13A + Cat6 LAN", "Placement / Height": "Window / entry wall", "Unit Rate (S$)": 120, "Est. Total (S$)": 240, Status: "Confirmed", Notes: "" }
+  ],
+  capabilities: { nativePreview: true, electricalPlan: true },
   designFiles: [
     {
       id: "demo-brief-doc",
@@ -78,6 +89,15 @@ const DEMO_PAYLOAD = {
       group: "Brief & General",
       mime: "application/vnd.google-apps.document",
       modified: "2026-12-28",
+      previewUrl: "",
+      viewUrl: "https://docs.google.com"
+    },
+    {
+      id: "demo-elec-doc",
+      name: "01_Sample_Electrical_&_Smart_Home_Plan",
+      group: "Electrical & Briefs",
+      mime: "application/vnd.google-apps.document",
+      modified: "2026-12-30",
       previewUrl: "",
       viewUrl: "https://docs.google.com"
     },
@@ -120,6 +140,22 @@ const DEMO_DESIGN_PREVIEWS = {
       }
     ]
   },
+  "demo-elec-doc": {
+    ok: true,
+    kind: "doc",
+    name: "01_Sample_Electrical_&_Smart_Home_Plan",
+    modified: "2026-12-30",
+    viewUrl: "https://docs.google.com",
+    truncated: false,
+    blocks: [
+      { type: "h1", text: "Sample Electrical & Smart Home Briefing" },
+      { type: "p", text: "Pinned directly from Workstreams so you can review electrical rules alongside room cards during site walks." },
+      { type: "h2", text: "Storage Water Heater (Contactor Spec)" },
+      { type: "li", level: 0, text: "Wire storage heater through a 25A/40A 2-pole hum-free DIN-rail contactor in the DB box." },
+      { type: "li", level: 0, text: "Trigger the contactor coil using a standard neutral smart wall switch (milliamps only — avoids 20A relay burnout)." },
+      { type: "li", level: 0, text: "Keep a simple dumb 20A DP isolator near the heater for safe servicing." }
+    ]
+  },
   "demo-floorplan-img": {
     ok: true,
     kind: "image",
@@ -142,18 +178,32 @@ const DEMO_DESIGN_PREVIEWS = {
   }
 };
 
+const STORAGE_PREPLASTER = "rc_preplaster_checks";
+
+function loadPrePlasterChecks() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_PREPLASTER) || "{}") || {};
+  } catch (e) {
+    return {};
+  }
+}
+
 let STATE = {
   mode: "unpaired", // unpaired | demo | live
   data: null,
   tab: "home",
   scheduleTypeFilter: "ALL",
   showDoneMilestones: true,
+  designMode: "room", // room | electrical
   designGroup: "ALL",
-  selectedDesignId: null,
+  selectedDesignId: "__interactive_map__",
   designPreviews: {},
   designForceIframe: {},
   roomFilter: "ALL",
   voFilter: "ALL",
+  elecCatFilter: "ALL",
+  showPrePlasterChecklist: true,
+  prePlasterChecks: loadPrePlasterChecks(),
   researchType: "buy_plan",
   researchQuery: "",
   researchExpandAll: false,
@@ -252,9 +302,9 @@ function statusPill(st) {
   const s = String(st || "");
   let cls = "bg-slate-800 text-slate-300 border-slate-700";
   if (/Archived/i.test(s)) cls = "bg-slate-800/80 text-slate-400 border-slate-700";
-  else if (/Fully Paid|Ordered|Delivered|Installed|Selected|Done|VO Approved|Decided|Completed|Preferred/i.test(s)) cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+  else if (/Fully Paid|Ordered|Delivered|Installed|Selected|Done|VO Approved|Decided|Completed|Preferred|Verified/i.test(s)) cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
   else if (/Deposit Paid|Committed|Confirmed|Shortlisted|Planned|Benchmark/i.test(s)) cls = "bg-sky-500/15 text-sky-300 border-sky-500/35";
-  else if (/Waiting|Researching|Quoted/i.test(s)) cls = "bg-amber-500/15 text-amber-300 border-amber-500/35";
+  else if (/Waiting|Researching|Quoted|To Confirm/i.test(s)) cls = "bg-amber-500/15 text-amber-300 border-amber-500/35";
   else if (/Open|Blocked|Delayed/i.test(s)) cls = "bg-rose-500/15 text-rose-300 border-rose-500/35";
   return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${cls}">${esc(s)}</span>`;
 }
@@ -1084,91 +1134,537 @@ function renderDesignViewerInner(currentFile) {
   `;
 }
 
-function renderDesign() {
-  const files = STATE.data.designFiles || [];
-  const groups = ["ALL", "Floor Plan & Drawings", "3D Renders", "Site Photos", "Brief & General"];
-  const filteredFiles = STATE.designGroup === "ALL" ? files : files.filter(f => f.group === STATE.designGroup);
-  const currentFile = filteredFiles.find(f => f.id === STATE.selectedDesignId) || filteredFiles[0] || null;
+const CANONICAL_ZONES = [
+  { id: "Foyer & Entry", short: "Foyer" },
+  { id: "Living Room", short: "Living" },
+  { id: "Dining & Study", short: "Dining / Study" },
+  { id: "Kitchen & Pantry", short: "Kitchen / Pantry" },
+  { id: "Service Yard", short: "Service Yard" },
+  { id: "Master Bedroom", short: "Master BR" },
+  { id: "Master Bathroom", short: "Master Bath" },
+  { id: "Common Bathroom", short: "Common Bath" },
+  { id: "Bedroom 2", short: "Bedroom 2" },
+  { id: "Whole House / DB", short: "Whole House" }
+];
 
-  // Group decisions by real rooms; route unmatched cross-room open items to General / Cross-Room
+const DEFAULT_FLOOR_PLAN_MAP = {
+  viewBox: "0 0 660 326",
+  caption: "Sample 4-Room Interactive Map (add private 'Floor Plan Map' JSON in Config & Links for your exact unit)",
+  rooms: [
+    { id: "Master Bedroom", x: 16, y: 16, w: 160, h: 145, label: "Master BR" },
+    { id: "Bedroom 2", x: 182, y: 16, w: 145, h: 145, label: "Bedroom 2" },
+    { id: "Dining & Study", x: 333, y: 16, w: 145, h: 145, label: "Dining / Study" },
+    { id: "Living Room", x: 484, y: 16, w: 160, h: 195, label: "Living Room" },
+    { id: "Master Bathroom", x: 16, y: 167, w: 115, h: 72, label: "Master Bath" },
+    { id: "Common Bathroom", x: 137, y: 167, w: 115, h: 72, label: "Common Bath" },
+    { id: "Service Yard", x: 137, y: 245, w: 115, h: 65, label: "Service Yard" },
+    { id: "Kitchen & Pantry", x: 258, y: 217, w: 220, h: 93, label: "Kitchen & Pantry" },
+    { id: "Foyer & Entry", x: 484, y: 217, w: 160, h: 93, label: "Foyer & Entry" }
+  ],
+  refs: [
+    { x: 258, y: 167, w: 220, h: 44, label: "Corridor / Shelter", dashed: true }
+  ]
+};
+
+const PRE_PLASTER_GATES = [
+  { id: "pp_neutral", text: "Neutral wire pulled into every wall light switch backbox" },
+  { id: "pp_depth", text: "Switch backboxes >=35mm deep (47mm preferred for multi-gang / heavy)" },
+  { id: "pp_heater", text: "Storage heater: 2-pole hum-free DIN contactor in DB box + dumb 20A DP isolator near tank" },
+  { id: "pp_driver", text: "Cove / recessed LED strip drivers placed in accessible pockets (never sealed in plaster)" },
+  { id: "pp_cat6", text: "Concealed Cat6 LAN runs continuity-tested before ceiling closes" },
+  { id: "pp_curtain", text: "Curtain motor 13A sockets positioned clear of track brackets" }
+];
+
+function resolveRoomZones(rawStr) {
+  const s = String(rawStr || "").trim().toLowerCase();
+  if (!s) return ["Whole House / DB"];
+  const hit = [];
+  const add = z => { if (!hit.includes(z)) hit.push(z); };
+
+  if (/foyer|main door|gate|entry|letterbox|mailbox/.test(s)) add("Foyer & Entry");
+  if (/\bliving\b|\blr\b|tv console|curved ceiling|surround/.test(s)) add("Living Room");
+  if (/dining|study|br3|bedroom 3|room 3/.test(s)) add("Dining & Study");
+  if (/kitchen|pantry|hob|fridge|dishwasher|dispenser|oven/.test(s)) add("Kitchen & Pantry");
+  if (/yard|\bsy\b|laundry|washer|dryer|storage heater|robot|vacuum/.test(s)) add("Service Yard");
+  if (/master bed|\bmbr\b/.test(s)) add("Master Bedroom");
+  if (/bedroom 2|\bbr2\b/.test(s)) add("Bedroom 2");
+  if (/\bbedrooms\b/.test(s) && !/master|br2|br3/.test(s)) {
+    add("Master Bedroom");
+    add("Bedroom 2");
+  }
+  if (/master.*(bath|toilet|wc)|bath\s*1/.test(s)) add("Master Bathroom");
+  if (/common.*(bath|toilet|wc)|bath\s*2/.test(s)) add("Common Bathroom");
+  if (/(bath|toilet|wc)/.test(s) && !/master|common|bath\s*1|bath\s*2/.test(s)) {
+    add("Master Bathroom");
+    add("Common Bathroom");
+  }
+  if (/whole house|general|db box|smart home|aircon|3d|schedule|flooring|window|shelter|laminate/.test(s) && !hit.length) {
+    add("Whole House / DB");
+  }
+  return hit.length ? hit : ["Whole House / DB"];
+}
+
+function getFloorPlanMapConfig() {
+  const rows = (STATE.data && STATE.data.config) || [];
+  const hit = rows.find(r => String(r.Key || "").trim().toLowerCase() === "floor plan map");
+  const raw = hit ? String(hit.Value || hit["URL / Notes"] || "").trim() : "";
+  if (raw && raw.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.rooms) && parsed.rooms.length) return parsed;
+    } catch (e) {}
+  }
+  return DEFAULT_FLOOR_PLAN_MAP;
+}
+
+function getElectricalRows() {
+  const explicit = (STATE.data && Array.isArray(STATE.data.electrical) && STATE.data.electrical.length) ? STATE.data.electrical : null;
+  if (explicit) return { rows: explicit, derived: false };
+
+  // Fallback before user adds an Electrical Plan tab: surface Smart Home & power-req items from Decisions & Specs
+  const decisions = (STATE.data && STATE.data.decisions || []).filter(d => !isComparisonRow(d));
+  const derived = [];
+  decisions.forEach((d, idx) => {
+    const type = String(d.Type || "");
+    const req = String(d["Dimensions / Cutout / Power Req"] || "");
+    const item = String(d.Item || "");
+    const isElec = /smart home/i.test(type) || /13a|15a|20a|neutral|lan|cat6|power|socket|isolator|heater|switch|contactor/i.test(`${item} ${req}`);
+    if (!isElec) return;
+    let cat = "Power 13A";
+    if (/20a|15a|heater|contactor|hob|isolator/i.test(`${item} ${req}`)) cat = "Heavy 20A / Contactor";
+    else if (/lan|cat6|smart|neutral|lock|curtain|sensor/i.test(`${item} ${req} ${type}`)) cat = "Data / Smart";
+    else if (/light|led|cove/i.test(`${item} ${req}`)) cat = "Lighting";
+    derived.push({
+      _row: -(100 + idx),
+      "Room / Zone": d["Room / Zone"] || "Whole House / DB",
+      Category: cat,
+      "Point / Item": d.Item || "",
+      Qty: 1,
+      "Control / Spec": d["Selected Model / SKU"] || "",
+      "Placement / Height": req || d.Notes || "",
+      "Unit Rate (S$)": 0,
+      "Est. Total (S$)": 0,
+      Status: /confirmed|ordered/i.test(String(d.Status || "")) ? "Confirmed" : "To Confirm on Site",
+      Notes: d.Notes || ""
+    });
+  });
+  return { rows: derived, derived: true };
+}
+
+function buildWholeHouseMap() {
+  const map = {};
+  CANONICAL_ZONES.forEach(z => {
+    map[z.id] = { id: z.id, short: z.short, elec: [], specs: [], open: [] };
+  });
+
   const decisions = (STATE.data.decisions || []).filter(d => !isComparisonRow(d));
   const openItems = (STATE.data.openItems || []).filter(it => !isDone(it));
-  const roomsMap = {};
+  const { rows: elecRows } = getElectricalRows();
+
+  elecRows.forEach(e => {
+    resolveRoomZones(e["Room / Zone"]).forEach(z => {
+      if (map[z]) map[z].elec.push(e);
+    });
+  });
   decisions.forEach(d => {
-    const r = d["Room / Zone"] || "Whole House";
-    if (!roomsMap[r]) roomsMap[r] = { specs: [], open: [] };
-    roomsMap[r].specs.push(d);
+    resolveRoomZones(d["Room / Zone"]).forEach(z => {
+      if (map[z]) map[z].specs.push(d);
+    });
   });
-  const baseRooms = Object.keys(roomsMap);
   openItems.forEach(it => {
-    const topic = String(it["Topic / Room"] || "General");
-    const matchedRoom = baseRooms.find(r => r.toLowerCase().includes(topic.toLowerCase()) || topic.toLowerCase().includes(r.toLowerCase()));
-    const key = matchedRoom || "General / Cross-Room";
-    if (!roomsMap[key]) roomsMap[key] = { specs: [], open: [] };
-    roomsMap[key].open.push(it);
+    const zones = resolveRoomZones(`${it["Topic / Room"] || ""} ${it["Item / Question"] || ""}`);
+    zones.forEach(z => {
+      if (map[z]) map[z].open.push(it);
+    });
   });
-  const roomNames = Object.keys(roomsMap);
-  const visibleRooms = STATE.roomFilter === "ALL" ? roomNames : roomNames.filter(r => r === STATE.roomFilter);
+
+  return map;
+}
+
+function computeZoneStatus(zData) {
+  const highOpen = zData.open.filter(o => /^high$/i.test(String(o.Priority || ""))).length;
+  const toConfirm = zData.elec.filter(e => /to confirm/i.test(String(e.Status || ""))).length;
+  const researching = zData.specs.filter(s => /researching|waiting|open/i.test(String(s.Status || ""))).length;
+
+  if (highOpen > 0) {
+    return {
+      level: "action",
+      dotCls: "bg-rose-400",
+      svgDot: "#fb7185",
+      badgeCls: "bg-rose-500/15 border-rose-500/35 text-rose-300",
+      label: `${highOpen} High Blocker${highOpen > 1 ? "s" : ""}`
+    };
+  }
+  if (zData.open.length > 0 || toConfirm > 0 || researching > 0) {
+    const parts = [];
+    if (zData.open.length) parts.push(`${zData.open.length} open`);
+    if (toConfirm) parts.push(`${toConfirm} to confirm`);
+    if (!parts.length && researching) parts.push(`${researching} researching`);
+    return {
+      level: "review",
+      dotCls: "bg-amber-400",
+      svgDot: "#fbbf24",
+      badgeCls: "bg-amber-500/15 border-amber-500/35 text-amber-300",
+      label: parts.join(" · ")
+    };
+  }
+  return {
+    level: "ready",
+    dotCls: "bg-emerald-400",
+    svgDot: "#34d399",
+    badgeCls: "bg-emerald-500/15 border-emerald-500/35 text-emerald-300",
+    label: "Ready"
+  };
+}
+
+function selectDesignZone(zoneId) {
+  STATE.roomFilter = STATE.roomFilter === zoneId ? "ALL" : zoneId;
+  render();
+}
+
+function togglePrePlasterGate(id) {
+  STATE.prePlasterChecks[id] = !STATE.prePlasterChecks[id];
+  try { localStorage.setItem(STORAGE_PREPLASTER, JSON.stringify(STATE.prePlasterChecks)); } catch (e) {}
+  render();
+}
+
+function renderInteractiveFloorPlan(zoneMap) {
+  const cfg = getFloorPlanMapConfig();
+  const refs = Array.isArray(cfg.refs) ? cfg.refs : [];
+  const lines = Array.isArray(cfg.lines) ? cfg.lines : [];
+  const labels = Array.isArray(cfg.labels) ? cfg.labels : [];
 
   return `
+    <div class="p-3 sm:p-4 bg-slate-950 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>${esc(cfg.caption || "Interactive Floor Plan — tap any room to filter electrical points, specs & open items")}</span>
+        ${STATE.roomFilter !== "ALL" ? `<button type="button" onclick="STATE.roomFilter='ALL';render()" class="text-sky-300 font-semibold hover:underline">Show All Zones</button>` : ""}
+      </div>
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="${esc(cfg.viewBox || "0 0 660 326")}" class="w-full min-w-[440px] h-auto rounded-lg select-none" role="img" aria-label="Interactive flat floor plan">
+          ${refs.map(ref => {
+            const clickable = ref.zone ? `onclick="selectDesignZone('${esc(ref.zone)}')" style="cursor:pointer"` : "";
+            const sw = ref.thick ? 3 : 1;
+            const dash = ref.dashed ? `stroke-dasharray="4 3"` : "";
+            return `
+              <g ${clickable}>
+                <rect x="${Number(ref.x)}" y="${Number(ref.y)}" width="${Number(ref.w)}" height="${Number(ref.h)}" rx="4" fill="${ref.thick ? "#0f172a" : "#020617"}" stroke="${ref.thick ? "#94a3b8" : "#334155"}" stroke-width="${sw}" ${dash} />
+                <text x="${Number(ref.x) + Number(ref.w) / 2}" y="${Number(ref.y) + Number(ref.h) / 2 + 4}" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="sans-serif" font-weight="${ref.thick ? "700" : "500"}">${esc(ref.label || "")}</text>
+              </g>
+            `;
+          }).join("")}
+
+          ${cfg.rooms.map(r => {
+            const zData = zoneMap[r.id] || { elec: [], specs: [], open: [] };
+            const st = computeZoneStatus(zData);
+            const active = STATE.roomFilter === r.id;
+            const ePts = zData.elec.reduce((s, e) => s + (Number(e.Qty || 1) || 1), 0);
+            const sub = r.sub || (ePts || zData.open.length
+              ? `${ePts ? `⚡${ePts}` : ""}${ePts && zData.open.length ? " · " : ""}${zData.open.length ? `💬${zData.open.length}` : ""}`
+              : `${zData.specs.length} specs`);
+            return `
+              <g onclick="selectDesignZone('${esc(r.id)}')" style="cursor:pointer">
+                <rect x="${Number(r.x)}" y="${Number(r.y)}" width="${Number(r.w)}" height="${Number(r.h)}" rx="6" fill="${active ? "#0c4a6e" : "#0f172a"}" stroke="${active ? "#38bdf8" : "#334155"}" stroke-width="${active ? 2.5 : 1.5}" />
+                <circle cx="${Number(r.x) + Number(r.w) - 11}" cy="${Number(r.y) + 11}" r="4.5" fill="${st.svgDot}" />
+                <text x="${Number(r.x) + Number(r.w) / 2}" y="${Number(r.y) + Number(r.h) / 2 - 3}" text-anchor="middle" fill="${active ? "#ffffff" : "#f1f5f9"}" font-size="12" font-family="sans-serif" font-weight="700">${esc(r.label || r.id)}</text>
+                <text x="${Number(r.x) + Number(r.w) / 2}" y="${Number(r.y) + Number(r.h) / 2 + 13}" text-anchor="middle" fill="${active ? "#bae6fd" : "#94a3b8"}" font-size="11" font-family="sans-serif">${esc(sub)}</text>
+              </g>
+            `;
+          }).join("")}
+
+          ${lines.map(l => `
+            <line x1="${Number(l.x1)}" y1="${Number(l.y1)}" x2="${Number(l.x2)}" y2="${Number(l.y2)}" stroke="${esc(l.color || "#38bdf8")}" stroke-width="${Number(l.width || 2.5)}" ${l.dashed ? `stroke-dasharray="6 4"` : ""} />
+          `).join("")}
+
+          ${labels.map(lb => `
+            <text x="${Number(lb.x)}" y="${Number(lb.y)}" text-anchor="${esc(lb.anchor || "middle")}" fill="#94a3b8" font-size="11" font-family="sans-serif">${esc(lb.text || "")}</text>
+          `).join("")}
+        </svg>
+      </div>
+    </div>
+  `;
+}
+
+function renderElectricalWalkthrough(zoneMap) {
+  const { rows, derived } = getElectricalRows();
+  const allowance = Number(getConfig("Electrical Allowance (S$)", 4500)) || 4500;
+  const totalPts = rows.reduce((s, r) => s + (Number(r.Qty || 1) || 1), 0);
+  const toConfirm = rows.filter(r => /to confirm/i.test(String(r.Status || ""))).length;
+  const verified = rows.filter(r => /verified/i.test(String(r.Status || ""))).length;
+  const estTotal = rows.reduce((s, r) => s + Number(r["Est. Total (S$)"] || 0), 0);
+  const ppDone = PRE_PLASTER_GATES.filter(g => STATE.prePlasterChecks[g.id]).length;
+
+  const cats = ["ALL", "To Confirm on Site", "Lighting", "Power 13A", "Heavy 20A / Contactor", "Data / Smart"];
+  const filtered = rows.filter(r => {
+    const zones = resolveRoomZones(r["Room / Zone"]);
+    if (STATE.roomFilter !== "ALL" && !zones.includes(STATE.roomFilter)) return false;
+    if (STATE.elecCatFilter === "To Confirm on Site") return /to confirm/i.test(String(r.Status || ""));
+    if (STATE.elecCatFilter !== "ALL" && String(r.Category || "") !== STATE.elecCatFilter) return false;
+    return true;
+  });
+
+  const grouped = {};
+  filtered.forEach(r => {
+    const z = resolveRoomZones(r["Room / Zone"])[0];
+    if (!grouped[z]) grouped[z] = [];
+    grouped[z].push(r);
+  });
+
+  return `
+    <!-- Electrical KPI Bar -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total Points</div>
+        <div class="text-xl font-bold text-slate-100 tabular-nums">${totalPts}</div>
+        <div class="text-[11px] text-slate-400">${rows.length} line items</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">To Confirm on Site</div>
+        <div class="text-xl font-bold text-amber-300 tabular-nums">${toConfirm}</div>
+        <div class="text-[11px] text-slate-400">${verified} verified on site</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Est. vs Allowance</div>
+        <div class="text-xl font-bold tabular-nums ${estTotal > allowance ? "text-rose-400" : "text-emerald-400"}">${estTotal > 0 ? fmtSGD(estTotal) : "—"}</div>
+        <div class="text-[11px] text-slate-400">vs ${fmtSGD(allowance)} base allowance</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Pre-Plaster Gates</div>
+        <div class="text-xl font-bold text-sky-300 tabular-nums">${ppDone} / ${PRE_PLASTER_GATES.length}</div>
+        <div class="text-[11px] text-slate-400">Check before wet works</div>
+      </div>
+    </section>
+
+    <!-- Collapsible 6-Point Pre-Plastering Checklist -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs sm:text-sm font-bold text-slate-100">Pre-Plastering On-Site Checklist (6 Critical Gates)</h2>
+        <button type="button" onclick="STATE.showPrePlasterChecklist=!STATE.showPrePlasterChecklist;render()" class="min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold text-sky-300 hover:bg-slate-800 transition">${STATE.showPrePlasterChecklist ? "Collapse" : "Expand"}</button>
+      </div>
+      ${STATE.showPrePlasterChecklist ? `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          ${PRE_PLASTER_GATES.map(g => {
+            const done = Boolean(STATE.prePlasterChecks[g.id]);
+            return `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs cursor-pointer hover:border-slate-700 transition">
+                <input type="checkbox" ${done ? "checked" : ""} onchange="togglePrePlasterGate('${g.id}')" class="mt-0.5 accent-sky-500 shrink-0" />
+                <span class="${done ? "line-through text-slate-500" : "text-slate-200"}">${esc(g.text)}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      ` : ""}
+    </section>
+
+    ${derived ? `
+      <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+        Showing power &amp; smart-home requirements auto-derived from <strong>Decisions &amp; Specs</strong>. Add an <code>Electrical Plan</code> tab to Master Trix and redeploy <code>apps_script/Code.gs</code> to track full point counts, unit rates, and 1-tap site verification.
+      </div>
+    ` : ""}
+
+    <!-- Category Filters & Room-Grouped Electrical List -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          ${cats.map(c => `
+            <button type="button" onclick="STATE.elecCatFilter='${esc(c)}';render()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition ${STATE.elecCatFilter === c ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${c === "ALL" ? "All Categories" : esc(c)}</button>
+          `).join("")}
+        </div>
+        ${!derived ? `<span class="text-[11px] text-slate-400">Tap checkbox to sync "Verified on Site" to Trix</span>` : ""}
+      </div>
+
+      <div class="space-y-3">
+        ${Object.keys(grouped).length ? Object.entries(grouped).map(([zone, items]) => `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
+            <div class="px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-xs font-bold text-slate-100">
+              <span>${esc(zone)}</span>
+              <span class="text-slate-400 tabular-nums">${items.reduce((s, r) => s + (Number(r.Qty || 1) || 1), 0)} pts</span>
+            </div>
+            <div class="divide-y divide-slate-800/80">
+              ${items.map(r => {
+                const isVer = /verified/i.test(String(r.Status || ""));
+                const canToggle = !derived && r._row > 0;
+                const qty = Number(r.Qty || 1) || 1;
+                const cost = Number(r["Est. Total (S$)"] || 0);
+                return `
+                  <div class="p-3 flex items-start justify-between gap-3 text-xs">
+                    <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                      ${canToggle ? `
+                        <button type="button" onclick="toggleElectricalStatus(${r._row})" aria-label="Toggle verified on site" class="w-7 h-7 -ml-1 -mt-0.5 rounded-lg flex items-center justify-center shrink-0 hover:bg-slate-800 transition">
+                          <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs ${isVer ? "bg-emerald-600 border-emerald-500 text-white" : "border-slate-500"}">${isVer ? "✓" : ""}</span>
+                        </button>
+                      ` : `<span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${isVer ? "bg-emerald-400" : "bg-sky-400"}"></span>`}
+                      <div class="min-w-0 space-y-0.5">
+                        <div class="font-semibold ${isVer ? "line-through text-slate-500" : "text-slate-100"}">${qty > 1 ? `${qty}× ` : ""}${esc(r["Point / Item"])}</div>
+                        <div class="text-[11px] text-slate-400">${esc(r.Category || "")}${r["Control / Spec"] ? ` • ${esc(r["Control / Spec"])}` : ""}${r["Placement / Height"] ? ` • ${esc(r["Placement / Height"])}` : ""}</div>
+                        ${r.Notes ? `<div class="text-[11px] text-slate-500">${esc(r.Notes)}</div>` : ""}
+                      </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1 shrink-0">
+                      ${statusPill(r.Status || "Planned")}
+                      ${cost > 0 ? `<span class="text-[11px] text-slate-400 tabular-nums">${fmtSGD(cost)}</span>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `).join("") : `<div class="p-6 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 text-center">No electrical points match this filter.</div>`}
+      </div>
+    </section>
+  `;
+}
+
+function renderDesign() {
+  const zoneMap = buildWholeHouseMap();
+  const files = STATE.data.designFiles || [];
+  const groups = ["ALL", "Floor Plan & Drawings", "3D Renders", "Electrical & Briefs", "Site Photos", "Brief & General"];
+  const filteredFiles = STATE.designGroup === "ALL" ? files : files.filter(f => f.group === STATE.designGroup);
+  const showingInteractiveMap = STATE.selectedDesignId === "__interactive_map__" && (STATE.designGroup === "ALL" || STATE.designGroup === "Floor Plan & Drawings");
+  const currentFile = showingInteractiveMap
+    ? null
+    : (filteredFiles.find(f => f.id === STATE.selectedDesignId) || filteredFiles[0] || null);
+
+  const visibleZoneList = STATE.roomFilter === "ALL"
+    ? CANONICAL_ZONES.filter(z => {
+        const d = zoneMap[z.id];
+        return d && (d.elec.length || d.specs.length || d.open.length);
+      })
+    : CANONICAL_ZONES.filter(z => z.id === STATE.roomFilter);
+
+  const headerAndStrip = `
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 class="text-sm sm:text-base font-bold text-slate-100">Whole-House Plan &amp; 3D Studio</h2>
+          <p class="text-[11px] text-slate-400">One stop for floor plan, 3D renders, electrical points, specs &amp; room decisions.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800 max-w-full min-w-0">
+          <button type="button" onclick="STATE.designMode='room';render()" class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold transition ${STATE.designMode === "room" ? "bg-sky-700 text-white" : "text-slate-300 hover:text-white"}">🏠 Whole-House &amp; 3D</button>
+          <button type="button" onclick="STATE.designMode='electrical';render()" class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold transition ${STATE.designMode === "electrical" ? "bg-sky-700 text-white" : "text-slate-300 hover:text-white"}">⚡ Electrical Walkthrough</button>
+        </div>
+      </div>
+
+      <!-- Whole-House Readiness Strip -->
+      <div class="space-y-2 pt-2.5 border-t border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span class="font-semibold uppercase tracking-wider text-slate-400">Whole-House Readiness (Tap a Zone)</span>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Ready</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Review / Confirm</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>High Blocker</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="STATE.roomFilter='ALL';render()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${STATE.roomFilter === "ALL" ? "bg-sky-700 border-sky-500 text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:text-white"}">All Zones</button>
+          ${CANONICAL_ZONES.map(z => {
+            const zData = zoneMap[z.id];
+            const st = computeZoneStatus(zData);
+            const active = STATE.roomFilter === z.id;
+            const eCount = zData.elec.length;
+            const oCount = zData.open.length;
+            return `
+              <button type="button" onclick="selectDesignZone('${esc(z.id)}')" class="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${active ? "bg-sky-700 border-sky-500 text-white" : "bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-700"}">
+                <span class="w-2 h-2 rounded-full shrink-0 ${active ? "bg-white" : st.dotCls}"></span>
+                <span>${esc(z.short)}</span>
+                ${(eCount || oCount) ? `<span class="text-[10px] opacity-80">${eCount ? `⚡${eCount}` : ""}${eCount && oCount ? "·" : ""}${oCount ? `💬${oCount}` : ""}</span>` : ""}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    </section>
+  `;
+
+  if (STATE.designMode === "electrical") {
+    return `${headerAndStrip}${renderElectricalWalkthrough(zoneMap)}`;
+  }
+
+  return `
+    ${headerAndStrip}
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <!-- Left 60%: Drive-Synced Design Viewer -->
-      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+      <!-- Left: Interactive Floor Plan + Drive-Synced Visuals & Electrical Docs -->
+      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-slate-100">Design &amp; 3D Studio</h2>
+          <h3 class="text-sm font-bold text-slate-100">Floor Plan, 3D &amp; Electrical Docs</h3>
           ${currentFile ? `<a href="${esc(currentFile.viewUrl)}" target="_blank" rel="noopener" class="min-h-[34px] inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300">Open Fullscreen ↗</a>` : ""}
         </div>
 
         <div class="flex flex-wrap gap-1.5">
-          ${groups.map(g => `<button type="button" onclick="STATE.designGroup='${esc(g)}';STATE.selectedDesignId=null;render()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${STATE.designGroup === g ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${g === "ALL" ? `All (${files.length})` : esc(g)}</button>`).join("")}
+          ${groups.map(g => {
+            const count = g === "ALL" ? files.length + 1 : files.filter(f => f.group === g).length + (g === "Floor Plan & Drawings" ? 1 : 0);
+            if (g !== "ALL" && count === 0) return "";
+            return `<button type="button" onclick="STATE.designGroup='${esc(g)}';STATE.selectedDesignId='${g === "ALL" || g === "Floor Plan & Drawings" ? "__interactive_map__" : ""}';render()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${STATE.designGroup === g ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${g === "ALL" ? `All (${count})` : `${esc(g)} (${count})`}</button>`;
+          }).join("")}
         </div>
 
-        ${currentFile ? `
-          <div id="designViewerSlot" class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
-            ${renderDesignViewerInner(currentFile)}
-          </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            ${filteredFiles.map(f => {
-              const sel = f.id === currentFile.id;
-              return `<button type="button" onclick="STATE.selectedDesignId='${esc(f.id)}';render()" class="px-3 py-2 rounded-lg text-left text-xs border transition max-w-full ${sel ? "bg-sky-500/15 border-sky-500 text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"}">
-                <div class="font-semibold truncate max-w-[200px]">${esc(f.name)}</div>
-                <div class="text-[10px] text-slate-400">${esc(f.group)} • ${esc(f.modified)}</div>
-              </button>`;
-            }).join("")}
-          </div>
-        ` : `
-          <div class="p-8 rounded-xl bg-slate-950/70 border border-dashed border-slate-800 text-center space-y-2">
-            <div class="text-2xl">📐</div>
-            <div class="text-sm font-semibold text-slate-200">${STATE.mode === "demo" ? "Live Drive Preview Appears Here Once Paired" : "No files in this folder yet"}</div>
-            <p class="text-xs text-slate-400 max-w-md mx-auto">Drop Floor Plans, your ID's 3D Renderings, or Site Photos into <code>01_Design_&_Drawings/</code> in Google Drive and they will appear here automatically.</p>
-          </div>
-        `}
+        <div id="designViewerSlot" class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          ${showingInteractiveMap
+            ? renderInteractiveFloorPlan(zoneMap)
+            : currentFile
+              ? renderDesignViewerInner(currentFile)
+              : `<div class="p-8 text-center space-y-2"><div class="text-2xl">📐</div><div class="text-sm font-semibold text-slate-200">No files in this group yet</div><p class="text-xs text-slate-400">Drop drawings, 3D renders, or pin Workstream docs in Config &amp; Links.</p></div>`
+          }
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          ${(STATE.designGroup === "ALL" || STATE.designGroup === "Floor Plan & Drawings") ? `
+            <button type="button" onclick="STATE.selectedDesignId='__interactive_map__';render()" class="px-3 py-2 rounded-lg text-left text-xs border transition max-w-full ${showingInteractiveMap ? "bg-sky-500/15 border-sky-500 text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"}">
+              <div class="font-semibold">🗺️ Interactive Floor Plan</div>
+              <div class="text-[10px] text-slate-400">Click rooms to filter</div>
+            </button>
+          ` : ""}
+          ${filteredFiles.map(f => {
+            const sel = currentFile && f.id === currentFile.id;
+            return `<button type="button" onclick="STATE.selectedDesignId='${esc(f.id)}';render()" class="px-3 py-2 rounded-lg text-left text-xs border transition max-w-full ${sel ? "bg-sky-500/15 border-sky-500 text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"}">
+              <div class="font-semibold truncate max-w-[200px]">${esc(f.name)}</div>
+              <div class="text-[10px] text-slate-400">${esc(f.group)} • ${esc(f.modified)}</div>
+            </button>`;
+          }).join("")}
+        </div>
       </div>
 
-      <!-- Right 40%: Room-by-Room Decision & Discussion Cards -->
-      <div class="lg:col-span-5 space-y-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-bold text-slate-100">Room-by-Room Decisions</h2>
-            <select aria-label="Filter by room or zone" onchange="STATE.roomFilter=this.value;render()" class="min-h-[36px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200">
-              <option value="ALL">All Zones (${roomNames.length})</option>
-              ${roomNames.map(r => `<option value="${esc(r)}" ${STATE.roomFilter === r ? "selected" : ""}>${esc(r)}</option>`).join("")}
-            </select>
-          </div>
-          <p class="text-[11px] text-slate-400">Review specs side-by-side with your floor plan &amp; 3D renders, and log discussion notes straight to Open Items.</p>
-        </div>
-
-        <div class="space-y-3">
-          ${visibleRooms.map(room => {
-            const group = roomsMap[room];
-            return `<article class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-slate-100">${esc(room)}</h3>
-                ${group.open.length ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 border border-amber-500/35 text-amber-300 whitespace-nowrap">${group.open.length} to discuss</span>` : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 whitespace-nowrap">Aligned</span>`}
+      <!-- Right: Unified Canonical Room Cards (Electrical + Specs + Open Items) -->
+      <div class="lg:col-span-5 space-y-3 min-w-0">
+        ${visibleZoneList.length ? visibleZoneList.map(z => {
+          const zData = zoneMap[z.id];
+          const st = computeZoneStatus(zData);
+          const hasHigh = st.level === "action";
+          return `
+            <article class="bg-slate-900 border ${hasHigh ? "border-rose-500/40" : "border-slate-800"} rounded-xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0 ${st.dotCls}"></span>
+                  <h3 class="text-sm font-bold text-slate-100 truncate">${esc(z.id)}</h3>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap ${st.badgeCls}">${esc(st.label)}</span>
               </div>
-              ${group.specs.length ? `
+
+              ${zData.elec.length ? `
+                <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-sky-300">⚡ Electrical &amp; Smart (${zData.elec.reduce((s, e) => s + (Number(e.Qty || 1) || 1), 0)} pts)</span>
+                    <button type="button" onclick="STATE.roomFilter='${esc(z.id)}';STATE.designMode='electrical';render()" class="text-[11px] font-semibold text-sky-400 hover:underline">Walkthrough →</button>
+                  </div>
+                  ${zData.elec.map(e => {
+                    const qty = Number(e.Qty || 1) || 1;
+                    return `
+                      <div class="text-xs flex items-start justify-between gap-2 py-1 border-t border-slate-800/70 first:border-0">
+                        <div class="min-w-0">
+                          <div class="font-medium text-slate-200">${qty > 1 ? `${qty}× ` : ""}${esc(e["Point / Item"])}</div>
+                          <div class="text-[11px] text-slate-400">${esc(e["Control / Spec"] || e["Placement / Height"] || "")}</div>
+                        </div>
+                        ${statusPill(e.Status || "Planned")}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+
+              ${zData.specs.length ? `
                 <div class="space-y-1.5">
-                  ${group.specs.map(s => `
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">🧩 Specs &amp; Appliances</div>
+                  ${zData.specs.map(s => `
                     <div class="text-xs flex items-start justify-between gap-2 py-1 border-b border-slate-800/70 last:border-0">
                       <div class="min-w-0">
                         <span class="font-semibold text-slate-200">${esc(s.Item)}:</span>
@@ -1180,19 +1676,33 @@ function renderDesign() {
                   `).join("")}
                 </div>
               ` : ""}
-              ${group.open.length ? `
-                <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 space-y-1.5">
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Open Discussion</div>
-                  ${group.open.map(o => `<div class="text-xs text-slate-200 flex items-start justify-between gap-2">
-                    <span>• ${esc(o["Item / Question"])}</span>
-                    ${ownerBadge(o.Owner)}
-                  </div>`).join("")}
+
+              ${zData.open.length ? `
+                <div class="p-2.5 rounded-lg border space-y-2 ${hasHigh ? "bg-rose-500/10 border-rose-500/35" : "bg-amber-500/10 border-amber-500/25"}">
+                  <div class="text-[10px] font-bold uppercase tracking-wider ${hasHigh ? "text-rose-300" : "text-amber-300"}">💬 Open Items (${zData.open.length})</div>
+                  ${zData.open.map(o => `
+                    <div class="text-xs text-slate-200 space-y-1">
+                      <div class="flex items-start justify-between gap-2">
+                        <span class="min-w-0 flex-1">• ${esc(o["Item / Question"])}</span>
+                        <div class="flex items-center gap-1 shrink-0">
+                          ${priorityPill(o.Priority)}
+                          ${ownerBadge(o.Owner)}
+                        </div>
+                      </div>
+                    </div>
+                  `).join("")}
                 </div>
               ` : ""}
-              <button type="button" onclick="openAddModal('Us', '${esc(room === "General / Cross-Room" ? "" : room)}')" class="w-full min-h-[38px] py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-sky-300 transition">+ Add Discussion Note for ${esc(room)}</button>
-            </article>`;
-          }).join("")}
-        </div>
+
+              <button type="button" onclick="openAddModal('Us', '${esc(z.id === "Whole House / DB" ? "" : z.id)}')" class="w-full min-h-[38px] py-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-sky-300 transition">+ Add Discussion Note for ${esc(z.short)}</button>
+            </article>
+          `;
+        }).join("") : `
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center space-y-2">
+            <div class="text-xs text-slate-400">No specs, electrical points, or open items logged for <strong>${esc(STATE.roomFilter)}</strong> yet.</div>
+            <button type="button" onclick="openAddModal('Us', '${esc(STATE.roomFilter === "ALL" || STATE.roomFilter === "Whole House / DB" ? "" : STATE.roomFilter)}')" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-xs font-semibold text-white transition">+ Add Note for ${esc(STATE.roomFilter)}</button>
+          </div>
+        `}
       </div>
     </section>
   `;
@@ -2100,6 +2610,20 @@ async function updateStage(stageName) {
     showToast(res.demo ? `Stage set to ${stageName} (Demo Mode)` : `Stage updated to ${stageName}`);
   } catch (err) {
     showToast(`Stage sync failed: ${err.message}`, "err");
+  }
+}
+
+async function toggleElectricalStatus(rowNum) {
+  const row = (STATE.data && STATE.data.electrical || []).find(x => x._row === rowNum);
+  if (!row) return;
+  const nextStatus = /verified/i.test(String(row.Status || "")) ? "To Confirm on Site" : "Verified on Site";
+  row.Status = nextStatus;
+  render();
+  try {
+    const res = await postBridge({ action: "toggle_electrical_status", row: rowNum, status: nextStatus });
+    showToast(res.demo ? `${nextStatus} (Demo Mode)` : `Marked ${nextStatus} in Trix`);
+  } catch (err) {
+    showToast(`Sync failed: ${err.message}`, "err");
   }
 }
 
