@@ -252,6 +252,90 @@
     </div>
   </div>
 
+  <!-- Add Electrical Point Modal -->
+  <div id="elecModal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="elecModalTitle">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full my-auto p-4 sm:p-5 space-y-4 shadow-xl shadow-black/50 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="elecModalTitle" class="text-sm font-bold text-slate-100">Add Electrical Point</h2>
+        <button type="button" onclick="closeElecModal()" aria-label="Close modal" class="min-h-[36px] min-w-[36px] px-2 py-1 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-slate-800">✕</button>
+      </div>
+      <form id="elecForm" onsubmit="submitElecPoint(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="eRoom" class="block text-slate-300 font-medium mb-1">Room / Zone</label>
+            <select id="eRoom" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
+              <option value="Foyer & Entry">Foyer &amp; Entry</option>
+              <option value="Living Room" selected>Living Room</option>
+              <option value="Dining & Study">Dining &amp; Study</option>
+              <option value="Kitchen & Pantry">Kitchen &amp; Pantry</option>
+              <option value="Service Yard">Service Yard</option>
+              <option value="Master Bedroom">Master Bedroom</option>
+              <option value="Master Bathroom">Master Bathroom</option>
+              <option value="Common Bathroom">Common Bathroom</option>
+              <option value="Bedroom 2">Bedroom 2</option>
+              <option value="Whole House / DB">Whole House / DB</option>
+            </select>
+          </div>
+          <div>
+            <label for="eCategory" class="block text-slate-300 font-medium mb-1">Category</label>
+            <select id="eCategory" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100">
+              <option value="Switches">Switches</option>
+              <option value="Lighting">Lighting</option>
+              <option value="LAN / Network">LAN / Network</option>
+              <option value="Power 13A" selected>Power 13A</option>
+              <option value="Heavy 20A / Aircon">Heavy 20A / Aircon</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="eItem" class="block text-slate-300 font-medium mb-1">Point / Item</label>
+          <input id="eItem" required placeholder="e.g. Bedside Double 13A or Cat6 Run to Study" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="eQty" class="block text-slate-300 font-medium mb-1">Qty / Gangs</label>
+            <input id="eQty" type="number" min="1" value="1" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100" />
+          </div>
+          <div>
+            <label for="eNewReuse" class="block text-slate-300 font-medium mb-1">New / Reuse</label>
+            <select id="eNewReuse" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-slate-100">
+              <option value="New" selected>New</option>
+              <option value="Reuse (S$15)">Reuse ($15)</option>
+              <option value="Check Reuse">Check Reuse</option>
+              <option value="Owner Supply">Owner Supply</option>
+            </select>
+          </div>
+          <div>
+            <label for="eRate" class="block text-slate-300 font-medium mb-1">Unit Rate (S$)</label>
+            <input id="eRate" type="number" min="0" step="any" value="120" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-slate-100" />
+          </div>
+        </div>
+        <div>
+          <label for="ePlacement" class="block text-slate-300 font-medium mb-1">Placement / Route <span class="text-slate-500 font-normal">(or From → To for LAN)</span></label>
+          <input id="ePlacement" placeholder="e.g. Left bed wall (~650mm) or TV Console -> Study Desk" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="eSpec" class="block text-slate-300 font-medium mb-1">Control / Spec</label>
+            <input id="eSpec" placeholder="e.g. G1: Light | G2: Cove" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+          <div>
+            <label for="eFixture" class="block text-slate-300 font-medium mb-1">Smart / Fixture Type</label>
+            <input id="eFixture" placeholder="e.g. Smart Zigbee / GC Voucher" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+          </div>
+        </div>
+        <div>
+          <label for="eNotes" class="block text-slate-300 font-medium mb-1">Notes <span class="text-slate-500 font-normal">(Optional)</span></label>
+          <input id="eNotes" placeholder="Site check note or ID question" class="w-full min-h-[42px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeElecModal()" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">Cancel</button>
+          <button type="submit" id="btnElecSubmit" class="min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">Save to Trix</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Root -->
   <div id="toastRoot" aria-live="polite" class="fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
 

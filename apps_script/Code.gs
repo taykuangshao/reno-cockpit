@@ -53,8 +53,8 @@ function doGet(e) {
 
   const payload = {
     updatedAt: new Date().toISOString(),
-    bridgeVersion: 4,
-    capabilities: { nativePreview: true, electricalPlan: true },
+    bridgeVersion: 5,
+    capabilities: { nativePreview: true, electricalPlan: true, smartBom: true },
     sheetTitle: ss.getName(),
     sheetUrl: ss.getUrl(),
     budget: readTable_(ss.getSheetByName("Budget & Payments")),
@@ -63,6 +63,7 @@ function doGet(e) {
     schedule: readTable_(ss.getSheetByName("Schedule")),
     voUpdates: readTable_(ss.getSheetByName("VO & Updates")),
     electrical: readTable_(ss.getSheetByName("Electrical Plan")),
+    smartBom: readTable_(ss.getSheetByName("Smart Home BOM")),
     config: configRows,
     designFiles: allDesignFiles
   };
@@ -203,6 +204,46 @@ function doPost(e) {
     if (!sh || rowNum < 2 || rowNum > sh.getLastRow()) return jsonOut_({ error: "Invalid electrical row" });
     const statusCol = findCol_(sh, "Status");
     const newStatus = String(body.status || "Verified on Site");
+    if (statusCol > 0) sh.getRange(rowNum, statusCol).setValue(newStatus);
+    return jsonOut_({ ok: true, action, row: rowNum, status: newStatus });
+  }
+
+  if (action === "add_electrical_point") {
+    let sh = ss.getSheetByName("Electrical Plan");
+    if (!sh) {
+      sh = ss.insertSheet("Electrical Plan");
+      sh.appendRow([
+        "Room / Zone", "Category", "Point / Item", "Qty", "New vs Reuse",
+        "Control / Spec", "Placement / Route", "Smart / Fixture Type",
+        "Unit Rate (S$)", "Est. Total (S$)", "Status", "Notes"
+      ]);
+    }
+    const nextRow = sh.getLastRow() + 1;
+    const qty = Number(body.qty || 1) || 1;
+    const rate = Number(body.unitRate || 0) || 0;
+    sh.appendRow([
+      String(body.room || "Whole House / DB"),
+      String(body.category || "Power 13A"),
+      String(body.item || ""),
+      qty,
+      String(body.newOrReuse || "New"),
+      String(body.spec || ""),
+      String(body.placement || ""),
+      String(body.fixtureType || ""),
+      rate,
+      "=D" + nextRow + "*I" + nextRow,
+      String(body.status || "To Confirm on Site"),
+      String(body.notes || "")
+    ]);
+    return jsonOut_({ ok: true, action, row: sh.getLastRow() });
+  }
+
+  if (action === "update_smart_bom_status") {
+    const sh = ss.getSheetByName("Smart Home BOM");
+    const rowNum = Number(body.row || 0);
+    if (!sh || rowNum < 2 || rowNum > sh.getLastRow()) return jsonOut_({ error: "Invalid Smart Home BOM row" });
+    const statusCol = findCol_(sh, "Status");
+    const newStatus = String(body.status || "Ordered");
     if (statusCol > 0) sh.getRange(rowNum, statusCol).setValue(newStatus);
     return jsonOut_({ ok: true, action, row: rowNum, status: newStatus });
   }

@@ -71,17 +71,29 @@ const DEMO_PAYLOAD = {
     { _row: 7, "Target Date": "Est. Mar 2027", Stage: "Handover", Type: "Handoff Gate", Milestone: "Defect Inspection & Tranche 4 (5%) Release", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Release final 5% only after snag list is cleared" }
   ],
   electrical: [
-    { _row: 2, "Room / Zone": "Whole House / DB", Category: "Heavy 20A / Contactor", "Point / Item": "25A/40A 2-Pole Hum-Free DIN Contactor (Storage Heater)", Qty: 1, "Control / Spec": "Silent modular contactor in DB box", "Placement / Height": "DB Box (verify 2 spare DIN slots)", "Unit Rate (S$)": 120, "Est. Total (S$)": 120, Status: "To Confirm on Site", Notes: "Protects wall smart switch from 20A relay burnout" },
-    { _row: 3, "Room / Zone": "Whole House / DB", Category: "Lighting", "Point / Item": "Neutral Wire + Deep (>=35mm) Switch Backboxes", Qty: 1, "Control / Spec": "All wall switch points whole flat", "Placement / Height": "All rooms", "Unit Rate (S$)": 150, "Est. Total (S$)": 150, Status: "Confirmed", Notes: "Verify before plastering" },
-    { _row: 4, "Room / Zone": "Living Room", Category: "Lighting", "Point / Item": "Cove Smart CCT LED Strip + Accessible Driver", Qty: 1, "Control / Spec": "Zigbee COB strip + Neutral Decoupled", "Placement / Height": "Ceiling pocket", "Unit Rate (S$)": 160, "Est. Total (S$)": 160, Status: "Confirmed", Notes: "Keep driver reachable" },
-    { _row: 5, "Room / Zone": "Living Room", Category: "Power 13A", "Point / Item": "TV Console Power Bank (TV, Router, Hub, Switch)", Qty: 6, "Control / Spec": "Concealed 13A sockets", "Placement / Height": "Inside TV console", "Unit Rate (S$)": 80, "Est. Total (S$)": 480, Status: "Confirmed", Notes: "" },
-    { _row: 6, "Room / Zone": "Living Room", Category: "Data / Smart", "Point / Item": "Curtain Motor 13A + Concealed Cat6 Backhaul", Qty: 2, "Control / Spec": "High-corner 13A + Cat6 to Master BR", "Placement / Height": "Window motor side / TV", "Unit Rate (S$)": 165, "Est. Total (S$)": 330, Status: "Confirmed", Notes: "" },
-    { _row: 7, "Room / Zone": "Kitchen & Pantry", Category: "Heavy 20A / Contactor", "Point / Item": "Induction Hob Dedicated 20A Isolator", Qty: 1, "Control / Spec": "20A DP isolator (cutout 680x380mm)", "Placement / Height": "Hob backsplash", "Unit Rate (S$)": 180, "Est. Total (S$)": 180, Status: "Confirmed", Notes: "" },
-    { _row: 8, "Room / Zone": "Service Yard", Category: "Heavy 20A / Contactor", "Point / Item": "Storage Heater Dumb 20A DP Servicing Isolator", Qty: 1, "Control / Spec": "Fed from DB Contactor (1-way)", "Placement / Height": "Near storage tank", "Unit Rate (S$)": 180, "Est. Total (S$)": 180, Status: "Confirmed", Notes: "" },
-    { _row: 9, "Room / Zone": "Common Bathroom", Category: "Heavy 20A / Contactor", "Point / Item": "Heater Coil Trigger Switch (Standard Smart Neutral)", Qty: 1, "Control / Spec": "Low-current coil control -> DB Contactor", "Placement / Height": "Outside Common Bath", "Unit Rate (S$)": 80, "Est. Total (S$)": 80, Status: "To Confirm on Site", Notes: "Matches other wall switches" },
-    { _row: 10, "Room / Zone": "Master Bedroom", Category: "Data / Smart", "Point / Item": "Curtain 13A Socket + Wired Mesh Cat6 Endpoint", Qty: 2, "Control / Spec": "High-corner 13A + Cat6 LAN", "Placement / Height": "Window / entry wall", "Unit Rate (S$)": 120, "Est. Total (S$)": 240, Status: "Confirmed", Notes: "" }
+    { _row: 2, "Room / Zone": "Foyer & Entry", Category: "LAN / Network", "Point / Item": "Cat6 LAN Run #1 (Modem to Main Router)", Qty: 1, "New vs Reuse": "Check Reuse", "Control / Spec": "Concealed Cat6 + RJ45 wall plates", "Placement / Route": "Foyer FTP / DB Box -> Living TV Console", "Smart / Fixture Type": "Concealed Cat6", "Unit Rate (S$)": 210, "Est. Total (S$)": 210, Status: "To Confirm on Site", Notes: "Check existing DB patch panel first" },
+    { _row: 3, "Room / Zone": "Master Bedroom", Category: "LAN / Network", "Point / Item": "Cat6 LAN Run #2 (Wired 2nd Mesh Backhaul)", Qty: 1, "New vs Reuse": "Check Reuse", "Control / Spec": "Point-to-point concealed Cat6", "Placement / Route": "Living TV Console -> Master BR Entry Wall", "Smart / Fixture Type": "Concealed Cat6", "Unit Rate (S$)": 210, "Est. Total (S$)": 210, Status: "To Confirm on Site", Notes: "Bypasses concrete shelter for full-speed Wi-Fi" },
+    { _row: 4, "Room / Zone": "Foyer & Entry", Category: "Switches", "Point / Item": "Foyer Entry Switch Plate (3-Gang)", Qty: 3, "New vs Reuse": "Owner Supply", "Control / Spec": "G1: Foyer Light | G2: Curved Cove LED | G3: Living Main", "Placement / Route": "Main entry wall (deep >=47mm 86mm box)", "Smart / Fixture Type": "Smart Neutral (Decoupled)", "Unit Rate (S$)": 0, "Est. Total (S$)": 0, Status: "Starter Draft", Notes: "Neutral wire + offline relay-fallback" },
+    { _row: 5, "Room / Zone": "Kitchen & Pantry", Category: "Switches", "Point / Item": "Kitchen & Pantry Switch Plate (3-Gang)", Qty: 3, "New vs Reuse": "Owner Supply", "Control / Spec": "G1: Pantry Light | G2: Kitchen Main | G3: Under-Cabinet LED", "Placement / Route": "Kitchen entrance wall", "Smart / Fixture Type": "Smart Neutral (ON/OFF)", "Unit Rate (S$)": 0, "Est. Total (S$)": 0, Status: "Starter Draft", Notes: "Neutral wire + deep box" },
+    { _row: 6, "Room / Zone": "Master Bedroom", Category: "Switches", "Point / Item": "Master BR Bedside Smart Switch (2-Gang, Power-Only)", Qty: 2, "New vs Reuse": "New", "Control / Spec": "G1: MBR Lights Out | G2: Goodnight Scene", "Placement / Route": "Bedside wall (Live+Neutral only, no load wire)", "Smart / Fixture Type": "Smart Neutral (Wireless Scene)", "Unit Rate (S$)": 120, "Est. Total (S$)": 240, Status: "To Confirm on Site", Notes: "Zero coin batteries; skips physical 2-way wiring" },
+    { _row: 7, "Room / Zone": "Common Bathroom", Category: "Switches", "Point / Item": "Common Bath Switch Plate (2-Gang)", Qty: 2, "New vs Reuse": "Owner Supply", "Control / Spec": "G1: Bath Ceiling Light | G2: Window Vent Fan", "Placement / Route": "Corridor wall outside Common Bath", "Smart / Fixture Type": "Smart Neutral (ON/OFF)", "Unit Rate (S$)": 0, "Est. Total (S$)": 0, Status: "Starter Draft", Notes: "Independent fan gang for 15-min auto shutoff" },
+    { _row: 8, "Room / Zone": "Living Room", Category: "Lighting", "Point / Item": "Curved Ceiling COB LED Strip (<10m)", Qty: 1, "New vs Reuse": "New", "Control / Spec": "Smart Zigbee CCT strip + accessible driver", "Placement / Route": "Curved false ceiling ribbon", "Smart / Fixture Type": "Smart Zigbee CCT (Buy Smart)", "Unit Rate (S$)": 200, "Est. Total (S$)": 200, Status: "To Confirm on Site", Notes: "Keep driver in accessible pocket" },
+    { _row: 9, "Room / Zone": "Kitchen & Pantry", Category: "Lighting", "Point / Item": "Kitchen Main + Under-Cabinet 4000K LEDs", Qty: 2, "New vs Reuse": "New", "Control / Spec": "Fixed 4000K single-colour (NO 3-tone cycling)", "Placement / Route": "Kitchen ceiling + upper cabinet underside", "Smart / Fixture Type": "Dumb 4000K Fixed (Voucher Eligible)", "Unit Rate (S$)": 120, "Est. Total (S$)": 240, Status: "Starter Draft", Notes: "Spend lighting voucher here" },
+    { _row: 10, "Room / Zone": "Living Room", Category: "Power 13A", "Point / Item": "TV Console Power Bank (3x Double = 6 Outlets)", Qty: 3, "New vs Reuse": "New", "Control / Spec": "3x Concealed 13A double sockets", "Placement / Route": "Inside TV console (TV, Router, Smart Hub, Switch)", "Smart / Fixture Type": "Concealed 13A Double", "Unit Rate (S$)": 130, "Est. Total (S$)": 390, Status: "Confirmed", Notes: "" },
+    { _row: 11, "Room / Zone": "Master Bedroom", Category: "Power 13A", "Point / Item": "Curtain Motor 13A Socket", Qty: 1, "New vs Reuse": "New", "Control / Spec": "Concealed high-corner 13A socket", "Placement / Route": "Window top corner (motor side, clear of bed)", "Smart / Fixture Type": "Concealed 13A Single", "Unit Rate (S$)": 120, "Est. Total (S$)": 120, Status: "To Confirm on Site", Notes: "" },
+    { _row: 12, "Room / Zone": "Kitchen & Pantry", Category: "Heavy 20A / Aircon", "Point / Item": "Induction Hob Dedicated 20A Isolator", Qty: 1, "New vs Reuse": "New", "Control / Spec": "20A DP isolator (cutout 680x380mm)", "Placement / Route": "Hob backsplash", "Smart / Fixture Type": "Heavy 20A DP Isolator", "Unit Rate (S$)": 180, "Est. Total (S$)": 180, Status: "Confirmed", Notes: "" },
+    { _row: 13, "Room / Zone": "Whole House / DB", Category: "Heavy 20A / Aircon", "Point / Item": "Neutral Wire Pull + Deep (>=35mm) Switch Boxes", Qty: 1, "New vs Reuse": "New", "Control / Spec": "Blue Neutral wire to every switch backbox", "Placement / Route": "Whole flat wall switches", "Smart / Fixture Type": "Smart-Ready Wiring Lot", "Unit Rate (S$)": 200, "Est. Total (S$)": 200, Status: "To Confirm on Site", Notes: "Verify before plastering" }
   ],
-  capabilities: { nativePreview: true, electricalPlan: true },
+  smartBom: [
+    { _row: 2, Stage: "Stage A: Fit-Out (2-3 wks before)", System: "Switches", "Item / Model": "Smart Neutral Wall Switches (1/2/3-Gang)", Qty: "10 pcs", Protocol: "Zigbee (Neutral)", "Est. Cost (S$)": 500, "GC Voucher?": "No", Status: "Planned", "Where to Buy / Notes": "Confirm offline relay-fallback; exact gang count synced from Switches tab" },
+    { _row: 3, Stage: "Stage A: Fit-Out (2-3 wks before)", System: "Lighting", "Item / Model": "Smart Zigbee CCT Mood Lights + Cove COB Strip", Qty: "1 lot", Protocol: "Zigbee (CCT)", "Est. Cost (S$)": 550, "GC Voucher?": "Casings", Status: "Planned", "Where to Buy / Notes": "Require Power Loss Recovery ON; use lighting voucher for casings & utility LEDs" },
+    { _row: 4, Stage: "Stage A: Fit-Out (2-3 wks before)", System: "Curtains", "Item / Model": "Motorised Zigbee Curtain Tracks (Living + MBR)", Qty: "2 sets", Protocol: "Zigbee", "Est. Cost (S$)": 800, "GC Voucher?": "No", Status: "Planned", "Where to Buy / Notes": "Motor top-up on blackout track (excl. fabric)" },
+    { _row: 5, Stage: "Stage B: Move-In Week", System: "Hub", "Item / Model": "Local Smart Home Hub + Zigbee USB Coordinator", Qty: "1 set", Protocol: "Zigbee / Local", "Est. Cost (S$)": 210, "GC Voucher?": "No", Status: "Planned", "Where to Buy / Notes": "Sits inside TV console wired to router" },
+    { _row: 6, Stage: "Stage B: Move-In Week", System: "Network", "Item / Model": "2-Node Wi-Fi 6E Mesh + 5-Port Gigabit Switch", Qty: "1 set", Protocol: "Wired Cat6 / Wi-Fi 6E", "Est. Cost (S$)": 310, "GC Voucher?": "No", Status: "Planned", "Where to Buy / Notes": "Main node at TV console + wired 2nd node in Master BR" },
+    { _row: 7, Stage: "Stage B: Move-In Week", System: "Aircon", "Item / Model": "Flashed Wi-Fi Aircon Control Dongles (4 FCUs)", Qty: "4 pcs", Protocol: "Wi-Fi / Local", "Est. Cost (S$)": 110, "GC Voucher?": "No", Status: "Planned", "Where to Buy / Notes": "Direct plug-in for true 2-way local temperature sync" },
+    { _row: 8, Stage: "Optional Later", System: "Presence", "Item / Model": "mmWave Presence Sensors (Toilets / Corridor)", Qty: "TBD", Protocol: "Zigbee", "Est. Cost (S$)": 70, "GC Voucher?": "No", Status: "Optional", "Where to Buy / Notes": "Add anytime later for hands-free toilet lighting" }
+  ],
+  capabilities: { nativePreview: true, electricalPlan: true, smartBom: true },
   designFiles: [
     {
       id: "demo-brief-doc",
@@ -201,8 +213,9 @@ let STATE = {
   designForceIframe: {},
   roomFilter: "ALL",
   voFilter: "ALL",
+  elecSubView: "rooms", // rooms | switches | lighting | lan | bom
   elecCatFilter: "ALL",
-  showPrePlasterChecklist: true,
+  showPrePlasterChecklist: false,
   prePlasterChecks: loadPrePlasterChecks(),
   researchType: "buy_plan",
   researchQuery: "",
@@ -1385,64 +1398,474 @@ function renderInteractiveFloorPlan(zoneMap) {
   `;
 }
 
+function getSmartBomRows() {
+  return (STATE.data && Array.isArray(STATE.data.smartBom)) ? STATE.data.smartBom : [];
+}
+
+function normElecCat(raw) {
+  const s = String(raw || "").trim();
+  if (/switch/i.test(s)) return "Switches";
+  if (/light|led|cove/i.test(s)) return "Lighting";
+  if (/lan|cat6|network|data/i.test(s)) return "LAN / Network";
+  if (/20a|32a|15a|heavy|contactor|aircon|heater/i.test(s)) return "Heavy 20A / Aircon";
+  return "Power 13A";
+}
+
+function newReuseBadge(val) {
+  const s = String(val || "").trim();
+  if (!s) return "";
+  if (/reuse/i.test(s) && !/check/i.test(s)) {
+    return `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold">${esc(s)}</span>`;
+  }
+  if (/check/i.test(s)) {
+    return `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-semibold">${esc(s)}</span>`;
+  }
+  if (/deciding/i.test(s)) {
+    return `<span class="px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10px] font-semibold">${esc(s)}</span>`;
+  }
+  if (/owner/i.test(s)) {
+    return `<span class="px-1.5 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[10px] font-semibold">${esc(s)}</span>`;
+  }
+  return `<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-semibold">${esc(s)}</span>`;
+}
+
+function renderElecSwitchView(rows) {
+  const switches = rows.filter(r => normElecCat(r.Category) === "Switches");
+  const tally = { g1: 0, g2: 0, g3: 0, heater: 0, totalGangs: 0 };
+  switches.forEach(s => {
+    const label = `${s["Point / Item"] || ""} ${s["Smart / Fixture Type"] || ""}`;
+    if (/heater|20a|contactor/i.test(label)) {
+      tally.heater += 1;
+      return;
+    }
+    const q = Number(s.Qty || 1) || 1;
+    tally.totalGangs += q;
+    if (q === 1) tally.g1 += 1;
+    else if (q === 2) tally.g2 += 1;
+    else tally.g3 += 1;
+  });
+
+  if (!switches.length) {
+    return `<div class="p-6 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 text-center">No switch plates match this room filter.</div>`;
+  }
+
+  return `
+    <div class="space-y-3">
+      <!-- Auto-Tallied Switch Shopping Summary -->
+      <div class="p-3.5 rounded-xl bg-sky-950/35 border border-sky-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="space-y-0.5">
+          <div class="font-bold text-sky-200">Switch Plate Tally (Neutral + Deep &ge;35mm 86mm Boxes)</div>
+          <div class="text-[11px] text-slate-300">Auto-counted from your Electrical Plan — update gang counts in Master Trix and this order list updates live.</div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 tabular-nums">
+          <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 font-semibold">${tally.g1}&times; 1-Gang</span>
+          <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 font-semibold">${tally.g2}&times; 2-Gang</span>
+          <span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 font-semibold">${tally.g3}&times; 3-Gang</span>
+          ${tally.heater ? `<span class="px-2 py-1 rounded-lg bg-purple-950/60 border border-purple-500/40 text-purple-200 font-semibold">${tally.heater}&times; Heater</span>` : ""}
+        </div>
+      </div>
+
+      <!-- Switch Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${switches.map(s => {
+          const gangs = Number(s.Qty || 1) || 1;
+          const isHeater = /heater|20a|contactor/i.test(`${s["Point / Item"] || ""} ${s["Smart / Fixture Type"] || ""}`);
+          const gangBadge = isHeater ? "Heater / 20A" : `${gangs}-Gang`;
+          const specStr = String(s["Control / Spec"] || "");
+          const buttons = specStr.split(/\s*[|·]\s*/).filter(Boolean);
+          const placement = s["Placement / Route"] || s["Placement / Height"] || "";
+          const modeStr = String(s["Smart / Fixture Type"] || "");
+          const isDecoupled = /decoupled/i.test(modeStr);
+          const isScene = /scene|wireless/i.test(modeStr);
+          const modeCls = isDecoupled
+            ? "bg-amber-500/15 border-amber-500/35 text-amber-300"
+            : isScene
+              ? "bg-purple-500/15 border-purple-500/35 text-purple-300"
+              : "bg-slate-800 border-slate-700 text-slate-300";
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-sky-400">${esc(s["Room / Zone"] || "")}</div>
+                  <div class="font-bold text-slate-100">${esc(s["Point / Item"] || "")}</div>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-200 font-bold text-[11px] tabular-nums">${esc(gangBadge)}</span>
+              </div>
+              ${placement ? `<div class="text-[11px] text-slate-300"><span class="text-slate-500">Wall:</span> ${esc(placement)}</div>` : ""}
+              ${buttons.length ? `
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  ${buttons.map(b => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-[11px] text-slate-200">${esc(b)}</span>`).join("")}
+                </div>
+              ` : ""}
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${modeStr ? `<span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${modeCls}">${esc(modeStr)}</span>` : ""}
+                  ${newReuseBadge(s["New vs Reuse"])}
+                </div>
+                ${statusPill(s.Status || "Starter Draft")}
+              </div>
+              ${s.Notes ? `<div class="text-[11px] text-slate-500">${esc(s.Notes)}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderElecLightingView(rows) {
+  const lights = rows.filter(r => normElecCat(r.Category) === "Lighting");
+  const smartLights = lights.filter(r => /smart|zigbee|cct|dimmable/i.test(`${r["Smart / Fixture Type"] || ""} ${r["Control / Spec"] || ""}`));
+  const dumbLights = lights.filter(r => !smartLights.includes(r));
+
+  const renderGroup = (title, subtitle, accentCls, list) => `
+    <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
+      <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-bold ${accentCls}">${title} (${list.length})</div>
+          <div class="text-[11px] text-slate-400">${subtitle}</div>
+        </div>
+      </div>
+      <div class="divide-y divide-slate-800/80">
+        ${list.length ? list.map(r => {
+          const placement = r["Placement / Route"] || r["Placement / Height"] || "";
+          const fType = String(r["Smart / Fixture Type"] || "");
+          const isVoucher = /voucher|gc/i.test(`${fType} ${r.Notes || ""}`);
+          const cost = Number(r["Est. Total (S$)"] || 0);
+          return `
+            <div class="p-3 flex items-start justify-between gap-3 text-xs">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-400">${esc(r["Room / Zone"] || "")}</span>
+                  ${isVoucher ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-semibold">GC Voucher</span>` : ""}
+                  ${newReuseBadge(r["New vs Reuse"])}
+                </div>
+                <div class="font-semibold text-slate-100">${Number(r.Qty || 1) > 1 ? `${Number(r.Qty)}&times; ` : ""}${esc(r["Point / Item"] || "")}</div>
+                <div class="text-[11px] text-slate-300">${placement ? esc(placement) : ""}${r["Control / Spec"] ? ` • ${esc(r["Control / Spec"])}` : ""}</div>
+                ${r.Notes ? `<div class="text-[11px] text-slate-500">${esc(r.Notes)}</div>` : ""}
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                ${statusPill(r.Status || "Starter Draft")}
+                ${cost > 0 ? `<span class="text-[11px] text-slate-400 tabular-nums">${fmtSGD(cost)}</span>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="p-4 text-xs text-slate-500 text-center">No lights in this group for the selected room.</div>`}
+      </div>
+    </div>
+  `;
+
+  return `
+    <div class="space-y-3">
+      <!-- 2 Hard Lighting Rules -->
+      <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-100 space-y-1">
+        <div class="font-bold text-amber-200">2 Hard Lighting Rules (Smart Home Safe)</div>
+        <div class="text-[11px] text-amber-100/90 leading-relaxed">
+          1. <strong>Zero 3-tone switch-cycling dumb LEDs</strong> — buy fixed single-colour <code>4000K</code> / <code>3000K</code> so lights never desync.<br/>
+          2. <strong>Power Loss Recovery (ON) + Offline Relay-Fallback</strong> — required on all smart Zigbee bulbs/strips and decoupled switches.
+        </div>
+      </div>
+
+      ${renderGroup("Smart Mood Zones (Zigbee CCT · Decoupled)", "Smooth dimming & warm-to-cool shifting — use lighting voucher on casings/fixtures", "text-amber-300", smartLights)}
+      ${renderGroup("Utility Fixed Zones (Dumb 4000K / IP44 · ON/OFF)", "Spend your complimentary lighting voucher here first", "text-emerald-300", dumbLights)}
+    </div>
+  `;
+}
+
+function renderElecLanView(rows) {
+  const lanRows = rows.filter(r => normElecCat(r.Category) === "LAN / Network");
+  const tvPower = rows.filter(r => /tv console|modem|mesh|router/i.test(`${r["Point / Item"] || ""} ${r["Placement / Route"] || ""} ${r["Placement / Height"] || ""}`) && normElecCat(r.Category) !== "LAN / Network");
+
+  return `
+    <div class="space-y-3">
+      <!-- Resale Flat Cat6 Check Banner -->
+      <div class="p-3.5 rounded-xl bg-sky-950/40 border border-sky-500/30 text-xs text-sky-100 space-y-1">
+        <div class="font-bold text-sky-200">Resale Flat Check: Inspect DB Box Patch Panel Before Paying S$210/Run</div>
+        <div class="text-[11px] text-slate-300 leading-relaxed">
+          Post-2013 HDB flats often have pre-wired Cat6/Cat5e conduits from the DB box to Living &amp; Bedrooms. Verify existing ports first to save S$210–S$420, and watch the electrician continuity-test every Cat6 cable before ceilings close.
+        </div>
+      </div>
+
+      <!-- From -> To Cable Runs -->
+      <div class="space-y-2.5">
+        ${lanRows.length ? lanRows.map(r => {
+          const routeRaw = String(r["Placement / Route"] || r["Placement / Height"] || "");
+          const parts = routeRaw.split(/\s*(?:->|→)\s*/).filter(Boolean);
+          const cost = Number(r["Est. Total (S$)"] || 0);
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 space-y-2 text-xs">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-100">${esc(r["Point / Item"] || "")}</div>
+                  <div class="text-[11px] text-slate-400">${esc(r["Control / Spec"] || "")}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${newReuseBadge(r["New vs Reuse"])}
+                  ${statusPill(r.Status || "To Confirm on Site")}
+                </div>
+              </div>
+              ${parts.length >= 2 ? `
+                <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                  <span class="px-2 py-1 rounded bg-slate-800 text-slate-100 font-semibold">${esc(parts[0])}</span>
+                  <span class="text-sky-400 font-bold">━━▶</span>
+                  <span class="px-2 py-1 rounded bg-sky-900/60 border border-sky-500/40 text-sky-100 font-semibold">${esc(parts.slice(1).join(" → "))}</span>
+                  ${cost > 0 ? `<span class="ml-auto text-[11px] text-slate-400 tabular-nums">Est. ${fmtSGD(cost)}</span>` : ""}
+                </div>
+              ` : `<div class="text-[11px] text-slate-300">${esc(routeRaw)}</div>`}
+              ${r.Notes ? `<div class="text-[11px] text-slate-500">${esc(r.Notes)}</div>` : ""}
+            </div>
+          `;
+        }).join("") : `<div class="p-6 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 text-center">No LAN runs match this room filter.</div>`}
+      </div>
+
+      <!-- Network Hub & Power Support -->
+      ${tvPower.length ? `
+        <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
+          <div class="px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-xs font-bold text-slate-200">Supporting Network &amp; Hub Power Points</div>
+          <div class="divide-y divide-slate-800/80">
+            ${tvPower.map(p => `
+              <div class="p-3 flex items-start justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <div class="font-semibold text-slate-100">${esc(p["Point / Item"] || "")}</div>
+                  <div class="text-[11px] text-slate-400">${esc(p["Room / Zone"] || "")} • ${esc(p["Placement / Route"] || p["Placement / Height"] || "")}</div>
+                </div>
+                ${statusPill(p.Status || "Starter Draft")}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function renderElecSmartBomView() {
+  const bom = getSmartBomRows();
+  if (!bom.length) {
+    return `
+      <div class="p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 space-y-1.5">
+        <div class="font-bold">Smart Home BOM tab not connected yet</div>
+        <p class="text-[11px] leading-relaxed">Add a <code>Smart Home BOM</code> tab to Master Trix and deploy <code>apps_script/Code.gs</code> (v5) to track Stage A (Fit-Out) &amp; Stage B (Move-In) smart hardware separately from your electrician bill.</p>
+      </div>
+    `;
+  }
+
+  const stages = [];
+  const byStage = {};
+  bom.forEach(item => {
+    const st = String(item.Stage || "General").trim();
+    if (!byStage[st]) {
+      byStage[st] = [];
+      stages.push(st);
+    }
+    byStage[st].push(item);
+  });
+
+  const coreTotal = bom.filter(i => !/optional/i.test(`${i.Stage || ""} ${i.Status || ""}`)).reduce((s, i) => s + Number(i["Est. Cost (S$)"] || 0), 0);
+
+  return `
+    <div class="space-y-3">
+      <div class="p-3.5 rounded-xl bg-slate-950/85 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div>
+          <div class="font-bold text-slate-100">Phased Smart Hardware Shopping List (Owner-Supplied)</div>
+          <div class="text-[11px] text-slate-400">Tracked separately from your electrician allowance. Tap any status pill to cycle Planned → Shortlisted → Ordered → Installed.</div>
+        </div>
+        <div class="text-right tabular-nums">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Est. Core Hardware</div>
+          <div class="text-base font-bold text-sky-300">${fmtSGD(coreTotal)}</div>
+        </div>
+      </div>
+
+      ${stages.map(st => {
+        const list = byStage[st];
+        const sub = list.reduce((s, i) => s + Number(i["Est. Cost (S$)"] || 0), 0);
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 text-xs font-bold text-slate-100">
+              <span>${esc(st)}</span>
+              <span class="text-slate-300 tabular-nums">${fmtSGD(sub)}</span>
+            </div>
+            <div class="divide-y divide-slate-800/80">
+              ${list.map(item => {
+                const cost = Number(item["Est. Cost (S$)"] || 0);
+                const voucher = String(item["GC Voucher?"] || "");
+                const showVoucher = voucher && !/^no$/i.test(voucher);
+                return `
+                  <div class="p-3 flex items-start justify-between gap-3 text-xs">
+                    <div class="min-w-0 flex-1 space-y-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 text-[10px] font-semibold">${esc(item.System || "Smart")}</span>
+                        ${item.Protocol ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300 text-[10px]">${esc(item.Protocol)}</span>` : ""}
+                        ${showVoucher ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-semibold">GC: ${esc(voucher)}</span>` : ""}
+                      </div>
+                      <div class="font-semibold text-slate-100">${esc(item["Item / Model"] || "")}${item.Qty ? ` <span class="text-slate-400 font-normal">(${esc(item.Qty)})</span>` : ""}</div>
+                      ${item["Where to Buy / Notes"] ? `<div class="text-[11px] text-slate-400">${esc(item["Where to Buy / Notes"])}</div>` : ""}
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                      <button type="button" onclick="cycleSmartBomStatus(${item._row})" title="Tap to cycle status" class="hover:opacity-85 transition">${statusPill(item.Status || "Planned")}</button>
+                      ${cost > 0 ? `<span class="text-[11px] text-slate-300 font-semibold tabular-nums">~${fmtSGD(cost)}</span>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
 function renderElectricalWalkthrough(zoneMap) {
   const { rows, derived } = getElectricalRows();
+  const bom = getSmartBomRows();
   const allowance = Number(getConfig("Electrical Allowance (S$)", 4500)) || 4500;
-  const totalPts = rows.reduce((s, r) => s + (Number(r.Qty || 1) || 1), 0);
-  const toConfirm = rows.filter(r => /to confirm/i.test(String(r.Status || ""))).length;
-  const verified = rows.filter(r => /verified/i.test(String(r.Status || ""))).length;
   const estTotal = rows.reduce((s, r) => s + Number(r["Est. Total (S$)"] || 0), 0);
+  const switchRows = rows.filter(r => normElecCat(r.Category) === "Switches");
+  const totalGangs = switchRows.reduce((s, r) => s + (Number(r.Qty || 1) || 1), 0);
+  const lanCount = rows.filter(r => normElecCat(r.Category) === "LAN / Network").length;
+  const bomTotal = bom.filter(i => !/optional/i.test(`${i.Stage || ""} ${i.Status || ""}`)).reduce((s, i) => s + Number(i["Est. Cost (S$)"] || 0), 0);
+  const toConfirm = rows.filter(r => /to confirm|deciding/i.test(String(r.Status || ""))).length;
+  const verified = rows.filter(r => /verified/i.test(String(r.Status || ""))).length;
   const ppDone = PRE_PLASTER_GATES.filter(g => STATE.prePlasterChecks[g.id]).length;
 
-  const cats = ["ALL", "To Confirm on Site", "Lighting", "Power 13A", "Heavy 20A / Contactor", "Data / Smart"];
-  const filtered = rows.filter(r => {
-    const zones = resolveRoomZones(r["Room / Zone"]);
-    if (STATE.roomFilter !== "ALL" && !zones.includes(STATE.roomFilter)) return false;
-    if (STATE.elecCatFilter === "To Confirm on Site") return /to confirm/i.test(String(r.Status || ""));
-    if (STATE.elecCatFilter !== "ALL" && String(r.Category || "") !== STATE.elecCatFilter) return false;
-    return true;
+  const roomFiltered = rows.filter(r => {
+    if (STATE.roomFilter === "ALL") return true;
+    return resolveRoomZones(r["Room / Zone"]).includes(STATE.roomFilter);
   });
 
-  const grouped = {};
-  filtered.forEach(r => {
-    const z = resolveRoomZones(r["Room / Zone"])[0];
-    if (!grouped[z]) grouped[z] = [];
-    grouped[z].push(r);
-  });
+  const subViews = [
+    { id: "rooms", label: "📍 By Room" },
+    { id: "switches", label: `🎛️ Switches (${switchRows.length})` },
+    { id: "lighting", label: "💡 Lighting" },
+    { id: "lan", label: `🌐 LAN (${lanCount})` },
+    { id: "bom", label: `🛒 Smart BOM (${bom.length})` }
+  ];
+
+  let mainContent = "";
+  if (STATE.elecSubView === "switches") {
+    mainContent = renderElecSwitchView(roomFiltered);
+  } else if (STATE.elecSubView === "lighting") {
+    mainContent = renderElecLightingView(roomFiltered);
+  } else if (STATE.elecSubView === "lan") {
+    mainContent = renderElecLanView(roomFiltered);
+  } else if (STATE.elecSubView === "bom") {
+    mainContent = renderElecSmartBomView();
+  } else {
+    // Default: By Room (Site-Walk Mode)
+    const cats = ["ALL", "To Confirm", "Switches", "Lighting", "LAN / Network", "Power 13A", "Heavy 20A / Aircon"];
+    const filtered = roomFiltered.filter(r => {
+      if (STATE.elecCatFilter === "To Confirm") return /to confirm|deciding/i.test(String(r.Status || ""));
+      if (STATE.elecCatFilter !== "ALL" && normElecCat(r.Category) !== STATE.elecCatFilter) return false;
+      return true;
+    });
+
+    const grouped = {};
+    filtered.forEach(r => {
+      const z = resolveRoomZones(r["Room / Zone"])[0];
+      if (!grouped[z]) grouped[z] = [];
+      grouped[z].push(r);
+    });
+
+    mainContent = `
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map(c => `
+              <button type="button" onclick="STATE.elecCatFilter='${esc(c)}';render()" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${STATE.elecCatFilter === c ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${c === "ALL" ? "All Types" : esc(c)}</button>
+            `).join("")}
+          </div>
+          ${!derived ? `<span class="text-[11px] text-slate-400">Tap checkbox to sync Verified to Trix</span>` : ""}
+        </div>
+
+        <div class="space-y-3">
+          ${Object.keys(grouped).length ? Object.entries(grouped).map(([zone, items]) => {
+            const zoneCost = items.reduce((s, r) => s + Number(r["Est. Total (S$)"] || 0), 0);
+            return `
+              <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
+                <div class="px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-xs font-bold text-slate-100">
+                  <span>${esc(zone)}</span>
+                  <span class="text-slate-400 tabular-nums">${items.length} items${zoneCost > 0 ? ` • ${fmtSGD(zoneCost)}` : ""}</span>
+                </div>
+                <div class="divide-y divide-slate-800/80">
+                  ${items.map(r => {
+                    const isVer = /verified/i.test(String(r.Status || ""));
+                    const canToggle = !derived && r._row > 0;
+                    const qty = Number(r.Qty || 1) || 1;
+                    const cost = Number(r["Est. Total (S$)"] || 0);
+                    const placement = r["Placement / Route"] || r["Placement / Height"] || "";
+                    const cat = normElecCat(r.Category);
+                    const isSwitch = cat === "Switches";
+                    return `
+                      <div class="p-3 flex items-start justify-between gap-3 text-xs">
+                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                          ${canToggle ? `
+                            <button type="button" onclick="toggleElectricalStatus(${r._row})" aria-label="Toggle verified on site" class="w-7 h-7 -ml-1 -mt-0.5 rounded-lg flex items-center justify-center shrink-0 hover:bg-slate-800 transition">
+                              <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs ${isVer ? "bg-emerald-600 border-emerald-500 text-white" : "border-slate-500"}">${isVer ? "✓" : ""}</span>
+                            </button>
+                          ` : `<span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${isVer ? "bg-emerald-400" : "bg-sky-400"}"></span>`}
+                          <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                              <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300 text-[10px] font-semibold">${esc(cat)}</span>
+                              ${newReuseBadge(r["New vs Reuse"])}
+                            </div>
+                            <div class="font-semibold ${isVer ? "line-through text-slate-500" : "text-slate-100"}">${!isSwitch && qty > 1 ? `${qty}&times; ` : ""}${esc(r["Point / Item"])}</div>
+                            <div class="text-[11px] text-slate-300">${placement ? esc(placement) : ""}${r["Control / Spec"] ? ` • ${esc(r["Control / Spec"])}` : ""}</div>
+                            ${r.Notes ? `<div class="text-[11px] text-slate-500">${esc(r.Notes)}</div>` : ""}
+                          </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                          ${statusPill(r.Status || "Starter Draft")}
+                          ${cost > 0 ? `<span class="text-[11px] text-slate-400 tabular-nums">${fmtSGD(cost)}</span>` : ""}
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }).join("") : `<div class="p-6 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 text-center">No electrical points match this filter.</div>`}
+        </div>
+      </div>
+    `;
+  }
 
   return `
     <!-- Electrical KPI Bar -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
-        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total Points</div>
-        <div class="text-xl font-bold text-slate-100 tabular-nums">${totalPts}</div>
-        <div class="text-[11px] text-slate-400">${rows.length} line items</div>
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Wiring vs Allowance</div>
+        <div class="text-xl font-bold tabular-nums ${estTotal > allowance ? "text-amber-300" : "text-emerald-400"}">${estTotal > 0 ? fmtSGD(estTotal) : "—"}</div>
+        <div class="text-[11px] text-slate-400">vs ${fmtSGD(allowance)} ID allowance</div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
-        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">To Confirm on Site</div>
-        <div class="text-xl font-bold text-amber-300 tabular-nums">${toConfirm}</div>
-        <div class="text-[11px] text-slate-400">${verified} verified on site</div>
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Switch Plates</div>
+        <div class="text-xl font-bold text-slate-100 tabular-nums">${switchRows.length} plates</div>
+        <div class="text-[11px] text-slate-400">${totalGangs} gangs • Neutral + &ge;35mm</div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
-        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Est. vs Allowance</div>
-        <div class="text-xl font-bold tabular-nums ${estTotal > allowance ? "text-rose-400" : "text-emerald-400"}">${estTotal > 0 ? fmtSGD(estTotal) : "—"}</div>
-        <div class="text-[11px] text-slate-400">vs ${fmtSGD(allowance)} base allowance</div>
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Site Check Progress</div>
+        <div class="text-xl font-bold text-amber-300 tabular-nums">${toConfirm} to check</div>
+        <div class="text-[11px] text-slate-400">${verified} verified • ${lanCount} LAN runs</div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-1">
-        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Pre-Plaster Gates</div>
-        <div class="text-xl font-bold text-sky-300 tabular-nums">${ppDone} / ${PRE_PLASTER_GATES.length}</div>
-        <div class="text-[11px] text-slate-400">Check before wet works</div>
+        <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Smart Hardware BOM</div>
+        <div class="text-xl font-bold text-sky-300 tabular-nums">${bomTotal > 0 ? fmtSGD(bomTotal) : "—"}</div>
+        <div class="text-[11px] text-slate-400">Owner-bought (excl. wiring)</div>
       </div>
     </section>
 
     <!-- Collapsible 6-Point Pre-Plastering Checklist -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2.5">
+    <section class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs sm:text-sm font-bold text-slate-100">Pre-Plastering On-Site Checklist (6 Critical Gates)</h2>
-        <button type="button" onclick="STATE.showPrePlasterChecklist=!STATE.showPrePlasterChecklist;render()" class="min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold text-sky-300 hover:bg-slate-800 transition">${STATE.showPrePlasterChecklist ? "Collapse" : "Expand"}</button>
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-100">
+          <span>Pre-Plastering On-Site Checklist</span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] tabular-nums">${ppDone} / ${PRE_PLASTER_GATES.length}</span>
+        </div>
+        <button type="button" onclick="STATE.showPrePlasterChecklist=!STATE.showPrePlasterChecklist;render()" class="min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold text-sky-300 hover:bg-slate-800 transition">${STATE.showPrePlasterChecklist ? "Hide" : "Show 6 Gates"}</button>
       </div>
       ${STATE.showPrePlasterChecklist ? `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
           ${PRE_PLASTER_GATES.map(g => {
             const done = Boolean(STATE.prePlasterChecks[g.id]);
             return `
@@ -1458,59 +1881,22 @@ function renderElectricalWalkthrough(zoneMap) {
 
     ${derived ? `
       <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
-        Showing power &amp; smart-home requirements auto-derived from <strong>Decisions &amp; Specs</strong>. Add an <code>Electrical Plan</code> tab to Master Trix and redeploy <code>apps_script/Code.gs</code> to track full point counts, unit rates, and 1-tap site verification.
+        Showing power &amp; smart-home requirements auto-derived from <strong>Decisions &amp; Specs</strong>. Redeploy <code>apps_script/Code.gs</code> (v5) to load your live <code>Electrical Plan</code> &amp; <code>Smart Home BOM</code> tabs from Master Trix.
       </div>
     ` : ""}
 
-    <!-- Category Filters & Room-Grouped Electrical List -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap gap-1.5">
-          ${cats.map(c => `
-            <button type="button" onclick="STATE.elecCatFilter='${esc(c)}';render()" class="min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-semibold transition ${STATE.elecCatFilter === c ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${c === "ALL" ? "All Categories" : esc(c)}</button>
+    <!-- 5-View Electrical Sub-Navigation + Active View -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+        <div class="flex flex-wrap gap-1.5 max-w-full min-w-0">
+          ${subViews.map(v => `
+            <button type="button" onclick="STATE.elecSubView='${v.id}';render()" class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold transition ${STATE.elecSubView === v.id ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${v.label}</button>
           `).join("")}
         </div>
-        ${!derived ? `<span class="text-[11px] text-slate-400">Tap checkbox to sync "Verified on Site" to Trix</span>` : ""}
+        <button type="button" onclick="openElecModal()" class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition">+ Add Point</button>
       </div>
 
-      <div class="space-y-3">
-        ${Object.keys(grouped).length ? Object.entries(grouped).map(([zone, items]) => `
-          <div class="rounded-xl border border-slate-800 bg-slate-950/75 overflow-hidden">
-            <div class="px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-xs font-bold text-slate-100">
-              <span>${esc(zone)}</span>
-              <span class="text-slate-400 tabular-nums">${items.reduce((s, r) => s + (Number(r.Qty || 1) || 1), 0)} pts</span>
-            </div>
-            <div class="divide-y divide-slate-800/80">
-              ${items.map(r => {
-                const isVer = /verified/i.test(String(r.Status || ""));
-                const canToggle = !derived && r._row > 0;
-                const qty = Number(r.Qty || 1) || 1;
-                const cost = Number(r["Est. Total (S$)"] || 0);
-                return `
-                  <div class="p-3 flex items-start justify-between gap-3 text-xs">
-                    <div class="flex items-start gap-2.5 min-w-0 flex-1">
-                      ${canToggle ? `
-                        <button type="button" onclick="toggleElectricalStatus(${r._row})" aria-label="Toggle verified on site" class="w-7 h-7 -ml-1 -mt-0.5 rounded-lg flex items-center justify-center shrink-0 hover:bg-slate-800 transition">
-                          <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs ${isVer ? "bg-emerald-600 border-emerald-500 text-white" : "border-slate-500"}">${isVer ? "✓" : ""}</span>
-                        </button>
-                      ` : `<span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${isVer ? "bg-emerald-400" : "bg-sky-400"}"></span>`}
-                      <div class="min-w-0 space-y-0.5">
-                        <div class="font-semibold ${isVer ? "line-through text-slate-500" : "text-slate-100"}">${qty > 1 ? `${qty}× ` : ""}${esc(r["Point / Item"])}</div>
-                        <div class="text-[11px] text-slate-400">${esc(r.Category || "")}${r["Control / Spec"] ? ` • ${esc(r["Control / Spec"])}` : ""}${r["Placement / Height"] ? ` • ${esc(r["Placement / Height"])}` : ""}</div>
-                        ${r.Notes ? `<div class="text-[11px] text-slate-500">${esc(r.Notes)}</div>` : ""}
-                      </div>
-                    </div>
-                    <div class="flex flex-col items-end gap-1 shrink-0">
-                      ${statusPill(r.Status || "Planned")}
-                      ${cost > 0 ? `<span class="text-[11px] text-slate-400 tabular-nums">${fmtSGD(cost)}</span>` : ""}
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `).join("") : `<div class="p-6 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 text-center">No electrical points match this filter.</div>`}
-      </div>
+      ${mainContent}
     </section>
   `;
 }
@@ -2622,6 +3008,92 @@ async function toggleElectricalStatus(rowNum) {
   try {
     const res = await postBridge({ action: "toggle_electrical_status", row: rowNum, status: nextStatus });
     showToast(res.demo ? `${nextStatus} (Demo Mode)` : `Marked ${nextStatus} in Trix`);
+  } catch (err) {
+    showToast(`Sync failed: ${err.message}`, "err");
+  }
+}
+
+function openElecModal() {
+  const form = document.getElementById("elecForm");
+  if (!form) return;
+  form.reset();
+  if (STATE.roomFilter && STATE.roomFilter !== "ALL") {
+    const sel = document.getElementById("eRoom");
+    if (sel && Array.from(sel.options).some(o => o.value === STATE.roomFilter)) sel.value = STATE.roomFilter;
+  }
+  const subCatMap = { switches: "Switches", lighting: "Lighting", lan: "LAN / Network" };
+  if (subCatMap[STATE.elecSubView]) {
+    document.getElementById("eCategory").value = subCatMap[STATE.elecSubView];
+  }
+  document.getElementById("btnElecSubmit").textContent = STATE.mode === "live" ? "Save to Trix" : "Save (Demo)";
+  document.getElementById("elecModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  document.getElementById("eItem").focus();
+}
+
+function closeElecModal() {
+  const m = document.getElementById("elecModal");
+  if (m) m.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+async function submitElecPoint(ev) {
+  ev.preventDefault();
+  const room = document.getElementById("eRoom").value;
+  const category = document.getElementById("eCategory").value;
+  const item = document.getElementById("eItem").value.trim();
+  const qty = Number(document.getElementById("eQty").value || 1) || 1;
+  const newOrReuse = document.getElementById("eNewReuse").value;
+  const unitRate = Number(document.getElementById("eRate").value || 0) || 0;
+  const placement = document.getElementById("ePlacement").value.trim();
+  const spec = document.getElementById("eSpec").value.trim();
+  const fixtureType = document.getElementById("eFixture").value.trim();
+  const notes = document.getElementById("eNotes").value.trim();
+
+  if (!Array.isArray(STATE.data.electrical)) STATE.data.electrical = [];
+  const newRow = {
+    _row: (STATE.data.electrical.reduce((m, r) => Math.max(m, r._row || 1), 1)) + 1,
+    "Room / Zone": room,
+    Category: category,
+    "Point / Item": item,
+    Qty: qty,
+    "New vs Reuse": newOrReuse,
+    "Control / Spec": spec,
+    "Placement / Route": placement,
+    "Smart / Fixture Type": fixtureType,
+    "Unit Rate (S$)": unitRate,
+    "Est. Total (S$)": qty * unitRate,
+    Status: "To Confirm on Site",
+    Notes: notes
+  };
+  STATE.data.electrical.push(newRow);
+  closeElecModal();
+  render();
+
+  try {
+    const res = await postBridge({
+      action: "add_electrical_point",
+      room, category, item, qty, newOrReuse, spec, placement, fixtureType, unitRate, status: "To Confirm on Site", notes
+    });
+    if (res && res.row) newRow._row = res.row;
+    showToast(res.demo ? "Added point in Demo Mode" : "Saved electrical point to Trix!");
+  } catch (err) {
+    showToast(`Save failed: ${err.message}`, "err");
+  }
+}
+
+async function cycleSmartBomStatus(rowNum) {
+  const row = (STATE.data && STATE.data.smartBom || []).find(x => x._row === rowNum);
+  if (!row) return;
+  const order = ["Planned", "Shortlisted", "Ordered", "Delivered", "Installed"];
+  const cur = String(row.Status || "Planned").trim();
+  const idx = order.findIndex(s => s.toLowerCase() === cur.toLowerCase());
+  const nextStatus = order[(idx + 1) % order.length];
+  row.Status = nextStatus;
+  render();
+  try {
+    const res = await postBridge({ action: "update_smart_bom_status", row: rowNum, status: nextStatus });
+    showToast(res.demo ? `Smart BOM: ${nextStatus} (Demo Mode)` : `Smart BOM updated to ${nextStatus}`);
   } catch (err) {
     showToast(`Sync failed: ${err.message}`, "err");
   }
