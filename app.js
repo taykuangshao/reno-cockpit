@@ -304,8 +304,8 @@ function statusPill(st) {
   if (/Archived/i.test(s)) cls = "bg-slate-800/80 text-slate-400 border-slate-700";
   else if (/Fully Paid|Ordered|Delivered|Installed|Selected|Done|VO Approved|Decided|Completed|Preferred|Verified/i.test(s)) cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
   else if (/Deposit Paid|Committed|Confirmed|Shortlisted|Planned|Benchmark/i.test(s)) cls = "bg-sky-500/15 text-sky-300 border-sky-500/35";
-  else if (/Waiting|Researching|Quoted|To Confirm/i.test(s)) cls = "bg-amber-500/15 text-amber-300 border-amber-500/35";
-  else if (/Open|Blocked|Delayed/i.test(s)) cls = "bg-rose-500/15 text-rose-300 border-rose-500/35";
+  else if (/Waiting|Researching|Quoted|To Confirm|Pending/i.test(s)) cls = "bg-amber-500/15 text-amber-300 border-amber-500/35";
+  else if (/Open|Blocked|Delayed|Discussing|Needs Check/i.test(s)) cls = "bg-rose-500/15 text-rose-300 border-rose-500/35";
   return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${cls}">${esc(s)}</span>`;
 }
 
