@@ -1803,7 +1803,7 @@ function renderBudgetLedgerRows() {
   const filtered = rows.filter(r => {
     if (STATE.budgetCat !== "ALL" && r.Category !== STATE.budgetCat) return false;
     if (STATE.budgetStatus !== "ALL" && r.Status !== STATE.budgetStatus) return false;
-    if (q && !`${r.Item} ${r.Vendor} ${r.Category} ${r.Payer}`.toLowerCase().includes(q)) return false;
+    if (q && !`${r.Item} ${r.Vendor} ${r.Category} ${r["Payment Method"]}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -1813,12 +1813,13 @@ function renderBudgetLedgerRows() {
 
   return filtered.map(r => {
     const due = Math.max(0, Number(r["Committed (S$)"] || 0) - Number(r["Paid (S$)"] || 0));
+    const method = String(r["Payment Method"] || "").trim();
     return `<div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <div class="space-y-1 min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300">${esc(r.Category)}</span>
           ${statusPill(r.Status)}
-          <span class="text-[11px] text-slate-400">${esc(r.Date)} • ${esc(r.Payer)} (${esc(r["Payment Method"])})</span>
+          <span class="text-[11px] text-slate-400">${esc(r.Date)}${method && method !== "TBD" ? ` • ${esc(method)}` : ""}</span>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-slate-100">${esc(r.Item)}</div>
       </div>
@@ -1864,12 +1865,6 @@ function renderBudget() {
   const cats = Object.entries(catMap).sort((a, b) => Math.abs(b[1].budgeted) - Math.abs(a[1].budgeted));
   const maxCat = Math.max(...cats.map(([, v]) => Math.abs(v.budgeted)), 1);
   const tranches = rows.filter(r => r.Category === "ID Contract");
-
-  const payerMap = {};
-  rows.forEach(r => {
-    const p = r.Payer || "Together";
-    payerMap[p] = (payerMap[p] || 0) + Number(r["Paid (S$)"] || 0);
-  });
 
   const catOpts = ["ALL", ...Array.from(new Set(rows.map(r => r.Category)))];
   const stOpts = ["ALL", ...Array.from(new Set(rows.map(r => r.Status)))];
@@ -1936,34 +1931,20 @@ function renderBudget() {
         </div>
       </div>
 
-      <div class="space-y-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-2.5">
-          <h2 class="text-sm font-bold text-slate-100">ID Contract Payment Tranches</h2>
-          ${tranches.map(t => `
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs">
-              <div class="min-w-0">
-                <div class="font-medium text-slate-200 truncate">${esc(t.Item)}</div>
-                <div class="text-[11px] text-slate-400">${esc(t.Date)}</div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="font-semibold tabular-nums text-slate-100">${fmtSGD(t["Committed (S$)"])}</span>
-                ${statusPill(t.Status)}
-              </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-2.5">
+        <h2 class="text-sm font-bold text-slate-100">ID Contract Payment Tranches</h2>
+        ${tranches.map(t => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 text-xs">
+            <div class="min-w-0">
+              <div class="font-medium text-slate-200 truncate">${esc(t.Item)}</div>
+              <div class="text-[11px] text-slate-400">${esc(t.Date)}</div>
             </div>
-          `).join("")}
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2.5">
-          <h2 class="text-sm font-bold text-slate-100">Paid to Date by Payer</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
-            ${Object.entries(payerMap).map(([p, amt]) => `
-              <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800">
-                <div class="text-[11px] text-slate-400">${esc(p)}</div>
-                <div class="text-sm font-bold text-slate-100 tabular-nums mt-0.5">${fmtSGD(amt)}</div>
-              </div>
-            `).join("")}
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-semibold tabular-nums text-slate-100">${fmtSGD(t["Committed (S$)"])}</span>
+              ${statusPill(t.Status)}
+            </div>
           </div>
-        </div>
+        `).join("")}
       </div>
     </section>
 
