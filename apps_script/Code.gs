@@ -36,23 +36,25 @@ function doGet(e) {
   const designFolderRow = configRows.find(r => String(r.Key || "").trim() === "Design Folder ID");
   const designFolderId = designFolderRow ? String(designFolderRow.Value || "").trim() : "";
 
+  const allDesignFiles = buildDesignFileList_(designFolderId, configRows);
+
   const action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action).trim() : "";
   if (action === "file_preview") {
     const fileId = (e && e.parameter && e.parameter.fileId) ? String(e.parameter.fileId).trim() : "";
-    if (!fileId || !designFolderId) {
-      return jsonOut_({ ok: false, kind: "error", message: "Missing fileId or Design Folder ID." });
+    if (!fileId) {
+      return jsonOut_({ ok: false, kind: "error", message: "Missing fileId." });
     }
-    const allowed = scanDesignFolder_(designFolderId).some(f => f.id === fileId);
+    const allowed = allDesignFiles.some(f => f.id === fileId);
     if (!allowed) {
-      return jsonOut_({ ok: false, kind: "error", message: "File is not inside the configured Design folder." });
+      return jsonOut_({ ok: false, kind: "error", message: "File is not inside the configured Design folder or pinned planning docs." });
     }
     return jsonOut_(buildFilePreview_(fileId));
   }
 
   const payload = {
     updatedAt: new Date().toISOString(),
-    bridgeVersion: 3,
-    capabilities: { nativePreview: true },
+    bridgeVersion: 4,
+    capabilities: { nativePreview: true, electricalPlan: true },
     sheetTitle: ss.getName(),
     sheetUrl: ss.getUrl(),
     budget: readTable_(ss.getSheetByName("Budget & Payments")),
@@ -60,8 +62,9 @@ function doGet(e) {
     openItems: readTable_(ss.getSheetByName("Open Items")),
     schedule: readTable_(ss.getSheetByName("Schedule")),
     voUpdates: readTable_(ss.getSheetByName("VO & Updates")),
+    electrical: readTable_(ss.getSheetByName("Electrical Plan")),
     config: configRows,
-    designFiles: designFolderId ? scanDesignFolder_(designFolderId) : []
+    designFiles: allDesignFiles
   };
 
   return jsonOut_(payload);
@@ -194,6 +197,16 @@ function doPost(e) {
     return jsonOut_({ ok: true, action, row: rowNum, status: newStatus });
   }
 
+  if (action === "toggle_electrical_status") {
+    const sh = ss.getSheetByName("Electrical Plan");
+    const rowNum = Number(body.row || 0);
+    if (!sh || rowNum < 2 || rowNum > sh.getLastRow()) return jsonOut_({ error: "Invalid electrical row" });
+    const statusCol = findCol_(sh, "Status");
+    const newStatus = String(body.status || "Verified on Site");
+    if (statusCol > 0) sh.getRange(rowNum, statusCol).setValue(newStatus);
+    return jsonOut_({ ok: true, action, row: rowNum, status: newStatus });
+  }
+
   return jsonOut_({ error: "Unknown action: " + action });
 }
 
@@ -225,6 +238,50 @@ function findCol_(sheet, headerName) {
     if (String(headers[i]).trim().toLowerCase() === headerName.toLowerCase()) return i + 1;
   }
   return -1;
+}
+
+function buildDesignFileList_(designFolderId, configRows) {
+  const files = designFolderId ? scanDesignFolder_(designFolderId) : [];
+  const seen = {};
+  files.forEach(f => { seen[f.id] = true; });
+  const pinned = collectPinnedDesignDocs_(configRows || [], seen);
+  return files.concat(pinned).sort((a, b) => (b.modified || "").localeCompare(a.modified || ""));
+}
+
+function collectPinnedDesignDocs_(configRows, seen) {
+  const out = [];
+  configRows.forEach(r => {
+    const cat = String(r.Category || "").trim().toLowerCase();
+    const key = String(r.Key || "").trim();
+    const val = String(r.Value || "").trim();
+    const url = String(r["URL / Notes"] || "").trim();
+    const isPin = cat === "designpin" || (cat === "vault" && /electric|smart|brief|floor|plan/i.test(key + " " + val));
+    if (!isPin || !url) return;
+    const m = url.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+    if (!m) return;
+    const id = m[1];
+    if (seen[id]) return;
+    try {
+      const f = DriveApp.getFileById(id);
+      const mime = f.getMimeType();
+      const isDoc = mime === MimeType.GOOGLE_DOCS;
+      let group = "Electrical & Briefs";
+      if (/floor|draw/i.test(key + " " + val)) group = "Floor Plan & Drawings";
+      seen[id] = true;
+      out.push({
+        id: id,
+        name: f.getName() || val || key,
+        group: group,
+        mime: mime,
+        modified: Utilities.formatDate(f.getLastUpdated(), Session.getScriptTimeZone(), "yyyy-MM-dd"),
+        previewUrl: isDoc
+          ? "https://docs.google.com/document/d/" + id + "/preview"
+          : "https://drive.google.com/file/d/" + id + "/preview",
+        viewUrl: f.getUrl()
+      });
+    } catch (err) {}
+  });
+  return out;
 }
 
 function scanDesignFolder_(folderId) {
