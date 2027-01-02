@@ -21,6 +21,7 @@ const DEMO_PAYLOAD = {
     { Key: "ID Firm", Value: "Studio Demo (Alex)", Category: "Project", "URL / Notes": "Demo ID" },
     { Key: "Signed Contract Sum (S$)", Value: 55000, Category: "Project", "URL / Notes": "4 tranches: 10% / 40% / 45% / 5%" },
     { Key: "Reno Start", Value: "2027-01-04", Category: "Project", "URL / Notes": "Kickoff date" },
+    { Key: "Target Handover", Value: "2027-03-18", Category: "Project", "URL / Notes": "10-week schedule target" },
     { Key: "Target Move-In", Value: "Q3 2027", Category: "Project", "URL / Notes": "" },
     { Key: "Current Stage", Value: "Design & 3D", Category: "Setting", "URL / Notes": "" },
     { Key: "00_Inbox", Value: "Mobile Drop Folder", Category: "Vault", "URL / Notes": "https://drive.google.com" },
@@ -63,12 +64,17 @@ const DEMO_PAYLOAD = {
     { _row: 5, Date: "2026-12-27", "Topic / Room": "Bathrooms", "Item / Question": "Pick shower screen frame finish (matte black vs brushed nickel)", Owner: "Us", Status: "Open", "Cost Impact (S$)": 0, "Resolution / Next Step": "Discuss against shortlisted bathroom tiles", Priority: "Medium", "Last Chased": "" }
   ],
   schedule: [
-    { _row: 2, "Target Date": "2027-01-04", Stage: "Hacking", Type: "Milestone", Milestone: "Renovation Kickoff & Site Protection", Owner: "ID (Alex)", Status: "Confirmed", "Dependencies / Notes": "HDB permit posted; confirm master schedule from ID" },
-    { _row: 3, "Target Date": "2027-01-08", Stage: "Wet Works", Type: "Handoff Gate", Milestone: "Electrical, Neutral Wire & Robot Vacuum Plumbing Walkthrough", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Must sign off before tiling & wet works close walls" },
-    { _row: 4, "Target Date": "Est. Mid Jan 2027", Stage: "Wet Works", Type: "Handoff Gate", Milestone: "Aircon 1st-Trip Trunking & Piping", Owner: "Vendor", Status: "Waiting on ID", "Dependencies / Notes": "Schedule before false ceiling / box-up" },
-    { _row: 5, "Target Date": "Est. Feb 2027", Stage: "Carpentry", Type: "Delivery", Milestone: "Whole-House Vinyl Flooring Installation", Owner: "Vendor", Status: "Planned", "Dependencies / Notes": "After wet works & first coat painting; before carpentry" },
-    { _row: 6, "Target Date": "Est. Late Feb 2027", Stage: "Carpentry", Type: "Delivery", Milestone: "Kitchen & Laundry Appliances Delivery", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Coordinate hob cutout & cabinet clearances with carpenter" },
-    { _row: 7, "Target Date": "Est. Mar 2027", Stage: "Handover", Type: "Handoff Gate", Milestone: "Defect Inspection & Tranche 4 (5%) Release", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Release final 5% only after snag list is cleared" }
+    { _row: 2, "Target Date": "2026-12-23", Stage: "Pre-Reno", Type: "Milestone", Milestone: "HDB Renovation Permit Approved", Owner: "ID (Alex)", Status: "Done", "Dependencies / Notes": "Permit posted; cleared for kickoff" },
+    { _row: 3, "Target Date": "2027-01-04", Stage: "Hacking", Type: "Milestone", Milestone: "Hacking, Site Protection & Haulage (Kickoff)", Owner: "ID (Alex)", Status: "Confirmed", "Dependencies / Notes": "Commencement date; confirm Aircon Trip 1 timing" },
+    { _row: 4, "Target Date": "2027-01-07", Stage: "Wet Works", Type: "Handoff Gate", Milestone: "Concealed Plumbing & Aircon Trip 1 (Masonry Prep)", Owner: "ID (Alex)", Status: "Planned", "Dependencies / Notes": "Homeowner note: confirm concealed plumbing & bathroom condenser drain before tiling" },
+    { _row: 5, "Target Date": "2027-01-20", Stage: "Design & 3D", Type: "Handoff Gate", Milestone: "Finalise Carpentry Design & Laminates", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Cutoff 1 wk before measurement; unlocks updated 3D renders" },
+    { _row: 6, "Target Date": "2027-01-22", Stage: "Wet Works", Type: "Handoff Gate", Milestone: "Electrical Prep & Aircon Trip 2 (Main Rough-In)", Owner: "ID (Alex)", Status: "Planned", "Dependencies / Notes": "Homeowner note: confirm lights, powerpoints, neutral wire & LAN points before ceiling" },
+    { _row: 7, "Target Date": "2027-02-05", Stage: "Carpentry", Type: "Delivery", Milestone: "Whole-House Vinyl Flooring Installation", Owner: "Vendor", Status: "Needs Check", "Dependencies / Notes": "[HOLIDAY CLASH: Public Holiday Eve] Direct vinyl vendor; confirm operating hours before holiday" },
+    { _row: 8, "Target Date": "2027-02-25", Stage: "Carpentry", Type: "Delivery", Milestone: "Carpentry Installation (10 Days) + Built-In Appliances", Owner: "ID (Alex)", Status: "Planned", "Dependencies / Notes": "Homeowner note: deliver hood, induction hob & kitchen sink on site" },
+    { _row: 9, "Target Date": "2027-03-10", Stage: "Carpentry", Type: "Milestone", Milestone: "Countertop & Backsplash Installation", Owner: "ID (Alex)", Status: "Needs Check", "Dependencies / Notes": "[HOLIDAY CLASH: Public Holiday] HDB restricts noisy works on PH — confirm alternate date" },
+    { _row: 10, "Target Date": "2027-03-15", Stage: "Handover", Type: "Delivery", Milestone: "Lights & Powerpoints Fit-Out", Owner: "ID (Alex)", Status: "Needs Check", "Dependencies / Notes": "[DATE ORDER CHECK] Confirm install sequence with ID; Homeowner note: deliver lights & smart switches before this date" },
+    { _row: 11, "Target Date": "2027-03-17", Stage: "Handover", Type: "Delivery", Milestone: "Final Cleaning (Chemical + General)", Owner: "ID (Alex)", Status: "Planned", "Dependencies / Notes": "Homeowner note: moving & large appliances (fridge, washer, TV) may commence after this date" },
+    { _row: 12, "Target Date": "2027-03-18", Stage: "Handover", Type: "Handoff Gate", Milestone: "Rectification & Handover (Tranche 4 — 5%)", Owner: "Us", Status: "Planned", "Dependencies / Notes": "Release final 5% only after defect/snag list is cleared" }
   ],
   electrical: [
     { _row: 2, "Room / Zone": "Foyer & Entry", Category: "LAN / Network", "Point / Item": "Cat6 LAN Run #1 (Modem to Main Router)", Qty: 1, "New vs Reuse": "Check Reuse", "Control / Spec": "Concealed Cat6 + RJ45 wall plates", "Placement / Route": "Foyer FTP / DB Box -> Living TV Console", "Smart / Fixture Type": "Concealed Cat6", "Unit Rate (S$)": 210, "Est. Total (S$)": 210, Status: "To Confirm on Site", Notes: "Check existing DB patch panel first" },
@@ -506,9 +512,24 @@ function showToast(msg, tone = "ok") {
 
 /* ---------- Schedule Helpers ---------- */
 
+function sortScheduleRows(rows) {
+  return rows
+    .map((r, idx) => ({ r, idx, d: parseLocalDate(r["Target Date"]) }))
+    .sort((a, b) => {
+      if (a.d && b.d) {
+        const diff = a.d.getTime() - b.d.getTime();
+        return diff !== 0 ? diff : a.idx - b.idx;
+      }
+      if (a.d) return -1;
+      if (b.d) return 1;
+      return a.idx - b.idx;
+    })
+    .map(x => x.r);
+}
+
 function getScheduleRows() {
   const explicit = (STATE.data && Array.isArray(STATE.data.schedule) && STATE.data.schedule.length) ? STATE.data.schedule : null;
-  if (explicit) return { rows: explicit, derived: false };
+  if (explicit) return { rows: sortScheduleRows(explicit), derived: false };
 
   // Fallback synthesis before the user adds the Schedule tab & redeploys Code.gs
   const derived = [];
@@ -551,7 +572,81 @@ function getScheduleRows() {
       "Dependencies / Notes": d["Dimensions / Cutout / Power Req"] || d.Notes || ""
     });
   });
-  return { rows: derived, derived: true };
+  return { rows: sortScheduleRows(derived), derived: true };
+}
+
+function getScheduleHandoverDate(rows) {
+  const cfg = String(getConfig("Target Handover", "")).trim();
+  if (cfg) return cfg;
+  const dated = (rows || []).map(r => r["Target Date"]).filter(d => parseLocalDate(d));
+  return dated.length ? dated[dated.length - 1] : "";
+}
+
+function isScheduleNeedsCheck(m) {
+  if (isDone(m)) return false;
+  const st = String(m.Status || "");
+  const notes = String(m["Dependencies / Notes"] || "");
+  return /needs check|blocked|delayed/i.test(st) || /\[(HOLIDAY CLASH|DATE ORDER CHECK)/i.test(notes);
+}
+
+function isHomeownerPrepRow(m) {
+  const owner = String(m.Owner || "").trim();
+  const type = String(m.Type || "").trim();
+  const notes = String(m["Dependencies / Notes"] || "");
+  const ownerIsUs = owner !== "" && !/vendor/i.test(owner) && !isIdChaseItem({ Owner: owner, Status: "" });
+  return ownerIsUs || type === "Delivery" || /homeowner note:|deliver\b|finalise|cutoff|release final/i.test(notes);
+}
+
+function parseScheduleNotes(rawNotes) {
+  let rest = String(rawNotes || "").trim();
+  const alerts = [];
+  const flagRe = /\[((?:HOLIDAY CLASH|DATE ORDER CHECK)[^\]]*)\]/gi;
+  rest = rest.replace(flagRe, (_, inner) => {
+    alerts.push(inner.trim());
+    return "";
+  }).replace(/^\s*[;•-]\s*/, "").replace(/\s{2,}/g, " ").trim();
+
+  let prepNote = "";
+  const prepMatch = rest.match(/Homeowner note:\s*([^;]+(?:;[^;]+)?)/i);
+  if (prepMatch) {
+    prepNote = prepMatch[1].trim();
+    rest = rest.replace(prepMatch[0], "").replace(/^\s*[;•-]\s*|\s*[;•-]\s*$/g, "").replace(/\s{2,}/g, " ").trim();
+  }
+  return { alerts, prepNote, body: rest };
+}
+
+function formatScheduleDateShort(dateStr) {
+  const d = parseLocalDate(dateStr);
+  if (!d) return String(dateStr || "TBD");
+  return d.toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short" });
+}
+
+function formatScheduleMonth(dateStr) {
+  const d = parseLocalDate(dateStr);
+  if (!d) return "Unscheduled / TBD";
+  return d.toLocaleDateString("en-SG", { month: "long", year: "numeric" });
+}
+
+function scheduleWeekLabel(dateStr, startStr) {
+  const d = parseLocalDate(dateStr);
+  const s = parseLocalDate(startStr);
+  if (!d || !s) return "";
+  const diffDays = Math.round((d - s) / 86400000);
+  if (diffDays < 0) return "Pre-Reno";
+  return `Wk ${Math.floor(diffDays / 7) + 1}`;
+}
+
+function scheduleStagePill(stage) {
+  const s = String(stage || "").trim();
+  if (!s) return "";
+  let cls = "bg-slate-800/90 text-slate-300 border-slate-700/80";
+  if (/pre-reno/i.test(s)) cls = "bg-slate-800 text-slate-300 border-slate-700";
+  else if (/design/i.test(s)) cls = "bg-violet-500/15 text-violet-300 border-violet-500/30";
+  else if (/hacking/i.test(s)) cls = "bg-orange-500/15 text-orange-300 border-orange-500/30";
+  else if (/wet works/i.test(s)) cls = "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+  else if (/carpentry/i.test(s)) cls = "bg-amber-500/15 text-amber-300 border-amber-500/30";
+  else if (/handover/i.test(s)) cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold border whitespace-nowrap ${cls}">${esc(s)}</span>`;
 }
 
 /* ---------- Navigation & Shell ---------- */
@@ -654,11 +749,16 @@ function renderHome() {
   const sched = getScheduleRows();
   const upcoming = sched.rows.filter(m => !isDone(m)).slice(0, 3);
   const renoStart = getConfig("Reno Start", "");
+  const targetHandover = getScheduleHandoverDate(sched.rows);
   const startDiff = daysUntil(renoStart);
+  const handoverDiff = daysUntil(targetHandover);
   const startBadge = startDiff === null ? ""
-    : startDiff > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 border border-sky-500/35 text-sky-300">Starts in ${startDiff}d (${esc(renoStart)})</span>`
+    : startDiff > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 border border-sky-500/35 text-sky-300">Starts in ${startDiff}d (${esc(formatScheduleDateShort(renoStart))})</span>`
     : startDiff === 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">Starts Today!</span>`
     : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">Day ${Math.abs(startDiff) + 1} of Reno</span>`;
+  const handoverBadge = targetHandover && handoverDiff !== null
+    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 border border-slate-700 text-slate-300">Handover ${esc(formatScheduleDateShort(targetHandover))}${handoverDiff > 0 ? ` (${handoverDiff}d)` : handoverDiff === 0 ? " (Today)" : ""}</span>`
+    : "";
 
   return `
     <!-- Stage Progress Bar -->
@@ -667,6 +767,7 @@ function renderHome() {
         <div class="flex items-center gap-2 flex-wrap">
           <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Renovation Stage Progress</h2>
           ${startBadge}
+          ${handoverBadge}
         </div>
         <span class="text-[11px] text-slate-400">Tap a stage to update</span>
       </div>
@@ -782,16 +883,32 @@ function renderHome() {
       </div>
       ${upcoming.length ? `
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          ${upcoming.map(m => `
-            <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800 space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-sky-400">${esc(m["Target Date"] || "TBD")}</span>
-                ${statusPill(m.Status || "Planned")}
-              </div>
-              <div class="text-xs font-semibold text-slate-100">${esc(m.Milestone)}</div>
-              <div class="text-[11px] text-slate-400">${esc(m.Type || "Milestone")} • ${esc(m.Stage || "")}</div>
-            </div>
-          `).join("")}
+          ${upcoming.map(m => {
+            const diff = daysUntil(m["Target Date"]);
+            const wk = scheduleWeekLabel(m["Target Date"], renoStart);
+            const cd = diff === null ? ""
+              : diff < 0 ? `<span class="text-[10px] font-semibold text-rose-300">${Math.abs(diff)}d past</span>`
+              : diff === 0 ? `<span class="text-[10px] font-semibold text-emerald-300">Today</span>`
+              : `<span class="text-[10px] font-semibold text-sky-300">In ${diff}d</span>`;
+            const flagged = isScheduleNeedsCheck(m);
+            return `
+              <button type="button" onclick="setTab('schedule')" class="text-left p-3 rounded-xl bg-slate-950/75 border ${flagged ? "border-rose-500/40" : "border-slate-800"} hover:border-slate-700 space-y-1 transition">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[11px] font-bold text-sky-400 tabular-nums">${esc(formatScheduleDateShort(m["Target Date"]))}</span>
+                    ${wk ? `<span class="text-[10px] font-semibold text-slate-400">${esc(wk)}</span>` : ""}
+                    ${cd}
+                  </div>
+                  ${statusPill(m.Status || "Planned")}
+                </div>
+                <div class="text-xs font-semibold text-slate-100">${esc(m.Milestone)}</div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                  <span>${esc(m.Type || "Milestone")} • ${esc(m.Stage || "")}</span>
+                  ${isHomeownerPrepRow(m) ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-sky-500/15 border border-sky-500/30 text-sky-300">Your Prep</span>` : ""}
+                </div>
+              </button>
+            `;
+          }).join("")}
         </div>
       ` : `<div class="text-xs text-slate-400">No upcoming milestones logged yet. Tap Full Schedule to add handoff gates and deliveries.</div>`}
     </section>
@@ -852,42 +969,142 @@ function renderHome() {
 
 /* ---------- Tab 2: Schedule & Deliveries ---------- */
 
+function setScheduleFilter(filterId) {
+  STATE.scheduleTypeFilter = (STATE.scheduleTypeFilter === filterId && filterId !== "ALL") ? "ALL" : filterId;
+  render();
+}
+
 function renderSchedule() {
   const { rows, derived } = getScheduleRows();
-  const types = [
-    { id: "ALL", label: "All" },
-    { id: "Handoff Gate", label: "Handoff Gates" },
-    { id: "Delivery", label: "Deliveries" },
-    { id: "Milestone", label: "Milestones" },
-    { id: "Tranche", label: "Tranches" }
-  ];
-  const filtered = rows.filter(m => {
-    if (!STATE.showDoneMilestones && isDone(m)) return false;
-    if (STATE.scheduleTypeFilter !== "ALL" && String(m.Type || "Milestone") !== STATE.scheduleTypeFilter) return false;
-    return true;
-  });
-
   const renoStart = getConfig("Reno Start", "");
+  const targetHandover = getScheduleHandoverDate(rows);
   const targetMoveIn = getConfig("Target Move-In", "");
 
+  const totalCount = rows.length;
+  const doneCount = rows.filter(isDone).length;
+  const openRows = rows.filter(m => !isDone(m));
+  const prepOpenCount = openRows.filter(isHomeownerPrepRow).length;
+  const checkOpenCount = openRows.filter(isScheduleNeedsCheck).length;
+  const pctDone = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+  // Calendar span & elapsed timeline metrics
+  const startDate = parseLocalDate(renoStart);
+  const handoverDate = parseLocalDate(targetHandover);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let spanWeeksLabel = "";
+  let elapsedPct = 0;
+  let timelineStatus = "";
+  if (startDate && handoverDate && handoverDate > startDate) {
+    const totalDays = Math.max(1, Math.round((handoverDate - startDate) / 86400000));
+    const weeks = Math.max(1, Math.round(totalDays / 7));
+    spanWeeksLabel = `${weeks}-Week Schedule`;
+    const daysFromStart = Math.round((today - startDate) / 86400000);
+    const daysToHandover = Math.round((handoverDate - today) / 86400000);
+    if (daysFromStart < 0) {
+      elapsedPct = 0;
+      timelineStatus = `Starts in ${Math.abs(daysFromStart)}d • ${daysToHandover}d to handover`;
+    } else if (daysToHandover >= 0) {
+      elapsedPct = Math.min(100, Math.round((daysFromStart / totalDays) * 100));
+      timelineStatus = `Day ${daysFromStart + 1} of ${totalDays} • ${daysToHandover === 0 ? "Handover today" : `${daysToHandover}d to handover`}`;
+    } else {
+      elapsedPct = 100;
+      timelineStatus = `Target handover passed ${Math.abs(daysToHandover)}d ago`;
+    }
+  } else if (targetHandover) {
+    const dLeft = daysUntil(targetHandover);
+    if (dLeft !== null) timelineStatus = dLeft >= 0 ? `${dLeft}d to handover` : `${Math.abs(dLeft)}d past handover`;
+  }
+
+  const countFor = (fn) => rows.filter(m => (STATE.showDoneMilestones || !isDone(m)) && fn(m)).length;
+  const types = [
+    { id: "ALL", label: "All", count: countFor(() => true) },
+    { id: "YOUR_PREP", label: "Your Prep", count: countFor(isHomeownerPrepRow), accent: "sky" },
+    { id: "NEEDS_CHECK", label: "Needs Check", count: countFor(isScheduleNeedsCheck), accent: "rose" },
+    { id: "Handoff Gate", label: "Handoff Gates", count: countFor(m => String(m.Type || "Milestone") === "Handoff Gate") },
+    { id: "Delivery", label: "Deliveries", count: countFor(m => String(m.Type || "Milestone") === "Delivery") },
+    { id: "Milestone", label: "Milestones", count: countFor(m => String(m.Type || "Milestone") === "Milestone") },
+    { id: "Tranche", label: "Tranches", count: countFor(m => String(m.Type || "Milestone") === "Tranche") }
+  ].filter(t => t.id === "ALL" || t.id === "YOUR_PREP" || t.id === "Handoff Gate" || t.id === "Delivery" || t.id === "Milestone" || t.count > 0 || STATE.scheduleTypeFilter === t.id);
+
+  const filtered = rows.filter(m => {
+    if (!STATE.showDoneMilestones && isDone(m)) return false;
+    if (STATE.scheduleTypeFilter === "ALL") return true;
+    if (STATE.scheduleTypeFilter === "YOUR_PREP") return isHomeownerPrepRow(m);
+    if (STATE.scheduleTypeFilter === "NEEDS_CHECK") return isScheduleNeedsCheck(m);
+    return String(m.Type || "Milestone") === STATE.scheduleTypeFilter;
+  });
+
+  // Group chronologically by month while preserving sorted order
+  const groups = [];
+  const groupMap = {};
+  filtered.forEach(m => {
+    const key = formatScheduleMonth(m["Target Date"]);
+    if (!groupMap[key]) {
+      groupMap[key] = { label: key, items: [] };
+      groups.push(groupMap[key]);
+    }
+    groupMap[key].items.push(m);
+  });
+
   return `
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-bold text-slate-100">Renovation Schedule &amp; Deliveries</h2>
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2.5">
+        <div class="min-w-0 space-y-0.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-bold text-slate-100">Renovation Schedule &amp; Deliveries</h2>
+            ${spanWeeksLabel ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 border border-sky-500/35 text-sky-300">${esc(spanWeeksLabel)}</span>` : ""}
+          </div>
           <p class="text-[11px] text-slate-400">
-            ${renoStart ? `Kickoff: <strong class="text-slate-200">${esc(renoStart)}</strong>` : "Kickoff date: set 'Reno Start' in Config"}
-            ${targetMoveIn ? ` • Target Move-In: <strong class="text-slate-200">${esc(targetMoveIn)}</strong>` : ""}
+            ${renoStart ? `Kickoff: <strong class="text-slate-200">${esc(formatScheduleDateShort(renoStart))}</strong>` : "Kickoff date: set 'Reno Start' in Config"}
+            ${targetHandover ? ` • Handover: <strong class="text-emerald-300">${esc(formatScheduleDateShort(targetHandover))}</strong>` : ""}
+            ${targetMoveIn ? ` • Move-In: <strong class="text-slate-200">${esc(targetMoveIn)}</strong>` : ""}
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="STATE.showDoneMilestones=!STATE.showDoneMilestones;render()" class="min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:text-white">${STATE.showDoneMilestones ? "Hide done" : "Show done"}</button>
+        <div class="flex flex-wrap items-center gap-2 max-w-full min-w-0">
+          <button type="button" onclick="STATE.showDoneMilestones=!STATE.showDoneMilestones;render()" class="min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:text-white transition">${STATE.showDoneMilestones ? `Hide done (${doneCount})` : `Show done (${doneCount})`}</button>
           <button type="button" onclick="openMilestoneModal()" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-700 hover:bg-sky-600 text-white transition">+ Add Milestone</button>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-1.5">
-        ${types.map(t => `<button type="button" onclick="STATE.scheduleTypeFilter='${t.id}';render()" class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold transition ${STATE.scheduleTypeFilter === t.id ? "bg-sky-700 text-white" : "bg-slate-950 border border-slate-800 text-slate-300 hover:text-white"}">${t.label}</button>`).join("")}
+      <!-- 10-Week Timeline Progress & Action Radar -->
+      <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+            <span class="font-bold text-slate-100 tabular-nums">${doneCount}/${totalCount} Done (${pctDone}%)</span>
+            ${timelineStatus ? `<span class="text-[11px] text-slate-400">${esc(timelineStatus)}</span>` : ""}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 max-w-full min-w-0">
+            <button type="button" onclick="setScheduleFilter('YOUR_PREP')" class="min-h-[28px] px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition ${STATE.scheduleTypeFilter === "YOUR_PREP" ? "bg-sky-600 border-sky-400 text-white" : "bg-sky-500/10 border-sky-500/35 text-sky-300 hover:bg-sky-500/20"}">📋 ${prepOpenCount} Your Prep</button>
+            ${checkOpenCount > 0 ? `<button type="button" onclick="setScheduleFilter('NEEDS_CHECK')" class="min-h-[28px] px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition ${STATE.scheduleTypeFilter === "NEEDS_CHECK" ? "bg-rose-600 border-rose-400 text-white" : "bg-rose-500/15 border-rose-500/40 text-rose-300 hover:bg-rose-500/25"}">⚠️ ${checkOpenCount} Need Check</button>` : ""}
+          </div>
+        </div>
+        <div class="relative w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+          <div style="width:${pctDone}%" class="bg-emerald-500 h-full transition-all duration-300"></div>
+          ${elapsedPct > 0 && elapsedPct < 100 ? `<div style="left:${elapsedPct}%" title="Today on schedule" class="absolute top-0 bottom-0 w-0.5 bg-sky-300"></div>` : ""}
+        </div>
+        ${renoStart && targetHandover ? `
+          <div class="flex items-center justify-between text-[10px] text-slate-400 tabular-nums">
+            <span>${esc(formatScheduleDateShort(renoStart))} (Wk 1)</span>
+            <span>${esc(formatScheduleDateShort(targetHandover))} (Handover)</span>
+          </div>
+        ` : ""}
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap gap-1.5 max-w-full min-w-0">
+        ${types.map(t => {
+          const active = STATE.scheduleTypeFilter === t.id;
+          let cls = active
+            ? "bg-sky-700 text-white border-sky-500"
+            : "bg-slate-950 border-slate-800 text-slate-300 hover:text-white";
+          if (!active && t.accent === "rose" && t.count > 0) {
+            cls = "bg-rose-500/10 border-rose-500/35 text-rose-300 hover:bg-rose-500/20";
+          } else if (active && t.accent === "rose") {
+            cls = "bg-rose-600 text-white border-rose-400";
+          }
+          return `<button type="button" onclick="STATE.scheduleTypeFilter='${t.id}';render()" class="min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-semibold transition inline-flex items-center gap-1.5 ${cls}"><span>${esc(t.label)}</span><span class="text-[10px] opacity-80 tabular-nums">${t.count}</span></button>`;
+        }).join("")}
       </div>
 
       ${derived ? `
@@ -896,39 +1113,79 @@ function renderSchedule() {
         </div>
       ` : ""}
 
-      <div class="space-y-2.5">
-        ${filtered.length ? filtered.map(m => {
-          const done = isDone(m);
-          const canToggle = !derived && m._row > 0;
-          const diff = daysUntil(m["Target Date"]);
-          const countdown = !done && diff !== null
-            ? (diff < 0 ? `<span class="text-[10px] font-semibold text-rose-300">${Math.abs(diff)}d past target</span>`
-              : diff === 0 ? `<span class="text-[10px] font-semibold text-emerald-300">Today</span>`
-              : `<span class="text-[10px] font-semibold text-sky-300">In ${diff}d</span>`)
-            : "";
-          return `<div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex items-start gap-3">
-            ${canToggle ? `
-              <button type="button" onclick="toggleMilestoneDone(${m._row})" aria-label="Toggle milestone done" class="w-8 h-8 -ml-1 -mt-0.5 rounded-lg flex items-center justify-center shrink-0 hover:bg-slate-800/70 transition">
-                <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs ${done ? "bg-emerald-600 border-emerald-500 text-white" : "border-slate-500"}">${done ? "✓" : ""}</span>
-              </button>
-            ` : `<span class="mt-1 w-2.5 h-2.5 rounded-full shrink-0 ${done ? "bg-emerald-400" : "bg-sky-400"}"></span>`}
-            <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs font-bold text-sky-400 tabular-nums">${esc(m["Target Date"] || "TBD")}</span>
-                  ${countdown}
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300">${esc(m.Type || "Milestone")}</span>
-                  <span class="text-[10px] text-slate-400">${esc(m.Stage || "")}</span>
+      <!-- Month-Grouped Chronological Timeline -->
+      <div class="space-y-5">
+        ${groups.length ? groups.map(g => {
+          const gCheck = g.items.filter(isScheduleNeedsCheck).length;
+          const gPrep = g.items.filter(m => !isDone(m) && isHomeownerPrepRow(m)).length;
+          return `
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-800/90">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">${esc(g.label)}</h3>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 tabular-nums">${g.items.length} ${g.items.length === 1 ? "item" : "items"}</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  ${m.Owner ? ownerBadge(m.Owner) : ""}
-                  ${statusPill(m.Status || "Planned")}
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                  ${gPrep > 0 ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 font-semibold">${gPrep} your prep</span>` : ""}
+                  ${gCheck > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 font-semibold">${gCheck} need check</span>` : ""}
                 </div>
               </div>
-              <div class="text-xs sm:text-sm font-semibold ${done ? "line-through text-slate-500" : "text-slate-100"}">${esc(m.Milestone)}</div>
-              ${m["Dependencies / Notes"] ? `<div class="text-[11px] text-slate-400">${esc(m["Dependencies / Notes"])}</div>` : ""}
+              <div class="space-y-2.5 sm:border-l-2 sm:border-slate-800/90 sm:pl-3.5">
+                ${g.items.map(m => {
+                  const done = isDone(m);
+                  const canToggle = !derived && m._row > 0;
+                  const diff = daysUntil(m["Target Date"]);
+                  const wk = scheduleWeekLabel(m["Target Date"], renoStart);
+                  const flagged = isScheduleNeedsCheck(m);
+                  const isPrep = !done && isHomeownerPrepRow(m);
+                  const parsed = parseScheduleNotes(m["Dependencies / Notes"]);
+                  const countdown = !done && diff !== null
+                    ? (diff < 0 ? `<span class="text-[10px] font-semibold text-rose-300">${Math.abs(diff)}d past target</span>`
+                      : diff === 0 ? `<span class="text-[10px] font-semibold text-emerald-300">Today</span>`
+                      : `<span class="text-[10px] font-semibold text-sky-300">In ${diff}d</span>`)
+                    : "";
+                  const cardTone = done
+                    ? "bg-slate-950/45 border-slate-800/70 opacity-75"
+                    : flagged
+                      ? "bg-rose-950/15 border-rose-500/40"
+                      : isPrep
+                        ? "bg-slate-950/85 border-sky-500/30"
+                        : "bg-slate-950/75 border-slate-800";
+                  return `<div class="p-3.5 rounded-xl border flex items-start gap-2.5 sm:gap-3 ${cardTone}">
+                    ${canToggle ? `
+                      <button type="button" onclick="toggleMilestoneDone(${m._row})" aria-label="Toggle milestone done" class="w-8 h-8 -ml-1 -mt-0.5 rounded-lg flex items-center justify-center shrink-0 hover:bg-slate-800/70 transition">
+                        <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs ${done ? "bg-emerald-600 border-emerald-500 text-white" : "border-slate-500"}">${done ? "✓" : ""}</span>
+                      </button>
+                    ` : `<span class="mt-1.5 w-2.5 h-2.5 rounded-full shrink-0 ${done ? "bg-emerald-400" : flagged ? "bg-rose-400" : "bg-sky-400"}"></span>`}
+                    <div class="min-w-0 flex-1 space-y-1.5">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                          <span class="text-xs font-bold text-sky-400 tabular-nums">${esc(formatScheduleDateShort(m["Target Date"]))}</span>
+                          ${wk ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 tabular-nums">${esc(wk)}</span>` : ""}
+                          ${countdown}
+                          ${scheduleStagePill(m.Stage)}
+                          <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">${esc(m.Type || "Milestone")}</span>
+                          ${isPrep ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/35 text-sky-300">Your Prep</span>` : ""}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          ${m.Owner ? ownerBadge(m.Owner) : ""}
+                          ${statusPill(m.Status || "Planned")}
+                        </div>
+                      </div>
+                      <div class="text-xs sm:text-sm font-semibold break-words ${done ? "line-through text-slate-500" : "text-slate-100"}">${esc(m.Milestone)}</div>
+                      ${parsed.alerts.length ? parsed.alerts.map(al => `
+                        <div class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/35 text-[11px] font-semibold text-rose-200 leading-snug break-words">⚠️ ${esc(al)}</div>
+                      `).join("") : ""}
+                      ${parsed.prepNote ? `
+                        <div class="px-2.5 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-[11px] text-sky-200 leading-snug break-words"><span class="font-semibold text-sky-300">📋 Your prep:</span> ${esc(parsed.prepNote)}</div>
+                      ` : ""}
+                      ${parsed.body ? `<div class="text-[11px] text-slate-400 leading-relaxed break-words">${esc(parsed.body)}</div>` : ""}
+                    </div>
+                  </div>`;
+                }).join("")}
+              </div>
             </div>
-          </div>`;
+          `;
         }).join("") : `<div class="p-6 rounded-xl bg-slate-950/50 border border-slate-800 text-xs text-slate-400 text-center">No milestones match this filter.</div>`}
       </div>
     </section>
